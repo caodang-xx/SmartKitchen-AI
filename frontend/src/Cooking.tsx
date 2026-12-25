@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowLeft, ArrowRight, Check, CookingPot, X } from 'lucide-react'
+import { Check, CookingPot, X } from 'lucide-react'
+import Guide from './cooking/Guide'
 import { photo, portion, type Dish } from './catalog'
 
 type Props = {
@@ -15,8 +16,15 @@ export default function Cooking({ dish, people, close, setPeople, missing, add }
   const [added, mark] = useState(false)
   const dialog = useRef<HTMLDialogElement>(null)
   const [step, setStep] = useState(-1)
-  const steps = dish.steps.split(/(?<=[.!?])\s+/).filter(Boolean)
-  const done = step === steps.length
+  const steps = dish.steps
+    .trim()
+    .split(/(?<=[.!?])\s+/)
+    .filter(Boolean)
+  function move(index: number) {
+    setStep(index)
+    dialog.current?.scrollTo(0, 0)
+    if (step < 0 || index < 0) dialog.current?.focus({ preventScroll: true })
+  }
   useEffect(() => {
     const modal = dialog.current!
     modal.showModal()
@@ -30,25 +38,29 @@ export default function Cooking({ dish, people, close, setPeople, missing, add }
   return (
     <dialog
       ref={dialog}
+      className={step >= 0 ? 'guided' : ''}
       aria-labelledby="dish-title"
       onCancel={close}
       onClick={(event) => {
         if (event.target === dialog.current) close()
       }}
     >
-      {step < 0 && photo(dish.name) && <img className="dish-cover" src={photo(dish.name)} alt="" />}
-      <div className="cook-inner">
-        <div className="flex items-center justify-between">
-          <b className="text-sm">
-            {dish.time} phút · {people} người
-          </b>
-          <button aria-label="Đóng công thức" onClick={close}>
-            <X size={18} />
-          </button>
-        </div>
-        <h3 id="dish-title">{dish.name}</h3>
-        {step < 0 ? (
-          <>
+      {step >= 0 ? (
+        <Guide index={step} move={move} people={people} steps={steps} close={close} dish={dish} />
+      ) : (
+        <>
+          {photo(dish.name) && <img className="dish-cover" src={photo(dish.name)} alt="" />}
+          <div className="cook-inner">
+            <div className="flex items-center justify-between">
+              <b className="text-sm">
+                {dish.time} phút · {people} người
+              </b>
+              <button aria-label="Đóng công thức" onClick={close}>
+                <X size={18} />
+              </button>
+            </div>
+            <h3 id="dish-title">{dish.name}</h3>
+
             <div className="row">
               <b>Nguyên liệu</b>
               <select
@@ -96,54 +108,12 @@ export default function Cooking({ dish, people, close, setPeople, missing, add }
                 <li key={i}>{s}</li>
               ))}
             </ol>
-            <button
-              className="action"
-              onClick={() => {
-                setStep(0)
-                dialog.current?.scrollTo(0, 0)
-              }}
-            >
+            <button className="action" onClick={() => move(0)}>
               <CookingPot size={20} /> Bắt đầu nấu
             </button>
-          </>
-        ) : (
-          <>
-            <div className="track">
-              <div style={{ width: (100 * step) / steps.length + '%' }} />
-            </div>
-            <div aria-live="polite" className="instruction" key={step}>
-              {done ? (
-                <>
-                  <Check size={48} />
-                  <h3>Chúc bạn ngon miệng!</h3>
-                </>
-              ) : (
-                <>
-                  <div className="pot">
-                    <i />
-                    <i />
-                    <i />
-                    <CookingPot size={52} />
-                  </div>
-                  <b>
-                    Bước {step + 1} / {steps.length}
-                  </b>
-                  <p>{steps[step]}</p>
-                </>
-              )}
-            </div>
-            <div className="flex gap-2">
-              <button aria-label="Quay lại bước trước" onClick={() => setStep(step - 1)}>
-                <ArrowLeft size={18} />
-              </button>
-              <button className="action" onClick={() => (done ? close() : setStep(step + 1))}>
-                {done ? 'Về danh sách' : step === steps.length - 1 ? 'Hoàn thành' : 'Bước tiếp theo'}{' '}
-                <ArrowRight size={18} />
-              </button>
-            </div>
-          </>
-        )}
-      </div>
+          </div>
+        </>
+      )}
     </dialog>
   )
 }

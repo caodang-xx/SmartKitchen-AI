@@ -1,0 +1,312 @@
+.guided[open] {
+  width: min(640px, 94vw, max(510px, 81dvh));
+  max-width: 96vw;
+  max-height: 96dvh;
+  background: #fffdf8;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.guide {
+  --inset: clamp(18px, 4vw, 32px);
+  --brand: #165441;
+  --accent: #e76429;
+}
+.guide-head,
+.guide-meta,
+.transport,
+.guide-nav,
+.step-line,
+.step-line span {
+  display: flex;
+  align-items: center;
+}
+.guide-head {
+  padding: 22px var(--inset) 20px;
+  justify-content: space-between;
+  gap: 12px;
+}
+.guide-head h2,
+.guide .step-info h3 {
+  font: 700 clamp(23px, 4.5vw, 30px) / 1.24 var(--display);
+  letter-spacing: -0.04em;
+}
+.guide-meta {
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #5b6d60;
+  margin-top: 7px;
+}
+.guide-meta i {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #a4ac9f;
+  margin: 0 5px;
+}
+.guide-head button,
+.transport button {
+  padding: 0;
+  flex-shrink: 0;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+}
+.guide-head button {
+  background: #f2f2e9;
+}
+.guide-head button:hover,
+.transport button:hover {
+  background: #e6eee1;
+}
+.kitchen-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #fae8ba;
+  aspect-ratio: 2;
+}
+.film-progress {
+  display: flex;
+  gap: 3px;
+  background: #fffdf8;
+}
+.film-progress span {
+  flex: 1;
+  height: 4px;
+  background: #e1e5d8;
+  overflow: hidden;
+}
+.film-progress .seen,
+.film-progress i {
+  background: var(--accent);
+}
+.film-progress i {
+  display: block;
+  height: 100%;
+  transform-origin: left;
+  animation: play-scene 3.84s linear forwards;
+}
+.film-progress .loop {
+  animation-iteration-count: infinite;
+}
+@keyframes play-scene {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.transport {
+  gap: 6px;
+  padding: 9px calc(var(--inset) - 6px) 9px var(--inset);
+  background: #f6f5ea;
+  border-bottom: 1px solid #e6e5d9;
+}
+.transport button:first-child {
+  background: var(--brand);
+  color: white;
+  width: 35px;
+  height: 35px;
+  margin-right: 6px;
+}
+.transport button:first-child:hover {
+  background: #25735a;
+}
+.scene-label {
+  font-size: 15px;
+  font-weight: 600;
+  flex: 1;
+  line-height: 1.35;
+  color: var(--pine);
+}
+.scene-index {
+  font-size: 13px;
+  color: #606955;
+  font-variant-numeric: tabular-nums;
+}
+.step-info {
+  padding: 23px var(--inset) 0;
+  min-height: 124px;
+}
+.step-line {
+  gap: 18px;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.step-line span {
+  gap: 6px;
+  letter-spacing: 0.08em;
+  font-size: 13px;
+  color: #b2451b;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+.step-track {
+  display: flex;
+  gap: 5px;
+  width: 32%;
+  max-width: 145px;
+}
+.step-track i {
+  flex: 1;
+  background: #e3e8db;
+  height: 6px;
+  border-radius: 6px;
+}
+.step-track .active {
+  background: #277157;
+}
+.step-info p {
+  font-size: clamp(18px, 3vw, 21px);
+  line-height: 1.49;
+  color: #193e2f;
+  font-weight: 500;
+  letter-spacing: -0.022em;
+  text-wrap: pretty;
+}
+.guide-nav {
+  gap: 12px;
+  padding: 16px var(--inset) 26px;
+}
+.guide-nav button {
+  min-height: 52px;
+  font-size: 16px;
+  font-weight: 600;
+}
+.guide-nav button:first-child {
+  border: 1px solid #dbe1d7;
+  min-width: 34%;
+}
+.guide-nav .action {
+  flex: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .step-info p {
+    animation: serve 0.35s ease-out;
+  }
+}
+@media (max-height: 740px) {
+  .guide-head {
+    padding-block: 13px;
+  }
+  .guide-nav {
+    padding-block: 12px 18px;
+  }
+  .step-info {
+    min-height: 112px;
+    padding-top: 16px;
+  }
+  .step-info p {
+    font-size: 18px;
+  }
+  .transport {
+    padding-block: 5px;
+  }
+}
+@media (max-width: 550px) {
+  .guided[open] {
+    border-radius: 22px;
+    width: min(96vw, 480px);
+  }
+  .guide-head {
+    padding-block: 16px;
+  }
+  .guide-meta {
+    font-size: 12px;
+  }
+  .guide-head h2 {
+    font-size: 22px;
+  }
+  .guide-head button {
+    width: 36px;
+    height: 36px;
+  }
+  .kitchen-art {
+    aspect-ratio: 1.93;
+  }
+  .guide-nav {
+    gap: 8px;
+    padding-block: 14px 19px;
+  }
+  .guide-nav button {
+    padding: 9px;
+    gap: 6px;
+    font-size: 14px;
+    min-height: 48px;
+    border-radius: 14px;
+  }
+  .transport {
+    gap: 2px;
+    padding-block: 4px;
+    min-height: 57px;
+  }
+  .scene-label {
+    font-size: 13px;
+  }
+  .scene-index {
+    font-size: 12px;
+    margin-inline: 4px;
+  }
+  .step-info {
+    min-height: 116px;
+    padding-top: 18px;
+  }
+  .step-line span {
+    font-size: 12px;
+  }
+  .step-info p {
+    font-size: 17px;
+  }
+}
+@media (max-width: 360px) {
+  .guide {
+    --inset: 14px;
+  }
+  .guide-nav button {
+    font-size: 13px;
+  }
+  .transport button {
+    width: 36px;
+  }
+}
+@media (max-height: 530px) and (orientation: landscape) and (min-width: 650px) {
+  .guided[open] {
+    width: min(96vw, 1000px);
+  }
+  .guide {
+    display: grid;
+    grid-template-columns: 50% 50%;
+    --inset: 16px;
+    align-items: center;
+  }
+  .guide-head {
+    grid-column: 2;
+    padding-block: 8px;
+  }
+  .guide-head h2 {
+    font-size: 20px;
+  }
+  .film {
+    grid-column: 1;
+    grid-row: 1/4;
+  }
+  .step-info {
+    min-height: 100px;
+    padding-top: 6px;
+  }
+  .step-info p {
+    font-size: 16px;
+  }
+  .guide-nav button {
+    font-size: 13px;
+    min-height: 44px;
+  }
+  .guide-nav {
+    padding-block: 10px;
+  }
+  .scene-label {
+    font-size: 13px;
+  }
+}

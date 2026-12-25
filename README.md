@@ -1,6 +1,6 @@
 # SmartKitchen · Hôm nay ăn gì?
 
-Chọn nguyên liệu đang có để tìm món Việt phù hợp, xem còn thiếu gì và đưa nguyên liệu cần mua vào danh sách đi chợ. Nhánh `feat/kitchen-redesign` kế thừa phần tài khoản và tủ lạnh ở tuần 4.
+Chọn nguyên liệu đang có để tìm món Việt phù hợp, xem còn thiếu gì và đưa nguyên liệu cần mua vào danh sách đi chợ. Nhánh `feat/cooking-animation` kế thừa phần tài khoản và tủ lạnh ở tuần 4.
 
 ## Xem thử trong một phút
 
@@ -12,6 +12,20 @@ Mở `XEM-NGAY.html` bằng Chrome hoặc Edge. Nếu đang xem trên GitHub, ch
 4. Bấm trái tim để lưu món. Mở một món còn thiếu nguyên liệu rồi thêm vào danh sách **Đi chợ**. Đánh dấu và xóa các mục đã mua. Lựa chọn nguyên liệu, món yêu thích và danh sách mua được lưu ở trình duyệt khi bộ nhớ cục bộ khả dụng.
 
 Gợi ý ưu tiên số loại còn thiếu ít nhất, sau đó đến thời gian nấu. Hiện tại chỉ so khớp tên, chưa trừ lượng tồn hoặc tính giá. Định lượng trong công thức thay đổi theo số người, trứng làm tròn lên từng quả. Ảnh minh họa món Việt trong `frontend/public/food` được tạo bằng AI, chỉ dùng cho giao diện. Phần nhận diện nguyên liệu bằng camera chưa tích hợp.
+
+## Nấu theo hoạt hình
+
+Mở **Trứng xào cà chua → Bắt đầu nấu**. Bước đầu minh họa cách thái cà chua rồi đánh trứng. Bước hai là xào cà chua. Bước cuối lần lượt rót trứng, đảo chín và nêm. Với món **Canh bí đỏ nấu tôm**, thử xoay ngang điện thoại để xem hình bên trái và hướng dẫn bên phải.
+
+- Các cảnh trong một bước tự lặp. Bạn quyết định khi nào sang bước mới. Vạch màu cam cho biết tiến độ cảnh minh họa, không phải đồng hồ canh thời gian nấu.
+- Dùng các nút dưới hình để tạm dừng, phát tiếp, xem lại từ đầu bước hoặc chuyển cảnh. Khi thiết bị bật giảm chuyển động, hình bắt đầu ở trạng thái tĩnh.
+- Mục **Quay lại** trở về bước trước. Từ bước đầu chọn **Công thức** để xem lại định lượng. Nút **Hoàn thành** chỉ kết thúc hướng dẫn và chưa trừ nguyên liệu trong tủ.
+
+### Cập nhật hoạt hình khi thêm món
+
+Trong `frontend/src/cooking/storyboard.ts`, thêm tên món cùng một mảng cảnh cho mỗi câu hướng dẫn ở `frontend/src/dishes.json`. Mỗi cảnh gồm thao tác, nhãn tiếng Việt và nguyên liệu. Giữ cùng thứ tự các câu, chạy lại hai lệnh build bên dưới rồi kiểm tra từng bước. Khi công thức từ API khác bản đi kèm, ứng dụng vẫn hiển thị lời hướng dẫn và bỏ qua hoạt hình để tránh minh họa sai.
+
+Các hình được vẽ bằng SVG và chuyển động bằng CSS. Mã và hình có sẵn trong bản mở nhanh, không cần tải video hay gọi dịch vụ AI khi nấu.
 
 ## Tủ lạnh và tài khoản
 
@@ -68,7 +82,7 @@ npm run build:offline
 Nếu chưa clone:
 
 ```powershell
-git clone -b feat/kitchen-redesign https://github.com/caodang-xx/SmartKitchen-AI.git
+git clone -b feat/cooking-animation https://github.com/caodang-xx/SmartKitchen-AI.git
 cd SmartKitchen-AI
 ```
 
@@ -76,7 +90,7 @@ Nếu đã clone, chạy tại thư mục repo sau khi lưu thay đổi đang l�
 
 ```powershell
 git fetch origin
-git switch feat/kitchen-redesign
+git switch feat/cooking-animation
 git pull --ff-only
 ```
 
