@@ -1,20 +1,60 @@
-# SmartKitchen AI
+# SmartKitchen · Tuần 3
 
-Đồ án gợi ý món Việt theo nguyên liệu trong bếp.
+Lọc thời gian → Cách nấu → Bắt đầu nấu → Bước tiếp theo. Đóng bằng X hoặc Esc để giữ bộ lọc. Nếu đã dùng PostgreSQL, nhập lại dữ liệu mẫu để nhận các bước mới.
 
-## Chạy bản thử trên Windows
+Mở XEM-NGAY.html để chạy bản đóng gói ngoại tuyến. Chọn trứng, cà chua, mở Cách nấu rồi đổi khẩu phần. Lượng trứng làm tròn lên. Định lượng tham khảo cho 2 người, gia vị tùy khẩu vị. Bộ lọc mới chỉ xét loại nguyên liệu. Demo gốc 10 món nằm ở index.html.
 
-1. Trên GitHub chọn **Code → Download ZIP**. Nếu đã có Git, có thể dùng `git clone https://github.com/caodang-xx/SmartKitchen-AI.git`.
-2. Giải nén ZIP và mở **index.html** bằng Chrome hoặc Edge. Không cần máy chủ.
-3. Chọn **Trứng** và **Cà chua**. Kết quả dự kiến có một món đủ nguyên liệu là trứng xào cà chua. Thêm **Hành lá** để có thêm trứng chiên hành và canh trứng cà chua.
+## PostgreSQL tùy chọn
 
-## Phạm vi v0.1
+Sau khi cài thư viện backend như bên dưới, trong terminal backend đặt biến môi trường DATABASE_URL trỏ tới database PostgreSQL riêng cho bản demo. Không đưa thông tin kết nối lên Git. Chạy `.\.venv\Scripts\python.exe seed.py` trước khi bật uvicorn trong cùng terminal. Lệnh tạo bảng nếu chưa có và đồng bộ lại công thức mẫu trùng tên trong một giao dịch. Khi không đặt biến, API đọc JSON. GET /api/recipes cung cấp công thức. Giao diện chuyển sang dữ liệu đóng gói khi không truy cập được API.
 
-10 món, 10 loại nguyên liệu. Chỉ hiển thị món trùng ít nhất một nguyên liệu, ưu tiên ít loại còn thiếu nhất rồi đến thời gian nấu ngắn nhất. Đây là thuật toán cơ sở để so sánh với mô hình đề xuất sau này. Chưa tính khối lượng, chưa lưu lựa chọn khi tải lại trang và chưa dùng AI.
+```mermaid
+erDiagram
+  ingredients ||--o{ aliases : has
+  ingredients ||--o{ recipe_items : appears_in
+  recipes ||--|{ recipe_items : contains
+```
 
-## Mốc tiếp theo
+## Phát triển trên Windows
 
-- Thu thập 20 công thức gia đình với số người ăn, định lượng, đơn vị và thời gian nấu.
-- Tách dữ liệu công thức, xây giao diện React và API FastAPI tính lượng còn thiếu theo khẩu phần.
-- Đưa bản thử lên web, thu phản hồi về 5 gợi ý đầu tiên.
-- Huấn luyện nhận diện ảnh riêng và cho người dùng sửa kết quả trước khi đề xuất món.
+
+Mở thư mục chứa tệp này trong Codex. Dùng Node.js 22.12+ hoặc 24 và Python 3.12. Mở hai PowerShell tại thư mục này.
+
+### 1. API
+
+```powershell
+cd backend
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --reload --port 8000
+```
+
+### 2. Giao diện
+
+```powershell
+cd frontend
+npm ci
+npm run dev
+```
+
+Mở URL do Vite hiển thị (thường http://localhost:5173). Kiểm tra /api/health qua cùng cổng. Dữ liệu 20 món nằm trong frontend/src/dishes.json. Xem thuật toán lọc trong frontend/src/main.tsx. Chạy npm run build từ frontend để kiểm tra TypeScript và đóng gói.
+
+## Làm việc qua GitHub
+
+Nếu chưa clone:
+
+```powershell
+git clone -b feat/foundation https://github.com/caodang-xx/SmartKitchen-AI.git
+cd SmartKitchen-AI
+```
+
+Nếu đã clone, chạy tại thư mục repo sau khi lưu thay đổi đang làm:
+
+```powershell
+git fetch origin
+git switch feat/foundation
+git pull --ff-only
+```
+
+Mở thư mục repo trong Codex Desktop. Các bước tiếp theo làm trên nhánh riêng, commit, push và tạo pull request để xem lại trước khi merge vào main.
+

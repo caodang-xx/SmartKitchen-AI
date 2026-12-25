@@ -1,0 +1,310 @@
+[
+  {
+    "name": "Trứng xào cà chua",
+    "time": 12,
+    "items": [
+      "Trứng",
+      "Cà chua"
+    ],
+    "steps": "Thái múi cau cà chua và đánh tan trứng. Xào cà chua cho mềm. Đổ trứng đã đánh vào, đảo đến khi chín hẳn rồi nêm vừa ăn.",
+    "amounts": [
+      3,
+      200
+    ],
+    "servings": 2
+  },
+  {
+    "name": "Canh trứng cà chua",
+    "time": 15,
+    "items": [
+      "Trứng",
+      "Cà chua",
+      "Hành lá"
+    ],
+    "steps": "Thái cà chua, cắt nhỏ hành lá và đánh trứng. Xào cà chua, thêm nước và đun sôi. Rót trứng đã đánh, khuấy nhẹ, nấu chín rồi thêm hành.",
+    "amounts": [
+      2,
+      150,
+      10
+    ],
+    "servings": 2
+  },
+  {
+    "name": "Đậu sốt cà chua",
+    "time": 20,
+    "items": [
+      "Đậu phụ",
+      "Cà chua",
+      "Hành lá"
+    ],
+    "steps": "Cắt đậu miếng vừa ăn, thái cà chua và hành lá. Rán đậu vàng nhẹ. Nấu mềm cà chua, thêm đậu và chút nước, om cho thấm rồi rắc hành.",
+    "amounts": [
+      300,
+      200,
+      10
+    ],
+    "servings": 2
+  },
+  {
+    "name": "Rau muống xào tỏi",
+    "time": 10,
+    "items": [
+      "Rau muống",
+      "Tỏi"
+    ],
+    "steps": "Nhặt, rửa rau muống và đập dập tỏi. Phi thơm tỏi, cho rau vào xào lửa lớn đến chín rồi nêm muối.",
+    "amounts": [
+      350,
+      10
+    ],
+    "servings": 2
+  },
+  {
+    "name": "Trứng chiên hành",
+    "time": 8,
+    "items": [
+      "Trứng",
+      "Hành lá"
+    ],
+    "steps": "Thái nhỏ hành lá, đập trứng vào bát. Đánh trứng với hành thái nhỏ và chút nước mắm. Chiên chín đều hai mặt.",
+    "amounts": [
+      3,
+      15
+    ],
+    "servings": 2
+  },
+  {
+    "name": "Thịt rang tỏi",
+    "time": 25,
+    "items": [
+      "Thịt lợn",
+      "Tỏi"
+    ],
+    "steps": "Bóc vỏ và băm tỏi. Thái thịt mỏng, rang chín kỹ. Thêm tỏi băm, nước mắm và chút đường, đảo đến khi thơm.",
+    "amounts": [
+      250,
+      10
+    ],
+    "servings": 2
+  },
+  {
+    "name": "Bắp cải xào cà rốt",
+    "time": 15,
+    "items": [
+      "Bắp cải",
+      "Cà rốt",
+      "Tỏi"
+    ],
+    "steps": "Thái nhỏ bắp cải, bào sợi cà rốt và băm tỏi. Phi tỏi, xào cà rốt thái sợi trước rồi thêm bắp cải. Đảo chín và nêm muối.",
+    "amounts": [
+      250,
+      70,
+      8
+    ],
+    "servings": 2
+  },
+  {
+    "name": "Canh bí đỏ thịt băm",
+    "time": 25,
+    "items": [
+      "Bí đỏ",
+      "Thịt lợn",
+      "Hành lá"
+    ],
+    "steps": "Gọt bí, cắt miếng nhỏ và rửa hành lá. Băm thịt và xào chín kỹ. Thêm nước và bí cắt nhỏ, nấu mềm rồi cho hành lá.",
+    "amounts": [
+      300,
+      100,
+      10
+    ],
+    "servings": 2
+  },
+  {
+    "name": "Đậu phụ chiên mắm tỏi",
+    "time": 15,
+    "items": [
+      "Đậu phụ",
+      "Tỏi"
+    ],
+    "steps": "Cắt đậu thành miếng, thấm khô và băm tỏi. Chiên vàng đậu. Phi tỏi, thêm nước mắm pha loãng với chút đường rồi đảo cùng đậu.",
+    "amounts": [
+      300,
+      12
+    ],
+    "servings": 2
+  },
+  {
+    "name": "Bắp cải xào trứng",
+    "time": 12,
+    "items": [
+      "Bắp cải",
+      "Trứng"
+    ],
+    "steps": "Rửa bắp cải, đánh trứng trong bát. Xào bắp cải thái sợi đến mềm. Cho trứng đã đánh vào và đảo đến khi trứng chín hẳn.",
+    "amounts": [
+      250,
+      2
+    ],
+    "servings": 2
+  },
+  {
+    "name": "Cơm rang trứng",
+    "time": 12,
+    "items": [
+      "Cơm",
+      "Trứng",
+      "Hành lá"
+    ],
+    "amounts": [
+      350,
+      2,
+      10
+    ],
+    "steps": "Đánh trứng, cắt nhỏ hành lá và tách tơi cơm. Đảo trứng chín, thêm cơm và rang tơi. Nêm vừa miệng rồi thêm hành.",
+    "servings": 2
+  },
+  {
+    "name": "Gà xào gừng",
+    "time": 25,
+    "items": [
+      "Thịt gà",
+      "Gừng",
+      "Hành lá"
+    ],
+    "amounts": [
+      300,
+      15,
+      10
+    ],
+    "steps": "Thái sợi gừng và cắt hành lá. Thái gà thành miếng nhỏ. Phi gừng, thêm gà, nêm nước mắm và xào chín kỹ. Thêm hành.",
+    "servings": 2
+  },
+  {
+    "name": "Canh bí đỏ nấu tôm",
+    "time": 20,
+    "items": [
+      "Bí đỏ",
+      "Tôm",
+      "Hành lá"
+    ],
+    "amounts": [
+      300,
+      150,
+      10
+    ],
+    "steps": "Rửa hành lá, chuẩn bị tôm bóc vỏ. Gọt và cắt bí. Nấu bí mềm trong nước, thêm tôm bóc vỏ và nấu chín kỹ, rắc hành.",
+    "servings": 2
+  },
+  {
+    "name": "Tôm rang tỏi",
+    "time": 15,
+    "items": [
+      "Tôm",
+      "Tỏi"
+    ],
+    "amounts": [
+      300,
+      12
+    ],
+    "steps": "Bóc vỏ tôm, bỏ chỉ lưng và băm tỏi. Phi tỏi, thêm tôm và rang chín kỹ với chút nước mắm.",
+    "servings": 2
+  },
+  {
+    "name": "Cơm rang rau củ",
+    "time": 15,
+    "items": [
+      "Cơm",
+      "Cà rốt",
+      "Bắp cải",
+      "Tỏi"
+    ],
+    "amounts": [
+      350,
+      80,
+      100,
+      8
+    ],
+    "steps": "Tách tơi cơm, băm tỏi và rửa rau củ. Phi tỏi, xào cà rốt và bắp cải thái nhỏ. Thêm cơm và rang nóng đều.",
+    "servings": 2
+  },
+  {
+    "name": "Canh cải thịt băm",
+    "time": 18,
+    "items": [
+      "Cải xanh",
+      "Thịt lợn",
+      "Gừng"
+    ],
+    "amounts": [
+      300,
+      120,
+      5
+    ],
+    "steps": "Rửa và cắt cải, đập dập gừng. Xào chín thịt băm với gừng, đổ nước vào đun sôi rồi cho cải vào nấu mềm.",
+    "servings": 2
+  },
+  {
+    "name": "Cải xanh xào tỏi",
+    "time": 10,
+    "items": [
+      "Cải xanh",
+      "Tỏi"
+    ],
+    "amounts": [
+      300,
+      10
+    ],
+    "steps": "Rửa cải, cắt khúc và băm tỏi. Phi thơm tỏi, cho cải vào xào chín với ít muối.",
+    "servings": 2
+  },
+  {
+    "name": "Nấm xào đậu phụ",
+    "time": 20,
+    "items": [
+      "Nấm",
+      "Đậu phụ",
+      "Tỏi"
+    ],
+    "amounts": [
+      200,
+      250,
+      10
+    ],
+    "steps": "Sơ chế nấm, cắt đậu và băm tỏi. Áp chảo đậu. Xào chín nấm với tỏi rồi trộn cùng đậu và nêm vừa ăn.",
+    "servings": 2
+  },
+  {
+    "name": "Cháo gà",
+    "time": 35,
+    "items": [
+      "Cơm",
+      "Thịt gà",
+      "Gừng",
+      "Hành lá"
+    ],
+    "amounts": [
+      250,
+      200,
+      10,
+      10
+    ],
+    "steps": "Thái sợi gừng và cắt nhỏ hành lá. Nấu cơm với nước và gừng đến khi nhừ. Thêm thịt gà thái nhỏ, đun chín kỹ rồi thêm hành.",
+    "servings": 2
+  },
+  {
+    "name": "Canh nấm đậu phụ",
+    "time": 15,
+    "items": [
+      "Nấm",
+      "Đậu phụ",
+      "Hành lá"
+    ],
+    "amounts": [
+      150,
+      200,
+      10
+    ],
+    "steps": "Sơ chế nấm, thái đậu thành khối và cắt hành lá. Nấu chín nấm trong nước sôi, cho đậu vào đun nóng đều, nêm muối và rắc hành.",
+    "servings": 2
+  }
+]
