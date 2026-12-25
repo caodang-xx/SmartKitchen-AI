@@ -3,6 +3,37 @@ import type { Food } from './storyboard'
 // Reusable hand-drawn ingredients, centred on (0,0) in a roughly 60 × 60 space.
 export function Ingredient({ kind, whole = false }: { kind: Food; whole?: boolean }) {
   switch (kind) {
+    case 'beef':
+      return (
+        <g stroke="#773327" strokeWidth="2.5">
+          <path
+            fill={whole ? '#e4544d' : '#984328'}
+            d="M-29 5Q-36-6-23-14L7-24Q24-27 30-8Q36 4 17 11L-7 21Q-23 26-29 5"
+          />
+          <path
+            d="M-24 5Q-6-9 6-6T25-7M-17 13L-2 6"
+            stroke={whole ? '#ffcebc' : '#df885a'}
+            strokeWidth="4"
+            fill="none"
+          />
+        </g>
+      )
+    case 'bulb':
+      return whole ? (
+        <g stroke="#98542a" fill="#ffbd58">
+          <path d="M0-33C-3-17-32-19-29 6C-26 33 28 33 29 6C30-17 4-19 0-33Z" />
+          <path d="M0-23Q-32 3-4 24M2-23Q30 4 5 24" fill="none" />
+        </g>
+      ) : (
+        <g stroke="#aa713f" strokeWidth="12" fill="none">
+          {[12, 21, 30].map((r) => (
+            <g key={r}>
+              <path d={`M${-r} -8a${r} ${r} 0 0 0 ${r * 2} 0`} />
+              <path d={`M${-r} -8a${r} ${r} 0 0 0 ${r * 2} 0`} stroke="#fff6cf" strokeWidth="8" />
+            </g>
+          ))}
+        </g>
+      )
     case 'tomato':
       return whole ? (
         <g stroke="#a33120">

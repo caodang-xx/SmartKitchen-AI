@@ -179,7 +179,7 @@ function Pieces({ food, action }: { food: Food[]; action: string }) {
             <g className={action} style={{ animationDelay: -(i * 0.41) + 's' }}>
               <g transform={`rotate(${((i * 41) % 65) - 26}) scale(${size})`}>
                 <Ingredient kind={f} />
-                {action === 'golden' && (
+                {action === 'golden' && f === 'tofu' && (
                   <g className="brown">
                     <Ingredient kind="gold" />
                   </g>
