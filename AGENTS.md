@@ -1,0 +1,131 @@
+# SmartKitchen AI · Kế hoạch triển khai và hướng dẫn Codex
+
+**Đích đến** — Một người dùng điện thoại có thể chọn nguyên liệu hoặc chụp ảnh, xác nhận số lượng, nhập số người ăn và ngân sách, rồi chọn món Việt phù hợp. Ứng dụng giải thích còn thiếu gì, cần mua bao nhiêu và cập nhật kho sau khi nấu.
+
+**Điểm xuất phát** — Bản v0.1 trong `index.html` có 10 món, 10 nguyên liệu, xếp theo số loại còn thiếu rồi thời gian nấu. Chưa tính khối lượng và chưa có mô hình AI. Giữ bản này làm mốc so sánh. Kế hoạch 12 tuần dưới đây là dự kiến cho một người, có thể đổi theo hạn nộp.
+
+## 1. Quy ước làm việc với Codex
+
+- **Mọi công việc tạo, sửa và đánh giá frontend web đều dùng GPT-6.3 Astra với mức suy luận cao nhất có sẵn (Extra High nếu có).** Trước khi làm giao diện, kiểm tra model đang chạy. Nếu không xác định được, yêu cầu người dùng kiểm tra bộ chọn model. Nếu đang dùng model khác, tạm dừng riêng phần frontend để người dùng chuyển model. Không tự thay model. Tệp này ghi yêu cầu, không tự đổi cài đặt ứng dụng. Không cần gọi API Astra mỗi khi người dùng mở website.
+- Đầu mỗi phiên đọc tình trạng Git và mã hiện có. Làm mốc người dùng yêu cầu. Nếu chưa chỉ rõ mốc, bắt đầu từ mục chưa hoàn thành đầu tiên. Không ghi đè thay đổi đang làm dở.
+- Một nhánh cho mỗi mốc. Khi xong, tóm tắt file đã đổi, cách chạy, kết quả thực tế và phần chưa kiểm tra. Chỉ đánh dấu hoàn thành khi đạt tiêu chí. Cập nhật tiến độ ngay trong tệp này.
+- Giải thích bằng tiếng Việt để sinh viên có thể tự trình bày thuật toán. Giữ khóa truy cập, chuỗi kết nối thật, ảnh cá nhân và dữ liệu huấn luyện lớn ngoài Git. Chỉ ghi tên biến và giá trị mẫu trong `.env.example`.
+
+## 2. Bắt đầu ngay trên Windows
+
+**Nếu chưa tải repo**, mở PowerShell ở thư mục muốn lưu và chạy lần lượt:
+
+```powershell
+git clone https://github.com/caodang-xx/SmartKitchen-AI.git
+cd SmartKitchen-AI
+git status
+Start-Process .\index.html
+```
+
+**Nếu đã clone**, mở PowerShell trong thư mục dự án, chạy `git status`. Khi đang ở main và không có thay đổi dở dang, chạy `git pull --ff-only`. Nếu chỉ có bản ZIP, clone sang thư mục khác để dùng Git và giữ lại bản cũ.
+
+1. Mở thư mục SmartKitchen-AI trong ứng dụng desktop dưới dạng dự án cục bộ. Kiểm tra có README.md, AGENTS.md và index.html.
+2. Mở cùng thư mục bằng VS Code nếu muốn sửa tay. Đặt trình duyệt bên cạnh cửa sổ code. Bản HTML hiện tại chỉ cần lưu rồi tải lại trang.
+3. Chọn Trứng + Cà chua. Dự kiến có 1 món đủ nguyên liệu. Thêm Hành lá sẽ có 3 món. Ghi lại kết quả để đối chiếu sau khi chuyển sang React.
+4. Kiểm tra `git --version`, `node --version`, `npm --version`, `py --version`. Chuẩn bị Node.js LTS và Python 3.12 cho bước sau. Docker có thể để đến lúc đóng gói.
+5. Trong Codex, chọn model theo mục 1 rồi gửi yêu cầu đầu tiên dưới đây.
+
+> Đọc AGENTS.md và README.md. Làm tuần 1 trên nhánh feat/foundation. Giữ nguyên demo gốc. Chạy bản mới ở localhost, kiểm tra giao diện cùng API và đưa mình đường dẫn để xem. Giải thích từng thay đổi. Chưa deploy hoặc đẩy lên GitHub.
+
+## 3. Lộ trình và điều kiện hoàn thành
+
+| Mốc | Việc thực hiện theo thứ tự | Đủ điều kiện chuyển bước khi |
+|---|---|---|
+| [ ] Tuần 1 · Nền tảng | Tạo frontend React + TypeScript + Vite + Tailwind và backend FastAPI. Thêm GET /api/health, proxy /api cho Vite, hướng dẫn khởi động. Bắt đầu chụp ảnh nguyên liệu. | Mở được trang đầu, thấy phản hồi API và bản HTML cũ vẫn chạy. |
+| [ ] Tuần 2 · Dữ liệu | Chuẩn hóa 20 công thức cho 2 người, thiết kế ERD, tạo PostgreSQL, migration và lệnh nhập dữ liệu mẫu. | Nhập lại không trùng, tìm “thịt heo” ra “thịt lợn”, đổi được khẩu phần. |
+| [ ] Tuần 3 · Giao diện | Làm trọn luồng chọn nguyên liệu → danh sách → chi tiết → quay lại. Dùng dữ liệu mẫu trước, đưa bản xem thử lên web khi sẵn sàng. | Chạy được trên điện thoại lẫn máy tính, giữ bộ lọc khi quay lại và đạt ví dụ mục 2. |
+| [ ] Tuần 4 · Tủ lạnh | Tạo phiên đăng nhập và kho riêng, thêm/sửa/xóa từng lô, lượng, đơn vị và hạn do người dùng nhập. | Tải lại vẫn còn dữ liệu, tài khoản khác không thấy kho của nhau. |
+| [ ] Tuần 5 · Gợi ý | Tính phần thiếu theo khẩu phần, lọc ngân sách, thời gian và nguyên liệu tránh. Xếp hạng, giải thích lý do, tạo danh sách mua. | Mỗi món hiển thị rõ lượng còn thiếu, chi phí ước tính và dữ liệu giá chưa có. |
+| [ ] Tuần 6 · Dữ liệu ảnh | Chọn 10 lớp, gán nhãn khung bao, kiểm tra ảnh trùng, nguồn và quyền sử dụng. Chia theo buổi chụp. | Có thống kê từng lớp và 3 tập độc lập. |
+| [ ] Tuần 7 · Huấn luyện | Huấn luyện YOLO nhỏ bằng Colab hoặc GPU sẵn có. Ghi cấu hình, lỗi thường gặp, phiên bản dữ liệu và trọng số. | Có kết quả đo trên ảnh chưa dùng khi huấn luyện và ảnh minh họa dự đoán sai. |
+| [ ] Tuần 8 · Tích hợp AI | Chụp hoặc tải ảnh, nhận kết quả, sửa nhãn, nhập lượng, xác nhận rồi mới lưu kho. | Từ điện thoại chọn được món sau khi chụp. Nhập tay vẫn hoạt động nếu AI lỗi. |
+| [ ] Tuần 9 · Thực đơn | Dùng OR-Tools CP-SAT. Làm 1 ngày rồi 3 ngày, sau đó 7 ngày. Gộp danh sách đi chợ, trừ kho sau khi nấu. | Hai món không dùng trùng lượng tồn, tổng chi phí hợp lệ và báo rõ nếu không có phương án. |
+| [ ] Tuần 10 · Cá nhân hóa | Thu phản hồi tự nguyện, so sánh thuật toán cơ sở với xếp hạng mới. Bổ sung yêu thích và lịch sử. | Có bảng so sánh trên cùng tình huống và ghi rõ số người tham gia. |
+| [ ] Tuần 11 · Vận hành | Triển khai web, đo RAM và độ trễ, kiểm tra khôi phục dữ liệu và trải nghiệm ngoài mạng nhà. | Người khác dùng được đường dẫn HTTPS khi máy lập trình đã tắt. |
+| [ ] Tuần 12 · Bảo vệ | Chốt phiên bản, hoàn thiện báo cáo, slide, hướng dẫn cài, video và bản demo dự phòng. | Từ bản clone mới có thể chạy theo README và diễn thử trọn luồng. |
+
+**Nếu thiếu thời gian** — Giữ 20–50 món chuẩn hóa, 10 lớp ảnh, gợi ý một bữa và danh sách đi chợ. Hoàn thành triển khai và đánh giá trước khi mở rộng lên 200 món, 30 lớp, thực đơn tuần, PWA ngoại tuyến hay chatbot.
+
+## 4. Thiết kế frontend với GPT-6.3 Astra
+
+**Câu lệnh cho tuần 3** sau khi đã chọn đúng model:
+
+> Đọc mục 4 trong AGENTS.md. Thiết kế trang “Hôm nay ăn gì?” bằng React và TypeScript, ưu tiên điện thoại. Dùng dữ liệu món Việt của dự án. Cho mình xem bản chạy thật và kiểm tra ở 360, 768, 1440 px. Giữ các tương tác có ích của bản HTML. Giải thích thay đổi bằng tiếng Việt.
+
+- Trang đầu cho chọn nguyên liệu ngay, có tìm kiếm, nút chụp ảnh khi đã tích hợp và tùy chọn nhập tay. Hiển thị số người, thời gian và số tiền có thể mua thêm.
+- Điện thoại dùng thanh điều hướng Bếp nhà / Tủ lạnh / Thực đơn / Đi chợ. Máy tính đặt bộ lọc bên trái, món bên phải. Nền kem, chữ xanh đậm, ảnh đúng món có quyền sử dụng. Không dùng ảnh bịa cho món chưa có ảnh.
+- Mỗi món cho biết thời gian, khẩu phần, nguyên liệu thiếu và chi phí. Cho đổi khẩu phần trong chi tiết. Khi bấm “Đã nấu”, hiển thị lượng sắp trừ để xác nhận.
+- Có trạng thái chờ, kho trống, không có món phù hợp, giá chưa biết, mất mạng, camera bị từ chối và nhận diện sai. Hỗ trợ bàn phím, nhãn rõ ràng và không chỉ dùng màu để báo trạng thái.
+- Mở trang ở 3 độ rộng, thử thêm/bỏ nguyên liệu, quay lại, thay số người và tải lại. So sánh phần mã thay đổi trong Codex trước khi gộp nhánh.
+
+## 5. Cấu trúc kỹ thuật và dữ liệu
+
+| Thư mục dự kiến | Trách nhiệm |
+|---|---|
+| frontend/ | Trang, thành phần giao diện, gọi API, xử lý ảnh trước khi gửi |
+| backend/app/ | API, phân quyền, nghiệp vụ, truy vấn PostgreSQL và migration |
+| ai/ | Nhận diện, đánh giá, xếp hạng và tối ưu |
+| data/ | Công thức, tên đồng nghĩa, giá mẫu, nguồn và ngày cập nhật |
+| docs/ | ERD, sơ đồ luồng, báo cáo thí nghiệm và kịch bản demo |
+
+**Cơ sở dữ liệu** — users, preferences và restrictions lưu hồ sơ. ingredients, aliases và prices lưu tên chuẩn, cách gọi khác, đơn vị và giá theo ngày. inventory lưu từng lô theo người dùng. recipes, recipe_ingredients và recipe_steps lưu khẩu phần gốc, định lượng và cách nấu. Bổ sung cooking_history, ratings, meal_plans, meal_plan_items, shopping_lists và shopping_items theo nhu cầu.
+
+**API theo thứ tự** — GET /api/health → GET /api/recipes → GET, POST, PATCH, DELETE cho kho /api/inventory → POST /api/recommend → POST /api/detect → POST /api/meal-plans → POST /api/cook. Mỗi thao tác kho phải gắn với người đăng nhập. Khi xác nhận đã nấu, trừ kho và ghi lịch sử trong cùng giao dịch, dùng mã yêu cầu để tránh trừ hai lần.
+
+### Cách chạy dự kiến sau khi xây xong tuần 1
+
+Quy ước backend có `requirements.txt` và `app/main.py` với đối tượng `app`. Mở hai terminal PowerShell từ thư mục gốc. Các lệnh này chưa áp dụng cho bản HTML v0.1.
+
+**Terminal 1 · API**
+
+```powershell
+cd backend
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --reload --port 8000
+```
+
+**Terminal 2 · Web**
+
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+
+Mở địa chỉ Local do Vite in ra. Xem API tại http://127.0.0.1:8000/docs. Khi trang mở nhưng không có dữ liệu, kiểm tra http://127.0.0.1:8000/api/health rồi kiểm tra proxy. Dừng từng tiến trình bằng Ctrl+C.
+
+## 6. Thuật toán và cách chứng minh kết quả
+
+1. **Khẩu phần.** Lượng cần = lượng gốc × số người ăn / khẩu phần gốc. Gộp cùng nguyên liệu về g, ml hoặc đơn vị đếm. Không tự đổi bó ra gram khi thiếu hệ số. Lượng thiếu = max(0, lượng cần − tồn dùng được).
+2. **Ví dụ đối chiếu.** Món cho 2 người cần 200 g cà chua. Nấu cho 4 người cần 400 g. Kho còn 250 g, cần mua 150 g. Với giá giả lập 20.000 đ/kg, chi phí mua lẻ là 3.000 đ. Nếu bán theo gói thì làm tròn lên theo gói trước khi tính tiền. Thiếu giá thì ghi chưa rõ, không coi là 0 đồng.
+3. **Xếp hạng.** Lọc điều kiện bắt buộc trước. Với thành phần chưa rõ, không gắn nhãn an toàn cho người dị ứng. Chuẩn hóa mỗi tiêu chí từ 0 đến 1, điểm cao hơn là tốt hơn. Thử 35% đủ nguyên liệu, 20% tiết kiệm, 15% khẩu vị, 15% tận dụng đồ cần dùng sớm, 10% thời gian, 5% đa dạng. Khi thiếu tiêu chí tùy chọn, chuẩn hóa lại trọng số còn lại. So với bản v0.1 bằng tỷ lệ món được người dùng chấp nhận trong 5 gợi ý đầu. Ghi rõ cách xử lý khi có dưới 5 món.
+4. **Ảnh.** Bắt đầu với trứng, cà chua, cà rốt, khoai tây, hành tây, tỏi, dưa chuột, bắp cải, ngô và chanh. Chia 70/20/10 theo nhóm ảnh, chỉ tăng cường tập train. Điều chỉnh ngưỡng trên validation, giữ test cho đánh giá cuối. Báo cáo precision, recall, mAP@50, mAP@50–95 từng lớp và độ trễ trên thiết bị cụ thể. Ảnh chỉ gợi ý tên, người dùng xác nhận khối lượng.
+5. **Lập kế hoạch.** Mỗi bữa chọn món từ danh sách hợp lệ. Với từng nguyên liệu, tổng nhu cầu không vượt tồn cộng lượng mua. Giới hạn chi phí và số lần lặp. Ưu tiên giảm tiền mua thêm, sau đó giảm đồ dư. Nếu không có lời giải, nêu điều kiện có thể thay đổi và để người dùng quyết định.
+
+## 7. Đưa lên mạng và duy trì
+
+1. **GitHub.** Xem `git status` và `git diff`, chọn đúng file cần commit, đẩy nhánh rồi tạo pull request. Xem lại bản chạy và gộp vào main khi đạt yêu cầu. Gắn thẻ bản ổn định để có đường quay lại.
+2. **Neon.** Tạo PostgreSQL cho bản demo. Đưa DATABASE_URL vào biến môi trường của backend. Tạo migration, chạy trên dữ liệu thử rồi mới áp dụng cho bản dùng chung. Không đưa chuỗi kết nối vào frontend.
+3. **Render.** Dùng một Web Service kết nối repo. Chuẩn bị Dockerfile nhiều giai đoạn, build frontend bằng npm ci và npm run build, chép dist vào ảnh chạy FastAPI. Phục vụ /api trước rồi mới đến các file React. Cấu hình Uvicorn lắng nghe 0.0.0.0 và cổng PORT do host cấp. Đặt đường kiểm tra /api/health.
+4. **Ảnh và AI.** Xử lý xong thì xóa ảnh tạm theo mặc định. Nếu cần lưu lâu dài, dùng kho đối tượng có phân quyền. Đo RAM và độ trễ mô hình trước khi thuê máy. Nếu vượt tài nguyên, giữ nhập tay và tách dịch vụ nhận diện hoặc thử mô hình nhẹ trên trình duyệt.
+5. **Nghiệm thu.** Gửi URL HTTPS cho người thử. Dùng điện thoại qua 4G, kiểm tra đăng nhập, camera, lưu kho, gợi ý, nấu và tải lại. Xác nhận dữ liệu còn sau lần triển khai mới. Đo cả lần mở đầu sau khi dịch vụ nghỉ.
+6. **Duy trì.** Mỗi tuần xem lỗi API, dung lượng, hạn mức và chi phí. Sao lưu trước khi đổi schema và định kỳ thử khôi phục sang database riêng. Nếu bản mới lỗi, quay lại bản ứng dụng ổn định tương thích với schema. Kiểm tra giá và giới hạn trước khi bật gói trả phí. Không cần mua tên miền để demo.
+
+## 8. Bàn giao và bảo vệ
+
+- [ ] README có hướng dẫn chạy từ máy mới, biến môi trường mẫu, phiên bản phụ thuộc và cách tải trọng số.
+- [ ] Repo có mã nguồn, migration, dữ liệu mẫu, giấy phép dữ liệu, lịch sử thay đổi và bản phát hành.
+- [ ] Báo cáo gồm bài toán, nghiên cứu liên quan, thiết kế, phương pháp, thực nghiệm, hạn chế và hướng phát triển. Ghi riêng mục tiêu và số đo thực tế.
+- [ ] Demo 7 phút. Chụp ảnh → sửa một nhãn → nhập khẩu phần → giới hạn ngân sách → xem lý do chọn món → tạo danh sách mua → xác nhận đã nấu → xem kho giảm. Chuẩn bị video và ảnh mẫu nếu mất mạng.
+
+**Câu lệnh tiếp tục phiên sau**
+
+> Đọc AGENTS.md, kiểm tra nhánh và thay đổi hiện có. Tóm tắt mốc đã đạt, làm mốc chưa hoàn thành tiếp theo, chỉ rõ cách mình xem kết quả trên máy và cập nhật tiến độ sau khi hoàn tất.
+
+**Tài liệu tham khảo** · [Chọn model OpenAI](https://developers.openai.com/api/docs/guides/model-selection) · [Ứng dụng Windows](https://learn.chatgpt.com/docs/windows/windows-app) · [Render FastAPI](https://render.com/docs/deploy-fastapi) · [Giới hạn Render Free](https://render.com/docs/free) · [Neon](https://neon.com/pricing)
