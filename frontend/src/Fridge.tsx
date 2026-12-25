@@ -1,3 +1,4 @@
+import { availableStock, type Stock } from './planner'
 import { useState, useEffect, useRef } from 'react'
 import { Refrigerator, X, Pencil, Trash2, LogOut } from 'lucide-react'
 
@@ -36,7 +37,7 @@ export default function Fridge({
   apply,
 }: {
   ingredients: string[]
-  apply: (values: string[]) => void
+  apply: (values: string[], amounts?: Stock) => void
 }) {
   const ref = useRef<HTMLDialogElement>(null)
   const [email, user] = useState('')
@@ -282,13 +283,24 @@ export default function Fridge({
                 </div>
               ))}
               <small>
-                Chọn các loại đã có trong công thức, bỏ qua lô quá hạn. Chưa đối chiếu khối lượng.
+                Chọn các loại đã có trong công thức, bỏ qua lô quá hạn. Cộng các lô cùng đơn vị. Bấm lại
+                sau mỗi lần sửa tủ để cập nhật gợi ý.
               </small>
               <button
                 className="action"
                 disabled={!available.length || busy}
                 onClick={() => {
-                  apply(available)
+                  const date = new Date()
+                  const today = new Date(date.getTime() - date.getTimezoneOffset() * 60000)
+                    .toISOString()
+                    .slice(0, 10)
+                  apply(
+                    available,
+                    availableStock(
+                      lots.filter((l) => available.includes(l.name)),
+                      today,
+                    ),
+                  )
                   ref.current?.close()
                 }}
               >

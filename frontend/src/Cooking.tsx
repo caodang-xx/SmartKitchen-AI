@@ -1,20 +1,23 @@
+import { gapLabel, money, type assess } from './planner'
 import { instructions } from './cooking/compiler'
 import { useEffect, useRef, useState } from 'react'
 import { Check, CookingPot, X } from 'lucide-react'
 import Guide from './cooking/Guide'
-import { photo, portion, type Dish } from './catalog'
+import { photo, type Dish } from './catalog'
 
 type Props = {
   dish: Dish
   people: number
   close: () => void
   setPeople: (n: number) => void
-  missing: string[]
+  plan: ReturnType<typeof assess>
   add: (items: string[]) => void
 }
 
-export default function Cooking({ dish, people, close, setPeople, missing, add }: Props) {
-  const [added, mark] = useState(false)
+export default function Cooking({ dish, people, close, setPeople, plan, add }: Props) {
+  const [addedFor, mark] = useState(0)
+  const added = addedFor === people
+  const { missing } = plan
   const dialog = useRef<HTMLDialogElement>(null)
   const [step, setStep] = useState(-1)
   const steps = instructions(dish.steps)
@@ -74,31 +77,46 @@ export default function Cooking({ dish, people, close, setPeople, missing, add }
               </select>
             </div>
             <ul className="portions">
-              {dish.items.map((item, i) => (
-                <li key={item}>
+              {plan.lines.map((line) => (
+                <li key={line.name}>
                   <span>
-                    {item}
-                    {!missing.includes(item) && <Check size={15} />}
+                    {line.name}
+                    {line.gap === 0 && <Check size={15} />}
                   </span>
-                  <b>{portion(dish, i, people)}</b>
+                  <div className="need">
+                    <b>
+                      {line.need.toLocaleString('vi-VN')} {line.unit}
+                    </b>
+                    {line.gap === null ? (
+                      <small>Kiểm tra đơn vị</small>
+                    ) : line.gap > 0 ? (
+                      <small>
+                        Mua {line.gap.toLocaleString('vi-VN')} {line.unit} ·{' '}
+                        {line.cost === null ? 'Chưa có giá' : money(line.cost)}
+                      </small>
+                    ) : null}
+                  </div>
                 </li>
               ))}
             </ul>
+            <p className="cost">{plan.status}</p>
             <small>
-              Dầu ăn, muối, đường và nước mắm tùy khẩu vị. Kiểm tra lượng thực tế trước khi nấu.
+              {plan.assumed ? 'Nguyên liệu chưa nhập lượng được tạm tính là đủ. ' : ''}Giá giả lập, chưa
+              gồm gia vị. Dầu ăn, muối, đường và nước mắm tùy khẩu vị. Kiểm tra lượng thực tế trước khi
+              nấu.
             </small>
             {!!missing.length && (
               <button
                 className="add"
                 onClick={() => {
-                  add(missing)
-                  mark(true)
+                  add(missing.map(gapLabel))
+                  mark(people)
                 }}
                 disabled={added}
               >
                 {added
                   ? 'Đã thêm vào danh sách đi chợ'
-                  : '+ Thêm ' + missing.length + ' nguyên liệu thiếu vào danh sách đi chợ'}
+                  : '+ Thêm ' + missing.length + ' mục vào danh sách đi chợ'}
               </button>
             )}
             <ol className="my-5 list-decimal pl-5 space-y-2">

@@ -52,7 +52,3 @@ export function rank(dish: Dish) {
   const position = order.indexOf(dish.name)
   return position < 0 ? order.length : position
 }
-export function portion(dish: Dish, i: number, people: number) {
-  const amount = (dish.amounts[i] * people) / dish.servings
-  return dish.items[i] === 'Trứng' ? Math.ceil(amount) + ' quả' : amount.toLocaleString('vi-VN') + ' g'
-}
