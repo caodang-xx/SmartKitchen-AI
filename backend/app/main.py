@@ -3,7 +3,26 @@ import os
 from pathlib import Path
 from fastapi import FastAPI
 
-app = FastAPI(title="SmartKitchen", version="0.3.0")
+from contextlib import asynccontextmanager
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
+from .inventory import router, schema, engine
+
+
+@asynccontextmanager
+async def lifespan(app):
+    schema.create_all(engine)
+    yield
+    engine.dispose()
+
+
+app = FastAPI(title="SmartKitchen", version="0.4.0", lifespan=lifespan)
+app.include_router(router)
+
+
+@app.exception_handler(RequestValidationError)
+async def invalid_input(request, exc):
+    return JSONResponse(status_code=422, content={"detail": "Kiểm tra lại các trường đã nhập."})
 
 
 @app.get("/api/health")
