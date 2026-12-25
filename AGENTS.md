@@ -143,3 +143,9 @@ Tuần 4 · feat/auth-inventory dựa trên feat/foundation. Đã build frontend
 - Nhánh dựa trên feat/auth-inventory. Đã làm lại trang chọn nguyên liệu, danh sách món Việt, chi tiết, chỉ dẫn nấu, yêu thích và danh sách mua. Có hỗ trợ giảm chuyển động. Ảnh minh họa AI tách biệt với dữ liệu huấn luyện.
 - Đã chạy build và build:offline. Kiểm tra XEM-NGAY.html bằng Chromium ở 360, 768 và 1440 px. Trứng + Cà chua cho 1 món đủ loại nguyên liệu, thêm Hành lá cho 3 món. Đã thử tìm “thit heo”, lọc, đổi khẩu phần, mở hướng dẫn, quay lại, tải lại, lưu món và xóa mục đã mua.
 - Chưa kiểm tra trên thiết bị thật hoặc triển khai công khai. Còn xác minh phần tài khoản, dữ liệu và phân quyền của tuần 4. Gợi ý và danh sách mua mới so khớp theo loại. Phần định lượng, tiền mua thêm và giới hạn ngân sách thuộc tuần 5.
+
+### Hướng dẫn nấu hoạt hình · feat/cooking-animation
+
+- Kế thừa feat/kitchen-redesign. Trong `frontend/src/cooking/`, 22 kiểu thao tác được sắp thành 131 cảnh cho 56 bước của 20 món. Mỗi bước lặp tại chỗ và có nút điều khiển. Giữ nguyên văn bản, dữ liệu, API và số bước của mỗi món.
+- Đã chạy TypeScript, build Vite và build:offline. Chromium 360 px đã đi qua toàn bộ các bước của bản mở nhanh ở chế độ giảm chuyển động. Đã kiểm tra phát, tạm dừng, tự đổi cảnh trong bước, phát lại, quay về công thức và đóng bằng Esc với món trứng xào cà chua.
+- Đã chạy Vite với FastAPI, nhận 20 công thức qua API và thử món canh bí đỏ nấu tôm ở 390 × 844, 844 × 390, 768 × 900 và 1440 × 900 px. Chưa thử trên thiết bị thật. Giữ nguyên các đầu việc còn lại của tuần 4 và 5.
