@@ -1,3 +1,4 @@
+import { assess, fits, gapLabel, unit, type Stock } from './planner'
 import RecipeLab from './cooking/RecipeLab'
 import { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
@@ -40,6 +41,9 @@ function Kitchen() {
   const [category, choose] = useState('Tất cả')
   const [filters, toggleFilters] = useState(false)
   const [local, setLocal] = useState(offline)
+  const [budget, setBudget] = useState<number | null>(null)
+  const [avoid, setAvoid] = useState<string[]>([])
+  const [stock, setStock] = useState<Stock>({})
   const pantry = useSaved('sk-pantry', [])
   const favorites = useSaved('sk-favorites', [])
   const cart = useSaved('sk-shopping', [])
@@ -73,28 +77,39 @@ function Kitchen() {
   }
   const selected = pantry.values
   const results = dishes
-    .map((d) => ({ ...d, missing: d.items.filter((i) => !selected.includes(i)) }))
+    .map((d) => ({ ...d, plan: assess(d, people, selected, stock) }))
+    .filter((d) => fits(d.plan, budget, avoid))
     .filter((d) =>
-      saved ? favorites.values.includes(d.name) : !selected.length || d.missing.length < d.items.length,
+      saved
+        ? favorites.values.includes(d.name)
+        : !selected.length || d.items.some((item) => selected.includes(item)),
     )
     .filter(
-      (d) => categories[category](d) && (!limit || d.time <= limit) && (!ready || !d.missing.length),
+      (d) =>
+        categories[category](d) && (!limit || d.time <= limit) && (!ready || !d.plan.missing.length),
     )
     .sort(
       (a, b) =>
-        (selected.length ? a.missing.length - b.missing.length || a.time - b.time : 0) ||
-        rank(a) - rank(b),
+        (selected.length || budget !== null
+          ? a.plan.missing.length - b.plan.missing.length ||
+            (a.plan.cost ?? Infinity) - (b.plan.cost ?? Infinity) ||
+            a.time - b.time
+          : 0) || rank(a) - rank(b),
     )
-  const readyCount = results.filter((d) => !d.missing.length).length
+  const readyCount = results.filter((d) => !d.plan.missing.length).length
   function reset() {
     choose('Tất cả')
     setLimit(0)
     setReady(false)
+    setBudget(null)
+    setAvoid([])
   }
   function change(items: string[]) {
+    setStock((prev) =>
+      Object.fromEntries(Object.entries(prev).filter(([name]) => items.includes(name))),
+    )
     pantry.replace(items)
     setSaved(false)
-    reset()
   }
   function reveal() {
     setSaved(false)
@@ -106,8 +121,10 @@ function Kitchen() {
     scrollTo(document.body)
   }
   function add(items: string[]) {
-    cart.replace([...new Set([...cart.values, ...items])])
-    checked.replace(checked.values.filter((i) => !items.includes(i)))
+    const prefix = current?.name + ' · '
+    items = items.map((i) => prefix + i)
+    cart.replace([...new Set([...cart.values.filter((v) => !v.startsWith(prefix)), ...items])])
+    checked.replace(checked.values.filter((i) => !i.startsWith(prefix)))
   }
 
   return (
@@ -132,8 +149,9 @@ function Kitchen() {
           ) : (
             <Fridge
               ingredients={ingredients}
-              apply={(items) => {
+              apply={(items, amounts) => {
                 change(items)
+                setStock(amounts ?? {})
                 if (items.length) reveal()
               }}
             />
@@ -206,14 +224,60 @@ function Kitchen() {
               onClick={() => toggleFilters(!filters)}
             >
               <SlidersHorizontal size={17} /> Bộ lọc
-              {(ready || limit > 0) && <sup>{+ready + Number(limit > 0)}</sup>}
+              {(ready || limit > 0 || budget !== null || avoid.length > 0) && (
+                <sup>
+                  {+ready + Number(limit > 0) + Number(budget !== null) + Number(avoid.length > 0)}
+                </sup>
+              )}
             </button>
           </div>
           {selected.length > 0 && results.length > 0 && (
             <p className="summary" aria-live="polite">
-              <strong>{readyCount} món đủ loại nguyên liệu</strong>
-              {readyCount < results.length && <> · {results.length - readyCount} món cần mua thêm</>}
+              <strong>{readyCount} món có thể nấu</strong>
+              {readyCount < results.length && (
+                <> · {results.length - readyCount} món cần mua hoặc kiểm tra</>
+              )}
+              {selected.some((name) => !Object.hasOwn(stock, name)) && (
+                <span style={{ display: 'block', fontSize: 13 }}>
+                  Tạm tính đủ với nguyên liệu chưa nhập lượng.
+                </span>
+              )}
             </p>
+          )}
+          {selected.length > 0 && (
+            <details className="amount-panel">
+              <summary>Điều chỉnh lượng đang có · {people} người</summary>
+              <p>
+                Lượng dùng cho lần tìm này. Để trống nếu tạm tính là đủ. Tải lại trang sẽ xóa định
+                lượng.
+              </p>
+              <div>
+                {selected.map((name) => (
+                  <label key={name}>
+                    {name}
+                    <input
+                      type="number"
+                      min="0"
+                      max="1000000"
+                      aria-label={'Lượng ' + name}
+                      placeholder={stock[name] === null ? 'Kiểm tra' : 'Tạm đủ'}
+                      value={stock[name] ?? ''}
+                      onChange={(e) => {
+                        const next = { ...stock }
+                        if (e.target.value === '') delete next[name]
+                        else
+                          next[name] = Math.min(
+                            1000000,
+                            Math.max(0, Math.floor(Number(e.target.value))),
+                          )
+                        setStock(next)
+                      }}
+                    />
+                    {unit(name)}
+                  </label>
+                ))}
+              </div>
+            </details>
           )}
           {filters && (
             <div className="filter-panel">
@@ -232,7 +296,43 @@ function Kitchen() {
                 <input type="checkbox" checked={ready} onChange={() => setReady(!ready)} /> Chỉ món đủ
                 nguyên liệu
               </label>
+              <label>
+                Tiền mua thêm (đ)
+                <input
+                  className="budget"
+                  type="number"
+                  min="0"
+                  step="1000"
+                  placeholder="Không giới hạn"
+                  value={budget ?? ''}
+                  onChange={(e) =>
+                    setBudget(e.target.value === '' ? null : Math.max(0, Number(e.target.value)))
+                  }
+                />
+              </label>
+              <details className="exclude">
+                <summary>Loại trừ nguyên liệu ({avoid.length})</summary>
+                <div className="pills">
+                  {ingredients.map((name) => (
+                    <button
+                      key={name}
+                      aria-pressed={avoid.includes(name)}
+                      onClick={() =>
+                        setAvoid(
+                          avoid.includes(name) ? avoid.filter((n) => n !== name) : [...avoid, name],
+                        )
+                      }
+                    >
+                      {name}
+                    </button>
+                  ))}
+                </div>
+              </details>
               <button onClick={reset}>Đặt lại</button>
+              <p className="price-note">
+                Giá giả lập, tính theo lượng mua lẻ, chưa gồm gia vị. Khi đặt ngân sách, món thiếu giá
+                hoặc không đổi được đơn vị sẽ bị ẩn. Chỉ lọc các nguyên liệu được liệt kê.
+              </p>
             </div>
           )}
           <div className="tabs">
@@ -292,17 +392,23 @@ function Kitchen() {
                     </span>
                     <span className="meta">
                       {selected.length ? (
-                        dish.missing.length ? (
-                          'Thiếu ' + dish.missing.join(', ')
+                        dish.plan.missing.length ? (
+                          dish.plan.missing.map(gapLabel).join(' · ')
                         ) : (
                           <b>
-                            <Check size={15} /> Đủ loại nguyên liệu
+                            <Check size={15} /> {dish.plan.status}
                           </b>
                         )
                       ) : (
                         dish.items.join(' · ')
                       )}
                     </span>
+                    {(selected.length > 0 || budget !== null) && dish.plan.missing.length > 0 && (
+                      <span className="cost">
+                        {dish.plan.status}
+                        {dish.plan.cost !== null ? ' · Giá mẫu' : ''}
+                      </span>
+                    )}
                   </button>
                   <button
                     className="heart"
@@ -328,7 +434,7 @@ function Kitchen() {
           dish={current}
           people={people}
           setPeople={setPeople}
-          missing={current.items.filter((i) => !selected.includes(i))}
+          plan={assess(current, people, selected, stock)}
           add={add}
           close={() => show(null)}
         />
@@ -367,6 +473,10 @@ function Kitchen() {
             <p className="mt-5">Mở công thức và thêm nguyên liệu còn thiếu để tạo danh sách.</p>
           ) : (
             <>
+              <small>
+                Mỗi món dùng số lượng tại lúc thêm. Thêm lại để cập nhật. Các món tính riêng, chưa chia
+                lượng tồn chung.
+              </small>
               {cart.values.map((item) => (
                 <label className="shopping-item" key={item}>
                   <input
@@ -408,7 +518,11 @@ function Kitchen() {
               <button
                 key={item}
                 aria-pressed={selected.includes(item)}
-                onClick={() => pantry.toggle(item)}
+                onClick={() =>
+                  change(
+                    selected.includes(item) ? selected.filter((n) => n !== item) : [...selected, item],
+                  )
+                }
               >
                 {item}
               </button>

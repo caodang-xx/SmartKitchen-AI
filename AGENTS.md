@@ -155,3 +155,8 @@ Tuần 4 · feat/auth-inventory dựa trên feat/foundation. Đã build frontend
 - Nhánh kế thừa feat/cooking-animation. Công thức mới hoặc đổi hướng dẫn dùng bộ quy tắc tiếng Việt trong compiler.ts. Giữ 20 kịch bản gốc khi khớp nội dung. Cuối danh sách có chỗ dán công thức thử mà không lưu dữ liệu.
 - Đã chạy 5 kiểm thử Node, build, build:offline, đi qua 131 cảnh gốc và thử ô nhập ở 360 và 900 px. Kiểm tra món mới cùng món sửa hướng dẫn bằng phản hồi API mô phỏng trên bản build.
 - Chưa dùng mô hình học máy. Chưa đánh giá độ chính xác trên tập công thức lớn. Kiểm tra thủ công những câu ghép, tên nguyên liệu lạ và thao tác chưa hỗ trợ trước khi mở rộng bộ món.
+
+### Tuần 5 · feat/portion-planner
+
+- Kế thừa feat/recipe-animations. Đã ghép định lượng theo khẩu phần, cộng lô còn hạn, lọc thời gian, ngân sách và tên nguyên liệu cần tránh, xếp hạng và danh sách đi chợ theo từng món. Giá giả lập. Chọn tên mà chưa nhập lượng được tạm tính là đủ. Cần lấy lại gợi ý sau khi sửa tủ.
+- Đã chạy 8 kiểm thử Node, build, build:offline và thử trình duyệt 360, 1280 px. FastAPI + SQLite tạm ở 390 px đã cộng hai lô 100 và 150 g, loại lô hết hạn, cho kết quả thiếu 150 g cà chua khi nấu cho 4 người. Chưa thử PostgreSQL, thiết bị thật, phân tách hai tài khoản hoặc phân bổ tồn giữa nhiều món.

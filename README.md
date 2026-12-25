@@ -1,6 +1,6 @@
 # SmartKitchen · Hôm nay ăn gì?
 
-Chọn nguyên liệu đang có để tìm món Việt phù hợp, xem còn thiếu gì và đưa nguyên liệu cần mua vào danh sách đi chợ. Nhánh `feat/recipe-animations` kế thừa phần tài khoản và tủ lạnh ở tuần 4.
+Chọn nguyên liệu đang có để tìm món Việt phù hợp, xem còn thiếu gì và đưa nguyên liệu cần mua vào danh sách đi chợ. Nhánh `feat/portion-planner` kế thừa phần tài khoản và tủ lạnh ở tuần 4.
 
 ## Xem thử trong một phút
 
@@ -11,7 +11,17 @@ Mở `XEM-NGAY.html` bằng Chrome hoặc Edge. Nếu đang xem trên GitHub, ch
 3. Mở công thức, đổi khẩu phần từ 2 thành 4 người và chọn **Bắt đầu nấu** để xem từng bước. Dùng Esc để quay lại mà vẫn giữ bộ lọc.
 4. Bấm trái tim để lưu món. Mở một món còn thiếu nguyên liệu rồi thêm vào danh sách **Đi chợ**. Đánh dấu và xóa các mục đã mua. Lựa chọn nguyên liệu, món yêu thích và danh sách mua được lưu ở trình duyệt khi bộ nhớ cục bộ khả dụng.
 
-Gợi ý ưu tiên số loại còn thiếu ít nhất, sau đó đến thời gian nấu. Hiện tại chỉ so khớp tên, chưa trừ lượng tồn hoặc tính giá. Định lượng trong công thức thay đổi theo số người, trứng làm tròn lên từng quả. Ảnh minh họa món Việt trong `frontend/public/food` được tạo bằng AI, chỉ dùng cho giao diện. Phần nhận diện nguyên liệu bằng camera chưa tích hợp.
+## Gợi ý theo lượng đang có và ngân sách
+
+1. Chọn **Trứng** và **Cà chua**, bấm **Tìm món**. Mở **Điều chỉnh lượng đang có** và nhập 6 quả trứng, 250 g cà chua. Trên bản có tài khoản, có thể lấy lượng từ **Tủ lạnh → Gợi ý**. Sau khi sửa kho hoặc qua ngày mới hãy lấy lại dữ liệu.
+2. Chọn **Trứng xào cà chua** và đổi thành 4 người. Công thức cần 6 quả trứng và 400 g cà chua. Còn thiếu 150 g cà chua, tương đương 3.000 đồng theo giá giả lập 20.000 đồng/kg. Thử thêm vào **Đi chợ**.
+3. Đóng công thức và vào **Bộ lọc**. Nhập 2999 để loại món trên, 3000 để giữ lại. Có thể lọc thời gian và loại trừ nhiều nguyên liệu theo tên được liệt kê. Bộ lọc không kiểm tra dị ứng hoặc thành phần ẩn.
+
+Mỗi món được tính riêng. Xếp theo số nguyên liệu thiếu, tiền mua thêm rồi thời gian nấu khi có lựa chọn hoặc ngân sách. Lượng thiếu bằng phần nhu cầu vượt quá lượng còn sử dụng được. Trứng làm tròn lên. Tên đã chọn nhưng chưa nhập lượng được tạm tính là đủ. Định lượng chỉ áp dụng trong lần tìm hiện tại, tải lại sẽ giữ tên nhưng xóa lượng. Không quy đổi bó, củ, hộp sang gam. Khi có giới hạn chi, loại món không thể tính tổng do thiếu giá hoặc sai đơn vị.
+
+Giá ở `frontend/src/planner.ts` là số giả lập để kiểm thử, không phải giá thị trường. Chưa tính gia vị, quy cách đóng gói hay chia tồn kho giữa nhiều món. Danh sách mua lưu lượng tại lúc bấm thêm và thay các dòng cùng món khi thêm lại. Không tự trừ kho. Chạy `node --experimental-strip-types --test tests/*.test.mjs` trong frontend để kiểm tra các quy tắc.
+
+Ảnh minh họa món Việt trong `frontend/public/food` được tạo bằng AI, chỉ dùng cho giao diện. Phần nhận diện nguyên liệu bằng camera chưa tích hợp.
 
 ## Nấu theo hoạt hình
 
@@ -92,7 +102,7 @@ npm run build:offline
 Nếu chưa clone:
 
 ```powershell
-git clone -b feat/recipe-animations https://github.com/caodang-xx/SmartKitchen-AI.git
+git clone -b feat/portion-planner https://github.com/caodang-xx/SmartKitchen-AI.git
 cd SmartKitchen-AI
 ```
 
@@ -100,7 +110,7 @@ Nếu đã clone, chạy tại thư mục repo sau khi lưu thay đổi đang l�
 
 ```powershell
 git fetch origin
-git switch feat/recipe-animations
+git switch feat/portion-planner
 git pull --ff-only
 ```
 
