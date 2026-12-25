@@ -1,0 +1,166 @@
+{
+  "excluded": {
+    "stock_name": 8,
+    "variants": 1364,
+    "duplicate_boxes": 14,
+    "similar": 12,
+    "frames_skipped": 2345
+  },
+  "images": 1787,
+  "boxes": 14186,
+  "train": {
+    "images": 1275,
+    "boxes": 12155,
+    "groups": 132,
+    "by_source": {
+      "food": 128,
+      "fridge": 229,
+      "bangla": 918
+    },
+    "per_class": {
+      "Trứng": {
+        "images": 132,
+        "boxes": 190
+      },
+      "Cà chua": {
+        "images": 624,
+        "boxes": 3114
+      },
+      "Cà rốt": {
+        "images": 403,
+        "boxes": 923
+      },
+      "Khoai tây": {
+        "images": 339,
+        "boxes": 1027
+      },
+      "Hành tây": {
+        "images": 18,
+        "boxes": 80
+      },
+      "Tỏi": {
+        "images": 17,
+        "boxes": 69
+      },
+      "Dưa chuột": {
+        "images": 495,
+        "boxes": 4081
+      },
+      "Bắp cải": {
+        "images": 165,
+        "boxes": 384
+      },
+      "Ngô": {
+        "images": 112,
+        "boxes": 143
+      },
+      "Chanh": {
+        "images": 592,
+        "boxes": 2144
+      }
+    }
+  },
+  "val": {
+    "images": 365,
+    "boxes": 1509,
+    "groups": 43,
+    "by_source": {
+      "food": 42,
+      "fridge": 323
+    },
+    "per_class": {
+      "Trứng": {
+        "images": 131,
+        "boxes": 615
+      },
+      "Cà chua": {
+        "images": 99,
+        "boxes": 244
+      },
+      "Cà rốt": {
+        "images": 97,
+        "boxes": 318
+      },
+      "Khoai tây": {
+        "images": 5,
+        "boxes": 52
+      },
+      "Hành tây": {
+        "images": 7,
+        "boxes": 24
+      },
+      "Tỏi": {
+        "images": 8,
+        "boxes": 30
+      },
+      "Dưa chuột": {
+        "images": 92,
+        "boxes": 131
+      },
+      "Bắp cải": {
+        "images": 67,
+        "boxes": 74
+      },
+      "Ngô": {
+        "images": 5,
+        "boxes": 11
+      },
+      "Chanh": {
+        "images": 7,
+        "boxes": 10
+      }
+    }
+  },
+  "test": {
+    "images": 147,
+    "boxes": 522,
+    "groups": 21,
+    "by_source": {
+      "food": 18,
+      "fridge": 129
+    },
+    "per_class": {
+      "Trứng": {
+        "images": 47,
+        "boxes": 232
+      },
+      "Cà chua": {
+        "images": 32,
+        "boxes": 163
+      },
+      "Cà rốt": {
+        "images": 18,
+        "boxes": 18
+      },
+      "Khoai tây": {
+        "images": 2,
+        "boxes": 6
+      },
+      "Hành tây": {
+        "images": 2,
+        "boxes": 8
+      },
+      "Tỏi": {
+        "images": 4,
+        "boxes": 13
+      },
+      "Dưa chuột": {
+        "images": 26,
+        "boxes": 36
+      },
+      "Bắp cải": {
+        "images": 17,
+        "boxes": 19
+      },
+      "Ngô": {
+        "images": 3,
+        "boxes": 7
+      },
+      "Chanh": {
+        "images": 9,
+        "boxes": 20
+      }
+    }
+  },
+  "manifest_sha256": "b12059a8e30f17dc49af020514cc19ea5427c6cedf65f98c4ea7a3d3e0e7be14"
+}

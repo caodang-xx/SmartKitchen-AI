@@ -1,6 +1,6 @@
 # SmartKitchen · Dữ liệu ảnh nguyên liệu
 
-Mục tiêu của tuần 6 là tạo dữ liệu phát hiện đối tượng. Mỗi vật nhìn thấy được đánh dấu bằng một khung. Chưa có mô hình nhận diện trong thư mục này.
+Mục tiêu của tuần 6 là tạo dữ liệu phát hiện đối tượng. Mỗi vật nhìn thấy được đánh dấu bằng một khung. Xem [bộ public-v1 và cách huấn luyện](PUBLIC.md). Phần dưới dùng cho bộ mẫu nhỏ và ảnh tự chụp.
 
 ## Thử trên Windows
 
@@ -8,7 +8,7 @@ Mở PowerShell trong thư mục gốc của repo, sau khi lưu những thay đ�
 
 ```powershell
 git fetch origin
-git switch feat/ingredient-dataset
+git switch feat/detection-data
 cd ai
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
@@ -51,4 +51,4 @@ Lần đầu cần mạng. Nếu bị ngắt, chạy lại để tải tiếp. K
 - `images/{train,val,test}` và `labels/{train,val,test}` dùng chung tên cơ sở. Ảnh được xoay theo EXIF và thu nhỏ cạnh dài tối đa 1280 px. Mỗi dòng nhãn gồm ID lớp, tâm x, tâm y, chiều rộng, chiều cao chuẩn hóa. [Quy cách YOLO](https://docs.ultralytics.com/datasets/detect/).
 - `data.yaml` chứa đường dẫn tuyệt đối của bản xuất trên máy hiện tại. Nếu chuyển sang Colab, sửa trường path cho đúng nơi đặt thư mục.
 - Công cụ kiểm tra mã lớp, tọa độ, khung lặp, thiếu nguồn, ảnh đổi nội dung và ảnh trùng pixel sau chuẩn hóa. Ảnh gần giống vẫn cần rà soát thủ công. Thư mục work không được Git theo dõi.
-- Chạy `.\.venv\Scripts\python.exe -m unittest -v` từ thư mục ai. Không cần GPU cho bước này.
+- Với môi trường tối thiểu chạy `.\.venv\Scripts\python.exe -m unittest test_dataset -v` từ thư mục ai. Không cần GPU cho bước này.

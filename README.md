@@ -1,12 +1,12 @@
 # SmartKitchen · Hôm nay ăn gì?
 
-Chọn nguyên liệu đang có để tìm món Việt phù hợp, xem còn thiếu gì và đưa nguyên liệu cần mua vào danh sách đi chợ. Nhánh `feat/ingredient-dataset` kế thừa phần tài khoản và tủ lạnh ở tuần 4.
+Chọn nguyên liệu đang có để tìm món Việt phù hợp, xem còn thiếu gì và đưa nguyên liệu cần mua vào danh sách đi chợ. Nhánh `feat/detection-data` kế thừa phần tài khoản và tủ lạnh ở tuần 4.
 
 ## Tuần 6 · Chuẩn bị dữ liệu nhận diện
 
 [Hướng dẫn gán nhãn và xuất bộ YOLO](ai/README.md) · [Thống kê bộ mẫu](ai/sample-report.json)
 
-Có 14 ảnh mẫu có thể tải về và 74 khung của 10 loại nguyên liệu để thử quy trình. Công cụ chạy riêng trên máy, không cần GPU. Chưa huấn luyện mô hình hay tích hợp camera vào web.
+Bộ public-v1 có 1.787 ảnh và 14.186 khung cho 10 lớp. [Dựng dữ liệu và chạy YOLO](ai/PUBLIC.md) · [Thống kê từng lớp](ai/public-report.json). Đã thử huấn luyện trên CPU. Chưa tích hợp nhận diện vào web. Bộ 14 ảnh mẫu vẫn chạy riêng.
 
 ## Xem thử trong một phút
 
@@ -108,7 +108,7 @@ npm run build:offline
 Nếu chưa clone:
 
 ```powershell
-git clone -b feat/ingredient-dataset https://github.com/caodang-xx/SmartKitchen-AI.git
+git clone -b feat/detection-data https://github.com/caodang-xx/SmartKitchen-AI.git
 cd SmartKitchen-AI
 ```
 
@@ -116,7 +116,7 @@ Nếu đã clone, chạy tại thư mục repo sau khi lưu thay đổi đang l�
 
 ```powershell
 git fetch origin
-git switch feat/ingredient-dataset
+git switch feat/detection-data
 git pull --ff-only
 ```
 
