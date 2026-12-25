@@ -137,3 +137,9 @@ Tuần 3 đã build giao diện hướng dẫn từng bước và lọc thời g
 Quy trình từ tuần 3: lưu trực tiếp trên GitHub. Bản gộp tuần 1–3 nằm trên nhánh feat/foundation; PostgreSQL và tương tác tuần 3 còn cần xác minh. Mốc tiếp theo: tuần 4, tài khoản và tủ lạnh.
 
 Tuần 4 · feat/auth-inventory dựa trên feat/foundation. Đã build frontend, có API tài khoản và CRUD theo lô, SQLite mặc định hoặc PostgreSQL. Còn xác minh đăng nhập, phân tách hai tài khoản và lưu sau tải lại trên cả hai cơ sở dữ liệu.
+
+### Giao diện sau tuần 4 · feat/kitchen-redesign
+
+- Nhánh dựa trên feat/auth-inventory. Đã làm lại trang chọn nguyên liệu, danh sách món Việt, chi tiết, chỉ dẫn nấu, yêu thích và danh sách mua. Có hỗ trợ giảm chuyển động. Ảnh minh họa AI tách biệt với dữ liệu huấn luyện.
+- Đã chạy build và build:offline. Kiểm tra XEM-NGAY.html bằng Chromium ở 360, 768 và 1440 px. Trứng + Cà chua cho 1 món đủ loại nguyên liệu, thêm Hành lá cho 3 món. Đã thử tìm “thit heo”, lọc, đổi khẩu phần, mở hướng dẫn, quay lại, tải lại, lưu món và xóa mục đã mua.
+- Chưa kiểm tra trên thiết bị thật hoặc triển khai công khai. Còn xác minh phần tài khoản, dữ liệu và phân quyền của tuần 4. Gợi ý và danh sách mua mới so khớp theo loại. Phần định lượng, tiền mua thêm và giới hạn ngân sách thuộc tuần 5.
