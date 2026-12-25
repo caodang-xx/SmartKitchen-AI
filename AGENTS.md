@@ -166,3 +166,9 @@ Tuần 4 · feat/auth-inventory dựa trên feat/foundation. Đã build frontend
 - Thêm ai/dataset.py, công cụ vẽ khung cục bộ, kiểm tra dữ liệu, xuất YOLO và trang rà soát. Ảnh thật và bản xuất giữ ngoài Git. Danh mục mẫu dùng thông tin giấy phép từ Openverse, cần đối chiếu nguồn trước khi phân phối lại.
 - 14 ảnh mẫu, 74 khung, 13 nhóm theo người đăng. Train 10 ảnh, val 3, test 1. Chỉ dùng cho kiểm tra quy trình. Đã chạy 4 kiểm thử Python và thử vẽ khung, hoàn tác, tải và khôi phục nhãn trên Chromium.
 - Chưa chốt tuần 6. Cần thêm ảnh độc lập cho các lớp còn thiếu ở val/test, rà soát ảnh gần trùng, kiểm tra quyền và cố định bộ đánh giá trước khi huấn luyện tuần 7. Chưa có trọng số hoặc số đo mAP.
+
+### Dữ liệu public-v1 và lần huấn luyện thử · feat/detection-data
+
+- Kế thừa feat/ingredient-dataset. Đã dựng lại hai lần với cùng danh mục 1.787 ảnh, 14.186 khung. Train 1.275, val 365, test 147. Cả ba có đủ 10 lớp. Đã xác minh từng ảnh và nhãn, chạy 10 kiểm thử Python. Xem ai/PUBLIC.md, ai/public-report.json và ai/pilot-results.json.
+- Đã chạy YOLO11n trên CPU 3 epoch ở 160 px, val mAP50 12,68% và mAP50–95 6,69%. Đã xuất 6 ví dụ bỏ sót cục bộ. Không dùng test chọn mô hình. Chưa tích hợp vào web.
+- Còn mở phần kiểm tra độc lập theo buổi chụp và quyền từng ảnh. Nhiều khung video cùng ngày, thiếu ảnh tỏi và hành tây. Ưu tiên thêm ảnh bếp Việt, rà soát nhãn và chốt dữ liệu trước lần huấn luyện đầy đủ. Không đưa ảnh, nhãn gốc hoặc trọng số lên Git.

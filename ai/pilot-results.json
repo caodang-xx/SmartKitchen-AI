@@ -1,0 +1,12 @@
+{
+  "ultralytics": "8.3.234",
+  "dataset": "b12059a8e30f17dc49af020514cc19ea5427c6cedf65f98c4ea7a3d3e0e7be14",
+  "best_sha256": "d16223476c17b44743305bc1e2a7d4b13b44f24a56729413f8ef028b6d1cfb70",
+  "validation": {
+    "metrics/precision(B)": 0.12286665549453715,
+    "metrics/recall(B)": 0.4185099497092423,
+    "metrics/mAP50(B)": 0.1267635965872188,
+    "metrics/mAP50-95(B)": 0.06686887924221496,
+    "fitness": 0.06686887924221496
+  }
+}
