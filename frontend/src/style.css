@@ -1,0 +1,79 @@
+@import "tailwindcss";
+body{background:#faf9f4;color:#163f32;font-family:Arial,sans-serif;accent-color:#17644c}
+button,summary{cursor:pointer;display:flex;align-items:center;gap:6px;font-weight:600;font-size:14px}
+button{background:white;border:1px solid #dce3da;padding:10px 13px;border-radius:24px}
+button:hover{border-color:#23684d}
+button[aria-pressed=true]{background:#175941;color:white}
+.icon{border:none;padding:9px}
+.icon[aria-pressed=true]{background:#fff1e8;color:#d44c28}
+.hero{background:#e4eedb;border-radius:28px;padding:12px 5%;min-height:222px}
+.hero img{width:34%;max-height:220px}
+.hero p{max-width:420px}
+h1,h3{font-family:Georgia,serif;line-height:1.15;font-weight:bold}
+h1{font-size:clamp(36px,5vw,64px);letter-spacing:-.045em;margin:10px 0}
+h2{font-size:20px;font-weight:bold;letter-spacing:-.4px}
+h3{font-size:25px;margin:6px 0}
+aside,article{border:1px solid #e1e6db;border-radius:22px;background:white;padding:20px}
+.search{background:#f6f6f1;padding:12px;border-radius:12px;margin:16px 0;font-size:14px}
+input{min-width:0}
+input[type=search]{width:100%}
+input[type=checkbox]{height:18px;width:18px}
+small,footer,p{color:#54665c}
+small{display:block;margin-top:20px}
+article{margin-bottom:14px;padding:14px 22px 18px}
+article p{font-size:15px}
+.missing,.ready{font-size:13px;padding:4px 10px;border-radius:14px;font-weight:600}
+.missing{background:#fff0df;color:#994214}
+.ready{background:#e5f4df;color:#206043}
+summary{list-style:none;padding-top:14px;margin-top:15px;border-top:1px solid #eee}
+summary span{font-weight:400}
+details[open] summary svg:first-child{transform:rotate(180deg)}
+details p{padding-top:12px}
+@media(max-width:640px){
+ header b{font-size:16px}header button{font-size:12px;padding:9px}
+ .hero{position:relative;padding:24px 18px;min-height:0}
+ .hero img{position:absolute;width:78px;right:6px;top:-9px}
+ .hero p{font-size:14px}
+ aside{padding:15px}aside button{padding:9px 11px}
+}
+.portions{background:#f5f7ed;padding:12px 16px;border-radius:14px;margin-top:14px}
+.portions li{display:flex;justify-content:space-between;padding:4px;font-size:14px}
+button:disabled{opacity:.4;cursor:default}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes serve{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+ @keyframes pop{0%{transform:scale(.78)}60%{transform:scale(1.15)}100%{transform:none}}
+ @keyframes setDown{from{transform:translate(20px,-20px) rotate(9deg);opacity:0}to{transform:none;opacity:1}}
+ .hero img{animation:setDown .65s ease-out;transform-origin:50% 85%}
+ article,.portions,details[open] p{animation:serve .32s ease-out backwards}
+ article:nth-of-type(2){animation-delay:.05s}
+ article:nth-of-type(3){animation-delay:.1s}
+ .ready,.missing,button[aria-pressed=true] svg{animation:pop .35s ease-out}
+ button,article{transition:background-color .2s,box-shadow .2s,transform .2s}
+ button:active{transform:scale(.94)}
+ article:hover{box-shadow:0 10px 25px #234f3510}
+}
+select{padding:8px 12px;border:1px solid #ccd9ce;background:#fff;border-radius:14px;font-size:14px}
+.open-dish{width:100%;border:0;border-top:1px solid #e1e6db;border-radius:0;padding:14px 0 2px;margin-top:16px}
+.open-dish span{font-weight:400;color:#54665c}
+dialog{margin:auto;width:min(500px,94vw);max-height:90dvh;color:#163f32;background:#fffef8;border-radius:26px;box-shadow:0 24px 70px #08291e40}
+dialog::backdrop{background:#0a251ccb;backdrop-filter:blur(5px)}
+.cook-inner{padding:clamp(16px,4vw,32px)}
+.cook-inner h3{margin:16px 0}
+.cook-inner li::marker{color:#ac4912;font-weight:bold}
+.action{background:#185941;color:white;justify-content:center;width:100%;min-height:48px}
+.instruction{display:grid;justify-items:center;text-align:center;align-content:center;gap:12px;min-height:275px;padding:26px 0}
+.instruction p{font-size:20px;line-height:1.5;color:#163f32}
+.track{background:#e5eedf;height:6px;overflow:hidden;border-radius:6px}
+.track div{background:#e47535;height:100%}
+.pot{position:relative;margin-top:26px}
+.pot i{position:absolute;left:44%;top:-5px;width:8px;height:17px;border-radius:100%;border-left:3px solid #dd7330}
+.pot i:first-child{left:22%;animation-delay:-.45s}
+.pot i:nth-child(3){left:66%;animation-delay:-.85s}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes steam{from{transform:translate(0,0);opacity:0}35%{opacity:1}to{transform:translate(5px,-25px) rotate(22deg);opacity:0}}
+ .pot i{animation:steam 1.45s infinite ease-out}
+ dialog[open],.instruction{animation:serve .28s ease-out}
+ .track div{transition:width .32s ease}
+ .open-dish>svg{transition:transform .22s}
+ .open-dish:hover>svg{transform:translateX(5px)}
+}

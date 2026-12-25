@@ -8,7 +8,7 @@
 
 - **Mọi công việc tạo, sửa và đánh giá frontend web đều dùng GPT-6.3 Astra với mức suy luận cao nhất có sẵn (Extra High nếu có).** Trước khi làm giao diện, kiểm tra model đang chạy. Nếu không xác định được, yêu cầu người dùng kiểm tra bộ chọn model. Nếu đang dùng model khác, tạm dừng riêng phần frontend để người dùng chuyển model. Không tự thay model. Tệp này ghi yêu cầu, không tự đổi cài đặt ứng dụng. Không cần gọi API Astra mỗi khi người dùng mở website.
 - Đầu mỗi phiên đọc tình trạng Git và mã hiện có. Làm mốc người dùng yêu cầu. Nếu chưa chỉ rõ mốc, bắt đầu từ mục chưa hoàn thành đầu tiên. Không ghi đè thay đổi đang làm dở.
-- Một nhánh cho mỗi mốc. Khi xong, tóm tắt file đã đổi, cách chạy, kết quả thực tế và phần chưa kiểm tra. Chỉ đánh dấu hoàn thành khi đạt tiêu chí. Cập nhật tiến độ ngay trong tệp này.
+- GitHub là nguồn mã chính. Làm mỗi mốc trên nhánh feat/*, commit và đẩy lên GitHub, tạo pull request (draft nếu còn dở). Giữ main ổn định, chỉ merge khi người dùng chấp nhận. Không cần đóng gói ZIP mỗi tuần. Nếu mốc trước chưa được merge, tạo nhánh mốc mới từ nhánh đang phát triển để giữ đủ thay đổi. Khi xong, tóm tắt file đã đổi, cách chạy, kết quả thực tế và phần chưa kiểm tra. Chỉ đánh dấu hoàn thành khi đạt tiêu chí. Cập nhật tiến độ ngay trong tệp này.
 - Giải thích bằng tiếng Việt để sinh viên có thể tự trình bày thuật toán. Giữ khóa truy cập, chuỗi kết nối thật, ảnh cá nhân và dữ liệu huấn luyện lớn ngoài Git. Chỉ ghi tên biến và giá trị mẫu trong `.env.example`.
 
 ## 2. Bắt đầu ngay trên Windows
@@ -30,13 +30,13 @@ Start-Process .\index.html
 4. Kiểm tra `git --version`, `node --version`, `npm --version`, `py --version`. Chuẩn bị Node.js LTS và Python 3.12 cho bước sau. Docker có thể để đến lúc đóng gói.
 5. Trong Codex, chọn model theo mục 1 rồi gửi yêu cầu đầu tiên dưới đây.
 
-> Đọc AGENTS.md và README.md. Làm tuần 1 trên nhánh feat/foundation. Giữ nguyên demo gốc. Chạy bản mới ở localhost, kiểm tra giao diện cùng API và đưa mình đường dẫn để xem. Giải thích từng thay đổi. Chưa deploy hoặc đẩy lên GitHub.
+> Đọc AGENTS.md và README.md. Làm tuần 1 trên nhánh feat/foundation. Giữ nguyên demo gốc. Chạy bản mới ở localhost, kiểm tra giao diện cùng API và đưa mình đường dẫn để xem. Giải thích từng thay đổi. Commit và đẩy lên nhánh làm việc, tạo pull request để xem lại. Chưa deploy.
 
 ## 3. Lộ trình và điều kiện hoàn thành
 
 | Mốc | Việc thực hiện theo thứ tự | Đủ điều kiện chuyển bước khi |
 |---|---|---|
-| [ ] Tuần 1 · Nền tảng | Tạo frontend React + TypeScript + Vite + Tailwind và backend FastAPI. Thêm GET /api/health, proxy /api cho Vite, hướng dẫn khởi động. Bắt đầu chụp ảnh nguyên liệu. | Mở được trang đầu, thấy phản hồi API và bản HTML cũ vẫn chạy. |
+| [x] Tuần 1 · Nền tảng | Tạo frontend React + TypeScript + Vite + Tailwind và backend FastAPI. Thêm GET /api/health, proxy /api cho Vite, hướng dẫn khởi động. Ảnh thật chưa thu thập, chuyển sang tuần 2. | Mở được trang đầu, thấy phản hồi API và bản HTML cũ vẫn chạy. |
 | [ ] Tuần 2 · Dữ liệu | Chuẩn hóa 20 công thức cho 2 người, thiết kế ERD, tạo PostgreSQL, migration và lệnh nhập dữ liệu mẫu. | Nhập lại không trùng, tìm “thịt heo” ra “thịt lợn”, đổi được khẩu phần. |
 | [ ] Tuần 3 · Giao diện | Làm trọn luồng chọn nguyên liệu → danh sách → chi tiết → quay lại. Dùng dữ liệu mẫu trước, đưa bản xem thử lên web khi sẵn sàng. | Chạy được trên điện thoại lẫn máy tính, giữ bộ lọc khi quay lại và đạt ví dụ mục 2. |
 | [ ] Tuần 4 · Tủ lạnh | Tạo phiên đăng nhập và kho riêng, thêm/sửa/xóa từng lô, lượng, đơn vị và hạn do người dùng nhập. | Tải lại vẫn còn dữ liệu, tài khoản khác không thấy kho của nhau. |
@@ -77,7 +77,7 @@ Start-Process .\index.html
 
 **API theo thứ tự** — GET /api/health → GET /api/recipes → GET, POST, PATCH, DELETE cho kho /api/inventory → POST /api/recommend → POST /api/detect → POST /api/meal-plans → POST /api/cook. Mỗi thao tác kho phải gắn với người đăng nhập. Khi xác nhận đã nấu, trừ kho và ghi lịch sử trong cùng giao dịch, dùng mã yêu cầu để tránh trừ hai lần.
 
-### Cách chạy dự kiến sau khi xây xong tuần 1
+### Cách chạy bản tuần 1
 
 Quy ước backend có `requirements.txt` và `app/main.py` với đối tượng `app`. Mở hai terminal PowerShell từ thư mục gốc. Các lệnh này chưa áp dụng cho bản HTML v0.1.
 
@@ -129,3 +129,9 @@ Mở địa chỉ Local do Vite in ra. Xem API tại http://127.0.0.1:8000/docs.
 > Đọc AGENTS.md, kiểm tra nhánh và thay đổi hiện có. Tóm tắt mốc đã đạt, làm mốc chưa hoàn thành tiếp theo, chỉ rõ cách mình xem kết quả trên máy và cập nhật tiến độ sau khi hoàn tất.
 
 **Tài liệu tham khảo** · [Chọn model OpenAI](https://developers.openai.com/api/docs/guides/model-selection) · [Ứng dụng Windows](https://learn.chatgpt.com/docs/windows/windows-app) · [Render FastAPI](https://render.com/docs/deploy-fastapi) · [Giới hạn Render Free](https://render.com/docs/free) · [Neon](https://neon.com/pricing)
+
+Tuần 2 đang triển khai. Đã build React, có 20 món và khẩu phần. Còn chạy seed hai lần trên PostgreSQL và kiểm tra dữ liệu, tương tác trình duyệt.
+
+Tuần 3 đã build giao diện hướng dẫn từng bước và lọc thời gian. Chưa xác minh tương tác trên trình duyệt.
+
+Quy trình từ tuần 3: lưu trực tiếp trên GitHub. Bản gộp tuần 1–3 nằm trên nhánh feat/foundation; PostgreSQL và tương tác tuần 3 còn cần xác minh. Mốc tiếp theo: tuần 4, tài khoản và tủ lạnh.
