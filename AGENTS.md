@@ -149,3 +149,9 @@ Tuần 4 · feat/auth-inventory dựa trên feat/foundation. Đã build frontend
 - Kế thừa feat/kitchen-redesign. Trong `frontend/src/cooking/`, 22 kiểu thao tác được sắp thành 131 cảnh cho 56 bước của 20 món. Mỗi bước lặp tại chỗ và có nút điều khiển. Giữ nguyên văn bản, dữ liệu, API và số bước của mỗi món.
 - Đã chạy TypeScript, build Vite và build:offline. Chromium 360 px đã đi qua toàn bộ các bước của bản mở nhanh ở chế độ giảm chuyển động. Đã kiểm tra phát, tạm dừng, tự đổi cảnh trong bước, phát lại, quay về công thức và đóng bằng Esc với món trứng xào cà chua.
 - Đã chạy Vite với FastAPI, nhận 20 công thức qua API và thử món canh bí đỏ nấu tôm ở 390 × 844, 844 × 390, 768 × 900 và 1440 × 900 px. Chưa thử trên thiết bị thật. Giữ nguyên các đầu việc còn lại của tuần 4 và 5.
+
+### Ghép cảnh tự động · feat/recipe-animations
+
+- Nhánh kế thừa feat/cooking-animation. Công thức mới hoặc đổi hướng dẫn dùng bộ quy tắc tiếng Việt trong compiler.ts. Giữ 20 kịch bản gốc khi khớp nội dung. Cuối danh sách có chỗ dán công thức thử mà không lưu dữ liệu.
+- Đã chạy 5 kiểm thử Node, build, build:offline, đi qua 131 cảnh gốc và thử ô nhập ở 360 và 900 px. Kiểm tra món mới cùng món sửa hướng dẫn bằng phản hồi API mô phỏng trên bản build.
+- Chưa dùng mô hình học máy. Chưa đánh giá độ chính xác trên tập công thức lớn. Kiểm tra thủ công những câu ghép, tên nguyên liệu lạ và thao tác chưa hỗ trợ trước khi mở rộng bộ món.

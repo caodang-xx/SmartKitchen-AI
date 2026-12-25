@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useMemo } from 'react'
 import {
   ArrowLeft,
   ArrowRight,
@@ -20,7 +20,8 @@ import './motion.css'
 import './guide.css'
 
 type GuideProps = {
-  dish: Dish
+  draft?: boolean
+  dish: Pick<Dish, 'name' | 'steps' | 'time'>
   people: number
   steps: string[]
   index: number
@@ -115,7 +116,7 @@ function Player({ scenes, paused, toggle, done }: PlayerProps) {
   )
 }
 
-export default function Guide({ dish, people, steps, index, close, move }: GuideProps) {
+export default function Guide({ dish, people, steps, index, close, move, draft }: GuideProps) {
   const [paused, pause] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches)
   useEffect(() => {
     const preference = matchMedia('(prefers-reduced-motion: reduce)')
@@ -125,9 +126,10 @@ export default function Guide({ dish, people, steps, index, close, move }: Guide
     preference.addEventListener('change', sync)
     return () => preference.removeEventListener('change', sync)
   }, [])
-  const story = getStory(dish)
+  const plan = useMemo(() => getStory(dish), [dish])
+  const story = plan.rows
   const done = index === steps.length
-  const final = story?.at(-1)?.at(-1)
+  const final = plan.missed.some((g) => g.length) ? undefined : story.at(-1)?.at(-1)
   const scenes =
     done && final
       ? [
@@ -138,24 +140,30 @@ export default function Guide({ dish, people, steps, index, close, move }: Guide
             ...(final.motion.startsWith('herbs') ? ['onion' as const] : []),
           ),
         ]
-      : story?.[index]
+      : story[index]
   return (
     <div className="guide">
       <div className="guide-head">
         <div>
           <h2 id="dish-title">{dish.name}</h2>
           <div className="guide-meta">
-            <Clock3 size={15} />
-            {dish.time} phút <i />
-            <Users size={16} />
-            {people} người
+            {draft ? (
+              'Bản xem thử'
+            ) : (
+              <>
+                <Clock3 size={15} />
+                {dish.time} phút <i />
+                <Users size={16} />
+                {people} người
+              </>
+            )}
           </div>
         </div>
         <button type="button" onClick={close} aria-label="Đóng công thức">
           <X size={21} />
         </button>
       </div>
-      {scenes && (
+      {scenes?.length ? (
         <Player
           key={index}
           scenes={scenes}
@@ -163,6 +171,12 @@ export default function Guide({ dish, people, steps, index, close, move }: Guide
           paused={paused}
           toggle={() => pause((v) => !v)}
         />
+      ) : null}
+      {!done && !!plan.missed[index]?.length && (
+        <div className="guide-gap">
+          {scenes?.length ? 'Chỉ minh họa một phần bước này.' : 'Chưa có minh họa cho bước này.'} Hãy
+          đọc hướng dẫn bên dưới.
+        </div>
       )}
       <div className="step-info" aria-live="polite" aria-atomic="true">
         <div className="step-line">
@@ -186,10 +200,16 @@ export default function Guide({ dish, people, steps, index, close, move }: Guide
       <div className="guide-nav">
         <button type="button" onClick={() => move(index - 1)} aria-label="Quay lại bước trước">
           <ArrowLeft size={18} />
-          {index === 0 ? 'Công thức' : 'Quay lại'}
+          {index === 0 ? (draft ? 'Chỉnh sửa' : 'Công thức') : 'Quay lại'}
         </button>
         <button type="button" className="action" onClick={() => (done ? close() : move(index + 1))}>
-          {done ? 'Về danh sách' : index === steps.length - 1 ? 'Hoàn thành' : 'Bước tiếp theo'}
+          {done
+            ? draft
+              ? 'Chỉnh sửa'
+              : 'Về danh sách'
+            : index === steps.length - 1
+              ? 'Hoàn thành'
+              : 'Bước tiếp theo'}
           {index === steps.length - 1 ? <Check size={19} /> : <ArrowRight size={18} />}
         </button>
       </div>

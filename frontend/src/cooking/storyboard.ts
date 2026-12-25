@@ -1,7 +1,9 @@
-import recipes from '../dishes.json'
+import { compileRecipe } from './compiler'
 import type { Dish } from '../catalog'
 
 export type Food =
+  | 'beef'
+  | 'bulb'
   | 'tomato'
   | 'egg'
   | 'onion'
@@ -236,9 +238,49 @@ const stories: Record<string, Shot[][]> = {
   ],
 }
 
-export function getStory(dish: Dish) {
-  const source = recipes.find((recipe) => recipe.name === dish.name)
-  // An updated API recipe must not silently inherit instructions for another version.
-  if (!source || source.steps.trim() !== dish.steps.trim()) return undefined
-  return stories[dish.name]
+// The authored scenes are valid only for these exact instructions, even after a dataset edit.
+const scriptedText: Record<string, string> = {
+  'Trứng xào cà chua':
+    'Thái múi cau cà chua và đánh tan trứng. Xào cà chua cho mềm. Đổ trứng đã đánh vào, đảo đến khi chín hẳn rồi nêm vừa ăn.',
+  'Canh trứng cà chua':
+    'Thái cà chua, cắt nhỏ hành lá và đánh trứng. Xào cà chua, thêm nước và đun sôi. Rót trứng đã đánh, khuấy nhẹ, nấu chín rồi thêm hành.',
+  'Đậu sốt cà chua':
+    'Cắt đậu miếng vừa ăn, thái cà chua và hành lá. Rán đậu vàng nhẹ. Nấu mềm cà chua, thêm đậu và chút nước, om cho thấm rồi rắc hành.',
+  'Rau muống xào tỏi':
+    'Nhặt, rửa rau muống và đập dập tỏi. Phi thơm tỏi, cho rau vào xào lửa lớn đến chín rồi nêm muối.',
+  'Trứng chiên hành':
+    'Thái nhỏ hành lá, đập trứng vào bát. Đánh trứng với hành thái nhỏ và chút nước mắm. Chiên chín đều hai mặt.',
+  'Thịt rang tỏi':
+    'Bóc vỏ và băm tỏi. Thái thịt mỏng, rang chín kỹ. Thêm tỏi băm, nước mắm và chút đường, đảo đến khi thơm.',
+  'Bắp cải xào cà rốt':
+    'Thái nhỏ bắp cải, bào sợi cà rốt và băm tỏi. Phi tỏi, xào cà rốt thái sợi trước rồi thêm bắp cải. Đảo chín và nêm muối.',
+  'Canh bí đỏ thịt băm':
+    'Gọt bí, cắt miếng nhỏ và rửa hành lá. Băm thịt và xào chín kỹ. Thêm nước và bí cắt nhỏ, nấu mềm rồi cho hành lá.',
+  'Đậu phụ chiên mắm tỏi':
+    'Cắt đậu thành miếng, thấm khô và băm tỏi. Chiên vàng đậu. Phi tỏi, thêm nước mắm pha loãng với chút đường rồi đảo cùng đậu.',
+  'Bắp cải xào trứng':
+    'Rửa bắp cải, đánh trứng trong bát. Xào bắp cải thái sợi đến mềm. Cho trứng đã đánh vào và đảo đến khi trứng chín hẳn.',
+  'Cơm rang trứng':
+    'Đánh trứng, cắt nhỏ hành lá và tách tơi cơm. Đảo trứng chín, thêm cơm và rang tơi. Nêm vừa miệng rồi thêm hành.',
+  'Gà xào gừng':
+    'Thái sợi gừng và cắt hành lá. Thái gà thành miếng nhỏ. Phi gừng, thêm gà, nêm nước mắm và xào chín kỹ. Thêm hành.',
+  'Canh bí đỏ nấu tôm':
+    'Rửa hành lá, chuẩn bị tôm bóc vỏ. Gọt và cắt bí. Nấu bí mềm trong nước, thêm tôm bóc vỏ và nấu chín kỹ, rắc hành.',
+  'Tôm rang tỏi':
+    'Bóc vỏ tôm, bỏ chỉ lưng và băm tỏi. Phi tỏi, thêm tôm và rang chín kỹ với chút nước mắm.',
+  'Cơm rang rau củ':
+    'Tách tơi cơm, băm tỏi và rửa rau củ. Phi tỏi, xào cà rốt và bắp cải thái nhỏ. Thêm cơm và rang nóng đều.',
+  'Canh cải thịt băm':
+    'Rửa và cắt cải, đập dập gừng. Xào chín thịt băm với gừng, đổ nước vào đun sôi rồi cho cải vào nấu mềm.',
+  'Cải xanh xào tỏi': 'Rửa cải, cắt khúc và băm tỏi. Phi thơm tỏi, cho cải vào xào chín với ít muối.',
+  'Nấm xào đậu phụ':
+    'Sơ chế nấm, cắt đậu và băm tỏi. Áp chảo đậu. Xào chín nấm với tỏi rồi trộn cùng đậu và nêm vừa ăn.',
+  'Cháo gà':
+    'Thái sợi gừng và cắt nhỏ hành lá. Nấu cơm với nước và gừng đến khi nhừ. Thêm thịt gà thái nhỏ, đun chín kỹ rồi thêm hành.',
+  'Canh nấm đậu phụ':
+    'Sơ chế nấm, thái đậu thành khối và cắt hành lá. Nấu chín nấm trong nước sôi, cho đậu vào đun nóng đều, nêm muối và rắc hành.',
+}
+export function getStory(dish: Pick<Dish, 'name' | 'steps'>) {
+  if (scriptedText[dish.name] === dish.steps.trim()) return { rows: stories[dish.name], missed: [] }
+  return compileRecipe(dish.steps)
 }

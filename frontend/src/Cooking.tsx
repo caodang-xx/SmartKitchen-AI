@@ -1,3 +1,4 @@
+import { instructions } from './cooking/compiler'
 import { useEffect, useRef, useState } from 'react'
 import { Check, CookingPot, X } from 'lucide-react'
 import Guide from './cooking/Guide'
@@ -16,10 +17,7 @@ export default function Cooking({ dish, people, close, setPeople, missing, add }
   const [added, mark] = useState(false)
   const dialog = useRef<HTMLDialogElement>(null)
   const [step, setStep] = useState(-1)
-  const steps = dish.steps
-    .trim()
-    .split(/(?<=[.!?])\s+/)
-    .filter(Boolean)
+  const steps = instructions(dish.steps)
   function move(index: number) {
     setStep(index)
     dialog.current?.scrollTo(0, 0)

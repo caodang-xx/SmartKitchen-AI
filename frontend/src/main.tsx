@@ -1,3 +1,4 @@
+import RecipeLab from './cooking/RecipeLab'
 import { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
@@ -317,6 +318,7 @@ function Kitchen() {
           </div>
         </section>
       </main>
+      <RecipeLab />
       <footer className="wrap row">
         <span>SmartKitchen · {local ? 'Bản cục bộ' : 'Bếp nhà'}</span>
         <button onClick={home}>Về đầu trang ↑</button>

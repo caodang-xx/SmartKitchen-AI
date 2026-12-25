@@ -1,6 +1,6 @@
 # SmartKitchen · Hôm nay ăn gì?
 
-Chọn nguyên liệu đang có để tìm món Việt phù hợp, xem còn thiếu gì và đưa nguyên liệu cần mua vào danh sách đi chợ. Nhánh `feat/cooking-animation` kế thừa phần tài khoản và tủ lạnh ở tuần 4.
+Chọn nguyên liệu đang có để tìm món Việt phù hợp, xem còn thiếu gì và đưa nguyên liệu cần mua vào danh sách đi chợ. Nhánh `feat/recipe-animations` kế thừa phần tài khoản và tủ lạnh ở tuần 4.
 
 ## Xem thử trong một phút
 
@@ -21,9 +21,19 @@ Mở **Trứng xào cà chua → Bắt đầu nấu**. Bước đầu minh họa
 - Dùng các nút dưới hình để tạm dừng, phát tiếp, xem lại từ đầu bước hoặc chuyển cảnh. Khi thiết bị bật giảm chuyển động, hình bắt đầu ở trạng thái tĩnh.
 - Mục **Quay lại** trở về bước trước. Từ bước đầu chọn **Công thức** để xem lại định lượng. Nút **Hoàn thành** chỉ kết thúc hướng dẫn và chưa trừ nguyên liệu trong tủ.
 
-### Cập nhật hoạt hình khi thêm món
+### Tạo hoạt hình từ công thức
 
-Trong `frontend/src/cooking/storyboard.ts`, thêm tên món cùng một mảng cảnh cho mỗi câu hướng dẫn ở `frontend/src/dishes.json`. Mỗi cảnh gồm thao tác, nhãn tiếng Việt và nguyên liệu. Giữ cùng thứ tự các câu, chạy lại hai lệnh build bên dưới rồi kiểm tra từng bước. Khi công thức từ API khác bản đi kèm, ứng dụng vẫn hiển thị lời hướng dẫn và bỏ qua hoạt hình để tránh minh họa sai.
+Cuộn xuống cuối danh sách món và bấm **Tạo hoạt hình từ công thức**. Dùng ví dụ bò xào hành tây (6 bước, 9 cảnh) hoặc dán tối đa 5.000 ký tự tiếng Việt. Mỗi bước nên bắt đầu bằng động từ, nêu rõ nguyên liệu, cách nhau bằng dấu chấm, chấm phẩy hoặc xuống dòng. Kiểm tra các cảnh dự kiến rồi bấm **Xem hoạt hình**. Bản thử không ghi vào kho công thức.
+
+Món mới từ API hoặc dữ liệu đóng gói dùng cùng bộ phân tích khi chọn **Bắt đầu nấu**. Trong `frontend/src/cooking/`, `compiler.ts` chuẩn hóa tiếng Việt, nhận diện cụm từ dài trước, ghép thao tác với nguyên liệu và theo dõi những gì đã có trong chảo hoặc nồi. `storyboard.ts` chỉ ưu tiên kịch bản đã biên soạn khi tên và lời hướng dẫn của món cũ khớp. Giữ nguyên lời hướng dẫn gốc trên màn hình.
+
+Bản này sử dụng quy tắc, chạy cục bộ. Các cụm chưa hiểu có thể bị bỏ qua hoặc ghép sai. Bước thiếu cảnh vẫn hiện chữ. Ví dụ nướng và hấp chưa có chuyển động riêng. Nếu thêm nguyên liệu mới, cần bổ sung tên trong compiler, kiểu Food và hình SVG trong Food.tsx. Hãy rà soát lại hoạt hình trước khi phát hành món mới.
+
+Từ thư mục frontend, dùng Node.js 22.12+ hoặc 24 để kiểm tra bộ phân tích.
+
+```powershell
+node --experimental-strip-types --test tests/compiler.test.mjs
+```
 
 Các hình được vẽ bằng SVG và chuyển động bằng CSS. Mã và hình có sẵn trong bản mở nhanh, không cần tải video hay gọi dịch vụ AI khi nấu.
 
@@ -82,7 +92,7 @@ npm run build:offline
 Nếu chưa clone:
 
 ```powershell
-git clone -b feat/cooking-animation https://github.com/caodang-xx/SmartKitchen-AI.git
+git clone -b feat/recipe-animations https://github.com/caodang-xx/SmartKitchen-AI.git
 cd SmartKitchen-AI
 ```
 
@@ -90,7 +100,7 @@ Nếu đã clone, chạy tại thư mục repo sau khi lưu thay đổi đang l�
 
 ```powershell
 git fetch origin
-git switch feat/cooking-animation
+git switch feat/recipe-animations
 git pull --ff-only
 ```
 
