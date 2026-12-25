@@ -1,16 +1,25 @@
-# SmartKitchen · Tuần 4
+# SmartKitchen · Hôm nay ăn gì?
+
+Chọn nguyên liệu đang có để tìm món Việt phù hợp, xem còn thiếu gì và đưa nguyên liệu cần mua vào danh sách đi chợ. Nhánh `feat/kitchen-redesign` kế thừa phần tài khoản và tủ lạnh ở tuần 4.
+
+## Xem thử trong một phút
+
+Mở `XEM-NGAY.html` bằng Chrome hoặc Edge. Nếu đang xem trên GitHub, chọn **Download raw file** rồi mở tệp vừa tải. Toàn bộ ảnh, phông chữ và 20 công thức có sẵn trong tệp. Bản cũ ở `index.html` được giữ để so sánh.
+
+1. Chọn **Trứng** và **Cà chua** rồi bấm **Tìm món**. Món trứng xào cà chua có đủ các loại nguyên liệu. Thêm hành lá để có thêm trứng chiên hành và canh trứng cà chua.
+2. Lọc theo loại món, thời gian hoặc chọn **Chỉ món đủ nguyên liệu**. Ô tìm kiếm nhận cả tên không dấu và tên thường gọi như “thịt heo”.
+3. Mở công thức, đổi khẩu phần từ 2 thành 4 người và chọn **Bắt đầu nấu** để xem từng bước. Dùng Esc để quay lại mà vẫn giữ bộ lọc.
+4. Bấm trái tim để lưu món. Mở một món còn thiếu nguyên liệu rồi thêm vào danh sách **Đi chợ**. Đánh dấu và xóa các mục đã mua. Lựa chọn nguyên liệu, món yêu thích và danh sách mua được lưu ở trình duyệt khi bộ nhớ cục bộ khả dụng.
+
+Gợi ý ưu tiên số loại còn thiếu ít nhất, sau đó đến thời gian nấu. Hiện tại chỉ so khớp tên, chưa trừ lượng tồn hoặc tính giá. Định lượng trong công thức thay đổi theo số người, trứng làm tròn lên từng quả. Ảnh minh họa món Việt trong `frontend/public/food` được tạo bằng AI, chỉ dùng cho giao diện. Phần nhận diện nguyên liệu bằng camera chưa tích hợp.
+
+## Tủ lạnh và tài khoản
+
+Bản mở nhanh chỉ cho chọn loại nguyên liệu trong tủ trên máy. Muốn quản lý từng lô theo tài khoản, hãy chạy bản web cùng API như bên dưới.
 
 Để dùng tài khoản và tủ lạnh, chạy cả hai terminal trong phần Phát triển trên Windows. Nếu đã cài tuần trước, cài lại requirements.txt và khởi động lại API. Mở địa chỉ Vite → Tủ lạnh → Tạo tài khoản mới. Thêm lô nguyên liệu, số lượng, đơn vị và hạn trên nhãn. Nút gợi ý chuyển tên nguyên liệu có trong bộ công thức sang bộ lọc. Danh sách đã lưu và lựa chọn trên trang chủ vẫn thuộc trình duyệt.
 
 Nếu không cấu hình DATABASE_URL, tài khoản và kho nằm trong backend/kitchen.db (SQLite). Khi cấu hình PostgreSQL, chạy seed.py, sau đó khởi động API để tạo bảng kitchen_users, kitchen_sessions và inventory. Dữ liệu SQLite không tự chuyển sang PostgreSQL. Phiên đăng nhập có hạn 7 ngày. Khi triển khai HTTPS đặt COOKIE_SECURE=1. Bản phát triển chưa có xác minh email hay giới hạn tần suất đăng nhập.
-
-## Bản xem ngoại tuyến
-
-XEM-NGAY.html chỉ hỗ trợ công thức và bộ lọc, không hỗ trợ tài khoản hay tủ lạnh.
-
-Lọc thời gian → Cách nấu → Bắt đầu nấu → Bước tiếp theo. Đóng bằng X hoặc Esc để giữ bộ lọc. Nếu đã dùng PostgreSQL, nhập lại dữ liệu mẫu để nhận các bước mới.
-
-Mở XEM-NGAY.html để chạy bản đóng gói ngoại tuyến. Chọn trứng, cà chua, mở Cách nấu rồi đổi khẩu phần. Lượng trứng làm tròn lên. Định lượng tham khảo cho 2 người, gia vị tùy khẩu vị. Bộ lọc mới chỉ xét loại nguyên liệu. Demo gốc 10 món nằm ở index.html.
 
 ## PostgreSQL tùy chọn
 
@@ -47,12 +56,19 @@ npm run dev
 
 Mở URL do Vite hiển thị (thường http://localhost:5173). Kiểm tra /api/health qua cùng cổng. Dữ liệu 20 món nằm trong frontend/src/dishes.json. Xem thuật toán lọc trong frontend/src/main.tsx. Chạy npm run build từ frontend để kiểm tra TypeScript và đóng gói.
 
+Để cập nhật tệp mở nhanh sau khi chỉnh sửa, chạy từ `frontend` theo thứ tự sau.
+
+```powershell
+npm run build
+npm run build:offline
+```
+
 ## Làm việc qua GitHub
 
 Nếu chưa clone:
 
 ```powershell
-git clone -b feat/auth-inventory https://github.com/caodang-xx/SmartKitchen-AI.git
+git clone -b feat/kitchen-redesign https://github.com/caodang-xx/SmartKitchen-AI.git
 cd SmartKitchen-AI
 ```
 
@@ -60,9 +76,8 @@ Nếu đã clone, chạy tại thư mục repo sau khi lưu thay đổi đang l�
 
 ```powershell
 git fetch origin
-git switch feat/auth-inventory
+git switch feat/kitchen-redesign
 git pull --ff-only
 ```
 
 Mở thư mục repo trong Codex Desktop. Các bước tiếp theo làm trên nhánh riêng, commit, push và tạo pull request để xem lại trước khi merge vào main.
-

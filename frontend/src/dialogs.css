@@ -1,0 +1,173 @@
+.portions {
+  background: #f5f7ed;
+  padding: 12px 16px;
+  border-radius: 14px;
+  margin-top: 14px;
+}
+.portions li {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px;
+  font-size: 14px;
+}
+button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+dialog {
+  margin: auto;
+  width: min(500px, 94vw);
+  max-height: 90dvh;
+  color: #163f32;
+  background: #fffef8;
+  border-radius: 26px;
+  box-shadow: 0 24px 70px #08291e40;
+}
+dialog::backdrop {
+  background: #0a251ccb;
+  backdrop-filter: blur(5px);
+}
+.cook-inner {
+  padding: clamp(16px, 4vw, 32px);
+}
+.cook-inner h3 {
+  margin: 16px 0;
+}
+.cook-inner li::marker {
+  color: #ac4912;
+  font-weight: bold;
+}
+.action {
+  background: #185941;
+  color: white;
+  justify-content: center;
+  width: 100%;
+  min-height: 48px;
+}
+.instruction {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  align-content: center;
+  gap: 12px;
+  min-height: 275px;
+  padding: 26px 0;
+}
+.instruction p {
+  font-size: 20px;
+  line-height: 1.5;
+  color: #163f32;
+}
+.track {
+  background: #e5eedf;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 6px;
+}
+.track div {
+  background: #e47535;
+  height: 100%;
+}
+.pot {
+  position: relative;
+  margin-top: 26px;
+}
+.pot i {
+  position: absolute;
+  left: 44%;
+  top: -5px;
+  width: 8px;
+  height: 17px;
+  border-radius: 100%;
+  border-left: 3px solid #dd7330;
+}
+.pot i:first-child {
+  left: 22%;
+  animation-delay: -0.45s;
+}
+.pot i:nth-child(3) {
+  left: 66%;
+  animation-delay: -0.85s;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes steam {
+    from {
+      transform: translate(0, 0);
+      opacity: 0;
+    }
+    35% {
+      opacity: 1;
+    }
+    to {
+      transform: translate(5px, -25px) rotate(22deg);
+      opacity: 0;
+    }
+  }
+  .pot i {
+    animation: steam 1.45s infinite ease-out;
+  }
+  dialog[open],
+  .instruction {
+    animation: serve 0.28s ease-out;
+  }
+  .track div {
+    transition: width 0.32s ease;
+  }
+  .open-dish > svg {
+    transition: transform 0.22s;
+  }
+  .open-dish:hover > svg {
+    transform: translateX(5px);
+  }
+}
+.fridge .cook-inner {
+  display: grid;
+  gap: 16px;
+  overflow-wrap: anywhere;
+}
+.fridge form {
+  background: #edf3e6;
+  border-radius: 18px;
+  padding: 18px;
+  display: grid;
+  gap: 13px;
+  min-width: 0;
+}
+.fridge label {
+  font-size: 14px;
+  font-weight: 600;
+  min-width: 0;
+}
+.fridge input,
+.fridge select {
+  display: block;
+  width: 100%;
+  background: white;
+  border-radius: 10px;
+  padding: 10px;
+  margin-top: 4px;
+  border: 1px solid #ccd9ce;
+  font-weight: 400;
+}
+.fridge .lot {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 0;
+  border-bottom: 1px solid #dde6d6;
+}
+.fridge .lot p {
+  font-size: 13px;
+}
+.fridge .soon,
+.fridge [role='alert'] {
+  color: #a23d13;
+}
+.fridge small {
+  margin: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fridge .lot {
+    animation: serve 0.25s ease-out;
+  }
+}
