@@ -77,3 +77,12 @@ dialog::backdrop{background:#0a251ccb;backdrop-filter:blur(5px)}
  .open-dish>svg{transition:transform .22s}
  .open-dish:hover>svg{transform:translateX(5px)}
 }
+.fridge .cook-inner{display:grid;gap:16px;overflow-wrap:anywhere}
+.fridge form{background:#edf3e6;border-radius:18px;padding:18px;display:grid;gap:13px;min-width:0}
+.fridge label{font-size:14px;font-weight:600;min-width:0}
+.fridge input,.fridge select{display:block;width:100%;background:white;border-radius:10px;padding:10px;margin-top:4px;border:1px solid #ccd9ce;font-weight:400}
+.fridge .lot{display:flex;align-items:center;gap:6px;padding:10px 0;border-bottom:1px solid #dde6d6}
+.fridge .lot p{font-size:13px}
+.fridge .soon,.fridge [role=alert]{color:#a23d13}
+.fridge small{margin:0}
+@media(prefers-reduced-motion:no-preference){.fridge .lot{animation:serve .25s ease-out}}

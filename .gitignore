@@ -4,3 +4,7 @@ dist/
 __pycache__/
 .env
 *.pt
+
+*.db*
+.env.*
+!.env.example

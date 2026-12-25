@@ -135,3 +135,5 @@ Tuần 2 đang triển khai. Đã build React, có 20 món và khẩu phần. C�
 Tuần 3 đã build giao diện hướng dẫn từng bước và lọc thời gian. Chưa xác minh tương tác trên trình duyệt.
 
 Quy trình từ tuần 3: lưu trực tiếp trên GitHub. Bản gộp tuần 1–3 nằm trên nhánh feat/foundation; PostgreSQL và tương tác tuần 3 còn cần xác minh. Mốc tiếp theo: tuần 4, tài khoản và tủ lạnh.
+
+Tuần 4 · feat/auth-inventory dựa trên feat/foundation. Đã build frontend, có API tài khoản và CRUD theo lô, SQLite mặc định hoặc PostgreSQL. Còn xác minh đăng nhập, phân tách hai tài khoản và lưu sau tải lại trên cả hai cơ sở dữ liệu.

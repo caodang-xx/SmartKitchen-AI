@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { ChefHat, Check, Plus, Clock3, RotateCcw, ChevronRight, Search, Heart } from 'lucide-react'
 import sample from './dishes.json'
 import './style.css'
+import Fridge from './Fridge'
 import Cooking from './Cooking'
 
 const aliases:Record<string,string> = {'Thịt lợn':'thịt heo','Đậu phụ':'đậu hũ','Hành lá':'hành hoa'}
@@ -45,7 +46,7 @@ function useSaved(key:string, initial:string[]) {
   function toggle(item:string) {
     set(prev => prev.includes(item) ? prev.filter(x=>x!==item) : [...prev,item])
   }
-  return {values,toggle,clear:()=>set([])}
+  return {values,toggle,replace:set,clear:()=>set([])}
 }
 
 function Kitchen() {
@@ -77,8 +78,9 @@ function Kitchen() {
     .sort((a,b)=>a.missing.length-b.missing.length || a.time-b.time)
   return <main className="max-w-6xl mx-auto px-5 md:px-10 pb-14">
         {current && <Cooking dish={current} people={people} close={()=>show(null)}/>}
-    <header className="flex items-center justify-between py-5">
+    <header className="flex flex-wrap gap-2 items-center justify-between py-5">
       <b className="flex items-center gap-2 text-xl tracking-tight"><ChefHat size={30}/>SmartKitchen</b>
+      <Fridge ingredients={ingredients} apply={values=>{pantry.replace(values);setReady(false);setSaved(false);setLimit(0);setQuery('')}}/>
       <button aria-pressed={saved} onClick={()=>{setSaved(!saved);setReady(false)}}><Heart size={17}/> Đã lưu ({favorites.values.length})</button>
     </header>
     <section className="hero flex items-center justify-between">

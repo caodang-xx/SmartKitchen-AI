@@ -1,4 +1,12 @@
-# SmartKitchen · Tuần 3
+# SmartKitchen · Tuần 4
+
+Để dùng tài khoản và tủ lạnh, chạy cả hai terminal trong phần Phát triển trên Windows. Nếu đã cài tuần trước, cài lại requirements.txt và khởi động lại API. Mở địa chỉ Vite → Tủ lạnh → Tạo tài khoản mới. Thêm lô nguyên liệu, số lượng, đơn vị và hạn trên nhãn. Nút gợi ý chuyển tên nguyên liệu có trong bộ công thức sang bộ lọc. Danh sách đã lưu và lựa chọn trên trang chủ vẫn thuộc trình duyệt.
+
+Nếu không cấu hình DATABASE_URL, tài khoản và kho nằm trong backend/kitchen.db (SQLite). Khi cấu hình PostgreSQL, chạy seed.py, sau đó khởi động API để tạo bảng kitchen_users, kitchen_sessions và inventory. Dữ liệu SQLite không tự chuyển sang PostgreSQL. Phiên đăng nhập có hạn 7 ngày. Khi triển khai HTTPS đặt COOKIE_SECURE=1. Bản phát triển chưa có xác minh email hay giới hạn tần suất đăng nhập.
+
+## Bản xem ngoại tuyến
+
+XEM-NGAY.html chỉ hỗ trợ công thức và bộ lọc, không hỗ trợ tài khoản hay tủ lạnh.
 
 Lọc thời gian → Cách nấu → Bắt đầu nấu → Bước tiếp theo. Đóng bằng X hoặc Esc để giữ bộ lọc. Nếu đã dùng PostgreSQL, nhập lại dữ liệu mẫu để nhận các bước mới.
 
@@ -44,7 +52,7 @@ Mở URL do Vite hiển thị (thường http://localhost:5173). Kiểm tra /api
 Nếu chưa clone:
 
 ```powershell
-git clone -b feat/foundation https://github.com/caodang-xx/SmartKitchen-AI.git
+git clone -b feat/auth-inventory https://github.com/caodang-xx/SmartKitchen-AI.git
 cd SmartKitchen-AI
 ```
 
@@ -52,7 +60,7 @@ Nếu đã clone, chạy tại thư mục repo sau khi lưu thay đổi đang l�
 
 ```powershell
 git fetch origin
-git switch feat/foundation
+git switch feat/auth-inventory
 git pull --ff-only
 ```
 
