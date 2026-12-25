@@ -1,6 +1,12 @@
 # SmartKitchen · Hôm nay ăn gì?
 
-Chọn nguyên liệu đang có để tìm món Việt phù hợp, xem còn thiếu gì và đưa nguyên liệu cần mua vào danh sách đi chợ. Nhánh `feat/portion-planner` kế thừa phần tài khoản và tủ lạnh ở tuần 4.
+Chọn nguyên liệu đang có để tìm món Việt phù hợp, xem còn thiếu gì và đưa nguyên liệu cần mua vào danh sách đi chợ. Nhánh `feat/ingredient-dataset` kế thừa phần tài khoản và tủ lạnh ở tuần 4.
+
+## Tuần 6 · Chuẩn bị dữ liệu nhận diện
+
+[Hướng dẫn gán nhãn và xuất bộ YOLO](ai/README.md) · [Thống kê bộ mẫu](ai/sample-report.json)
+
+Có 14 ảnh mẫu có thể tải về và 74 khung của 10 loại nguyên liệu để thử quy trình. Công cụ chạy riêng trên máy, không cần GPU. Chưa huấn luyện mô hình hay tích hợp camera vào web.
 
 ## Xem thử trong một phút
 
@@ -102,7 +108,7 @@ npm run build:offline
 Nếu chưa clone:
 
 ```powershell
-git clone -b feat/portion-planner https://github.com/caodang-xx/SmartKitchen-AI.git
+git clone -b feat/ingredient-dataset https://github.com/caodang-xx/SmartKitchen-AI.git
 cd SmartKitchen-AI
 ```
 
@@ -110,7 +116,7 @@ Nếu đã clone, chạy tại thư mục repo sau khi lưu thay đổi đang l�
 
 ```powershell
 git fetch origin
-git switch feat/portion-planner
+git switch feat/ingredient-dataset
 git pull --ff-only
 ```
 

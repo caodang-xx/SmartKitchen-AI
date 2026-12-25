@@ -8,3 +8,7 @@ __pycache__/
 *.db*
 .env.*
 !.env.example
+
+# Local photos, annotations and generated YOLO exports
+/ai/work/
+/ai/runs/

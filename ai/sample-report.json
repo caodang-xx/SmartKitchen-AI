@@ -1,0 +1,70 @@
+{
+  "sample_only": true,
+  "images": {
+    "train": 10,
+    "val": 3,
+    "test": 1
+  },
+  "groups": 13,
+  "boxes": {
+    "train": {
+      "Trứng": 12,
+      "Cà chua": 10,
+      "Cà rốt": 9,
+      "Khoai tây": 3,
+      "Hành tây": 20,
+      "Tỏi": 2,
+      "Dưa chuột": 1,
+      "Bắp cải": 1,
+      "Ngô": 1,
+      "Chanh": 1
+    },
+    "val": {
+      "Trứng": 0,
+      "Cà chua": 0,
+      "Cà rốt": 3,
+      "Khoai tây": 0,
+      "Hành tây": 2,
+      "Tỏi": 7,
+      "Dưa chuột": 0,
+      "Bắp cải": 0,
+      "Ngô": 0,
+      "Chanh": 0
+    },
+    "test": {
+      "Trứng": 0,
+      "Cà chua": 0,
+      "Cà rốt": 0,
+      "Khoai tây": 0,
+      "Hành tây": 0,
+      "Tỏi": 0,
+      "Dưa chuột": 0,
+      "Bắp cải": 0,
+      "Ngô": 2,
+      "Chanh": 0
+    }
+  },
+  "missing": {
+    "train": [],
+    "val": [
+      "Trứng",
+      "Cà chua",
+      "Khoai tây",
+      "Dưa chuột",
+      "Bắp cải",
+      "Ngô",
+      "Chanh"
+    ],
+    "test": [
+      "Trứng",
+      "Cà chua",
+      "Cà rốt",
+      "Khoai tây",
+      "Hành tây",
+      "Tỏi",
+      "Dưa chuột",
+      "Bắp cải",
+      "Chanh"
+    ]
+  }
+}

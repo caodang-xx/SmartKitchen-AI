@@ -1,0 +1,688 @@
+[
+  {
+    "file": "b8d41791-597a-45d3-a851-151a9a715aba.jpg",
+    "group": "openverse-172595e95a",
+    "split": "train",
+    "source": "https://www.flickr.com/photos/37996646802@N01/2543297739",
+    "author": "cogdogblog",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://live.staticflickr.com/3116/2543297739_fea28c4c59_b.jpg",
+    "sha256": "b86ead7c92be65b81c101f6dc1b8b3a0786316f4eff09cec4ad4d1b3af668057",
+    "boxes": [
+      [
+        0,
+        0.096875,
+        0.429167,
+        0.240625,
+        0.6125
+      ],
+      [
+        0,
+        0.246875,
+        0.4,
+        0.384375,
+        0.579167
+      ],
+      [
+        0,
+        0.378125,
+        0.354167,
+        0.521875,
+        0.55
+      ],
+      [
+        0,
+        0.525,
+        0.35,
+        0.659375,
+        0.525
+      ],
+      [
+        0,
+        0.65625,
+        0.316667,
+        0.790625,
+        0.495833
+      ],
+      [
+        0,
+        0.78125,
+        0.295833,
+        0.90625,
+        0.4625
+      ],
+      [
+        0,
+        0.09375,
+        0.6,
+        0.253125,
+        0.804167
+      ],
+      [
+        0,
+        0.25,
+        0.570833,
+        0.39375,
+        0.766667
+      ],
+      [
+        0,
+        0.39375,
+        0.545833,
+        0.55,
+        0.745833
+      ],
+      [
+        0,
+        0.553125,
+        0.516667,
+        0.690625,
+        0.704167
+      ],
+      [
+        0,
+        0.69375,
+        0.4875,
+        0.83125,
+        0.666667
+      ],
+      [
+        0,
+        0.828125,
+        0.45,
+        0.96875,
+        0.629167
+      ]
+    ]
+  },
+  {
+    "file": "0f95040e-fd03-4ea1-91a4-8dc03e9949e1.jpg",
+    "group": "openverse-45f080c915",
+    "split": "train",
+    "source": "https://www.flickr.com/photos/29155878@N03/18248192205",
+    "author": "Open Grid Scheduler / Grid Engine",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://live.staticflickr.com/8766/18248192205_8b542209c8_b.jpg",
+    "sha256": "b0184d656e41a79dd6034819763129c5b5b5db79287ec016323eaf761a3e355c",
+    "boxes": [
+      [
+        1,
+        0.0,
+        0.125,
+        0.175,
+        0.545833
+      ],
+      [
+        1,
+        0.1375,
+        0.2625,
+        0.484375,
+        0.7375
+      ],
+      [
+        1,
+        0.31875,
+        0.054167,
+        0.609375,
+        0.458333
+      ],
+      [
+        1,
+        0.628125,
+        0.0,
+        0.93125,
+        0.479167
+      ],
+      [
+        1,
+        0.609375,
+        0.4625,
+        0.934375,
+        0.916667
+      ],
+      [
+        1,
+        0.315625,
+        0.520833,
+        0.615625,
+        0.995833
+      ],
+      [
+        1,
+        0.0,
+        0.445833,
+        0.1625,
+        0.991667
+      ],
+      [
+        1,
+        0.096875,
+        0.7625,
+        0.35,
+        1.0
+      ],
+      [
+        1,
+        0.090625,
+        0.1,
+        0.278125,
+        0.3
+      ],
+      [
+        1,
+        0.459375,
+        0.3625,
+        0.684375,
+        0.645833
+      ]
+    ]
+  },
+  {
+    "file": "e7e10d19-dd36-4f89-8b0d-76b43437c896.jpg",
+    "group": "openverse-f5b3a9a9e2",
+    "split": "train",
+    "source": "https://commons.wikimedia.org/w/index.php?curid=60336872",
+    "author": "congerdesign",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/deed.en/",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/de/Carrots-2387394.jpg",
+    "sha256": "917fdab932147aa80bc3058ec373fc6d72ea8fd3f3a5904f3435bd0a1e5ab275",
+    "boxes": [
+      [
+        2,
+        0.24375,
+        0.066667,
+        0.84375,
+        0.195833
+      ],
+      [
+        2,
+        0.33125,
+        0.1,
+        0.73125,
+        0.275
+      ],
+      [
+        2,
+        0.415625,
+        0.220833,
+        0.7,
+        0.3375
+      ],
+      [
+        2,
+        0.4875,
+        0.329167,
+        0.703125,
+        0.425
+      ],
+      [
+        2,
+        0.428125,
+        0.3875,
+        0.95,
+        0.679167
+      ],
+      [
+        2,
+        0.58125,
+        0.55,
+        0.8625,
+        0.725
+      ],
+      [
+        2,
+        0.553125,
+        0.491667,
+        0.828125,
+        0.85
+      ],
+      [
+        2,
+        0.49375,
+        0.554167,
+        0.796875,
+        1.0
+      ],
+      [
+        2,
+        0.403125,
+        0.570833,
+        0.65625,
+        0.979167
+      ]
+    ]
+  },
+  {
+    "file": "491b3314-ac8a-47bc-8efe-39f1a6c8882f.jpg",
+    "group": "openverse-45911c19cc",
+    "split": "train",
+    "source": "https://www.flickr.com/photos/62295966@N07/14764016372",
+    "author": "Plant pests and diseases",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://live.staticflickr.com/3904/14764016372_9a8585cf37_b.jpg",
+    "sha256": "35d13c4eecab721082348bd68989e9f34fa901cc8a6b8e8bc348fd67f901c52f",
+    "boxes": [
+      [
+        3,
+        0.025,
+        0.1625,
+        0.75,
+        0.9
+      ],
+      [
+        3,
+        0.665625,
+        0.416667,
+        1.0,
+        1.0
+      ],
+      [
+        3,
+        0.0,
+        0.641667,
+        0.271875,
+        1.0
+      ]
+    ]
+  },
+  {
+    "file": "0abcbc3c-072b-486d-b7c2-95881cdc0059.jpg",
+    "group": "openverse-5108e645a6",
+    "split": "train",
+    "source": "https://www.flickr.com/photos/47121680@N00/44355510981",
+    "author": "joncutrer",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://live.staticflickr.com/1862/44355510981_78d24f54ea_b.jpg",
+    "sha256": "23f500730ebb2f27b8a6cf8bab24b6bc88ab0fab528794095cf630ae2e1ca505",
+    "boxes": [
+      [
+        4,
+        0.0,
+        0.0,
+        0.20625,
+        0.170833
+      ],
+      [
+        4,
+        0.175,
+        0.0,
+        0.471875,
+        0.220833
+      ],
+      [
+        4,
+        0.4625,
+        0.0,
+        0.715625,
+        0.129167
+      ],
+      [
+        4,
+        0.69375,
+        0.0,
+        1.0,
+        0.195833
+      ],
+      [
+        4,
+        0.0,
+        0.075,
+        0.309375,
+        0.345833
+      ],
+      [
+        4,
+        0.421875,
+        0.083333,
+        0.7125,
+        0.325
+      ],
+      [
+        4,
+        0.65625,
+        0.179167,
+        0.990625,
+        0.4125
+      ],
+      [
+        4,
+        0.2125,
+        0.245833,
+        0.546875,
+        0.4875
+      ],
+      [
+        4,
+        0.0,
+        0.3125,
+        0.25,
+        0.566667
+      ],
+      [
+        4,
+        0.478125,
+        0.370833,
+        0.784375,
+        0.595833
+      ],
+      [
+        4,
+        0.76875,
+        0.3875,
+        1.0,
+        0.620833
+      ],
+      [
+        4,
+        0.175,
+        0.4625,
+        0.4625,
+        0.695833
+      ],
+      [
+        4,
+        0.0,
+        0.558333,
+        0.328125,
+        0.854167
+      ],
+      [
+        4,
+        0.39375,
+        0.579167,
+        0.684375,
+        0.816667
+      ],
+      [
+        4,
+        0.65625,
+        0.554167,
+        0.953125,
+        0.783333
+      ],
+      [
+        4,
+        0.80625,
+        0.75,
+        1.0,
+        0.983333
+      ],
+      [
+        4,
+        0.590625,
+        0.7625,
+        0.853125,
+        1.0
+      ],
+      [
+        4,
+        0.30625,
+        0.775,
+        0.509375,
+        0.9875
+      ],
+      [
+        4,
+        0.396875,
+        0.829167,
+        0.771875,
+        1.0
+      ],
+      [
+        4,
+        0.0,
+        0.841667,
+        0.34375,
+        1.0
+      ]
+    ]
+  },
+  {
+    "file": "a77d3843-8228-4d77-8892-1f5692f8d67e.jpg",
+    "group": "openverse-330dd7c9df",
+    "split": "train",
+    "source": "https://www.flickr.com/photos/134468672@N06/37335875966",
+    "author": "terri_bateman",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://live.staticflickr.com/4421/37335875966_60309676db_b.jpg",
+    "sha256": "59c41fbd10f693582cb4d5ce9e1c727e047ce41bc6b722cefe886a1e17977860",
+    "boxes": [
+      [
+        5,
+        0.14375,
+        0.133333,
+        0.559375,
+        0.545833
+      ],
+      [
+        5,
+        0.40625,
+        0.1625,
+        0.85625,
+        0.7375
+      ]
+    ]
+  },
+  {
+    "file": "34ab86fe-7ca6-4367-b04d-11b0a66cd9ed.jpg",
+    "group": "openverse-5812ebb47d",
+    "split": "train",
+    "source": "https://commons.wikimedia.org/w/index.php?curid=27652318",
+    "author": "WiseMan42",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/deed.en/",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Cucumber_from_Denmark.jpg",
+    "sha256": "fffd4cce34a4dc712f6ec4946337f5ebab039973628e3acb2ad090b12e9b3914",
+    "boxes": [
+      [
+        6,
+        0.1,
+        0.129167,
+        0.896875,
+        0.866667
+      ]
+    ]
+  },
+  {
+    "file": "b4cd5b00-9d0f-497d-a7ea-634da1ee63fb.jpg",
+    "group": "openverse-45911c19cc",
+    "split": "train",
+    "source": "https://www.flickr.com/photos/62295966@N07/35710676671",
+    "author": "Plant pests and diseases",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://live.staticflickr.com/4210/35710676671_ee15ea62ff_b.jpg",
+    "sha256": "8abe4fd7a3fe225fe2cb4656812e0457001332baac907a72ae1a4fcadbbeca7a",
+    "boxes": [
+      [
+        7,
+        0.084375,
+        0.175,
+        0.76875,
+        0.741667
+      ]
+    ]
+  },
+  {
+    "file": "427ff368-3ba2-4a85-b84d-571046418529.jpg",
+    "group": "openverse-4550720a18",
+    "split": "train",
+    "source": "https://commons.wikimedia.org/w/index.php?curid=106647819",
+    "author": "Couleur",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/a0/Fresh_Sweet_Corn.jpg",
+    "sha256": "efac477c56fb3e2c37e8d9548d9fa5553a7e23ead794eaf13b4ec68cf9b51dba",
+    "boxes": [
+      [
+        8,
+        0.171875,
+        0.0,
+        0.840625,
+        1.0
+      ]
+    ]
+  },
+  {
+    "file": "4c22a30c-b7ba-4874-9921-6aae1d66ed8b.jpg",
+    "group": "openverse-c3e39b455e",
+    "split": "train",
+    "source": "https://www.flickr.com/photos/56544547@N00/1737567202",
+    "author": "athrasher",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://live.staticflickr.com/2064/1737567202_fc83b97066_b.jpg",
+    "sha256": "96a9fc5d5e8c8191284ab9bb9adc4c6bd5ed28099e2bea68d42d1f8b815e6e88",
+    "boxes": [
+      [
+        9,
+        0.028125,
+        0.004167,
+        0.91875,
+        0.883333
+      ]
+    ]
+  },
+  {
+    "file": "5c4ea2ec-1cd4-4dfa-bc4b-4d8ca0679811.jpg",
+    "group": "openverse-74fb2caa82",
+    "split": "val",
+    "source": "https://www.flickr.com/photos/53018729@N00/10235175",
+    "author": "ani!",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://live.staticflickr.com/8/10235175_5249e01ed0_b.jpg",
+    "sha256": "156a00f8e8158ca6597d64321486af175cbc50c416168250f4ff4b67e0eb18a6",
+    "boxes": [
+      [
+        2,
+        0.421875,
+        0.0,
+        1.0,
+        0.95
+      ],
+      [
+        2,
+        0.284375,
+        0.2,
+        0.8875,
+        0.983333
+      ],
+      [
+        2,
+        0.171875,
+        0.395833,
+        0.6875,
+        1.0
+      ]
+    ]
+  },
+  {
+    "file": "99e71bdf-cdae-4bf9-ac7d-ee01c3b11262.jpg",
+    "group": "openverse-9c905f0850",
+    "split": "val",
+    "source": "https://www.flickr.com/photos/132795455@N08/17665945114",
+    "author": "Image Catalog",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://live.staticflickr.com/8763/17665945114_65075c71c8_b.jpg",
+    "sha256": "3d1734e031662ef4430eca9c2306150a7505bb8a97cb89237c8702f1352f9878",
+    "boxes": [
+      [
+        5,
+        0.0,
+        0.05,
+        0.321875,
+        0.529167
+      ],
+      [
+        5,
+        0.31875,
+        0.045833,
+        0.80625,
+        0.670833
+      ],
+      [
+        5,
+        0.5625,
+        0.391667,
+        0.921875,
+        0.858333
+      ],
+      [
+        5,
+        0.0,
+        0.5,
+        0.425,
+        1.0
+      ],
+      [
+        5,
+        0.29375,
+        0.0,
+        0.734375,
+        0.245833
+      ],
+      [
+        5,
+        0.68125,
+        0.741667,
+        1.0,
+        1.0
+      ],
+      [
+        5,
+        0.39375,
+        0.804167,
+        0.6875,
+        1.0
+      ]
+    ]
+  },
+  {
+    "file": "0217abf1-294c-4185-84de-d71355ef8f24.jpg",
+    "group": "openverse-7aca231ad5",
+    "split": "val",
+    "source": "https://commons.wikimedia.org/w/index.php?curid=88996039",
+    "author": "Scot Nelson",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/deed.en/",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/87/Onion_%28Allium_cepa%29-_Bacterial_soft_rot.jpg",
+    "sha256": "b0b103e71fdb32fe519b796e9b9ea15b818f104f9315000403b0606c02e2848b",
+    "boxes": [
+      [
+        4,
+        0.015625,
+        0.004167,
+        0.525,
+        0.95
+      ],
+      [
+        4,
+        0.5,
+        0.0,
+        0.984375,
+        0.954167
+      ]
+    ]
+  },
+  {
+    "file": "9620ccf0-01f9-4b5c-850a-59ce9bed45d3.jpg",
+    "group": "openverse-cddecd248a",
+    "split": "test",
+    "source": "https://www.flickr.com/photos/40632439@N00/6273685781",
+    "author": "Thad Zajdowicz",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://live.staticflickr.com/6042/6273685781_89407a564c_b.jpg",
+    "sha256": "f989e8e196591d302387472829d741acdd879285a2a89343aa1fdd98fe25813c",
+    "boxes": [
+      [
+        8,
+        0.0,
+        0.154167,
+        0.96875,
+        0.4625
+      ],
+      [
+        8,
+        0.04375,
+        0.416667,
+        0.971875,
+        0.733333
+      ]
+    ]
+  }
+]

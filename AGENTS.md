@@ -160,3 +160,9 @@ Tuần 4 · feat/auth-inventory dựa trên feat/foundation. Đã build frontend
 
 - Kế thừa feat/recipe-animations. Đã ghép định lượng theo khẩu phần, cộng lô còn hạn, lọc thời gian, ngân sách và tên nguyên liệu cần tránh, xếp hạng và danh sách đi chợ theo từng món. Giá giả lập. Chọn tên mà chưa nhập lượng được tạm tính là đủ. Cần lấy lại gợi ý sau khi sửa tủ.
 - Đã chạy 8 kiểm thử Node, build, build:offline và thử trình duyệt 360, 1280 px. FastAPI + SQLite tạm ở 390 px đã cộng hai lô 100 và 150 g, loại lô hết hạn, cho kết quả thiếu 150 g cà chua khi nấu cho 4 người. Chưa thử PostgreSQL, thiết bị thật, phân tách hai tài khoản hoặc phân bổ tồn giữa nhiều món.
+
+### Tuần 6 · feat/ingredient-dataset
+
+- Thêm ai/dataset.py, công cụ vẽ khung cục bộ, kiểm tra dữ liệu, xuất YOLO và trang rà soát. Ảnh thật và bản xuất giữ ngoài Git. Danh mục mẫu dùng thông tin giấy phép từ Openverse, cần đối chiếu nguồn trước khi phân phối lại.
+- 14 ảnh mẫu, 74 khung, 13 nhóm theo người đăng. Train 10 ảnh, val 3, test 1. Chỉ dùng cho kiểm tra quy trình. Đã chạy 4 kiểm thử Python và thử vẽ khung, hoàn tác, tải và khôi phục nhãn trên Chromium.
+- Chưa chốt tuần 6. Cần thêm ảnh độc lập cho các lớp còn thiếu ở val/test, rà soát ảnh gần trùng, kiểm tra quyền và cố định bộ đánh giá trước khi huấn luyện tuần 7. Chưa có trọng số hoặc số đo mAP.
