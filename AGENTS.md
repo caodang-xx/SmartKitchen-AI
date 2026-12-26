@@ -239,3 +239,6 @@ Tuần 4 · feat/auth-inventory dựa trên feat/foundation. Đã build frontend
 
 ### feat/ingredient-v5-data
 - Đã sàng lọc bằng CPU trên kho v4, 134 ảnh ứng viên cần duyệt, 21 kiểm thử đạt. Xem ai/V5.md và ai/v5-audit.json. Ba nguồn Roboflow mới ở bước khảo sát. Chưa huấn luyện v5, không tác động Colab v4.
+
+### feat/ingredient-v5
+- V5A thử cân bằng 39 lớp với 9.351 lượt trên 8.500 ảnh train mỗi vòng. Đã xác minh lịch trên CPU. Chưa xác nhận kết quả GPU. Xem ai/V5.md. Không dùng dữ liệu Roboflow chưa tải.
