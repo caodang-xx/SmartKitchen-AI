@@ -229,3 +229,6 @@ Tuần 4 · feat/auth-inventory dựa trên feat/foundation. Đã build frontend
 
 - Dùng VITE_BROWSER_AI=1 cho bản khách. Trình duyệt tải ONNX và WASM khi nhấn Nhận diện. Trọng số gốc và bản xuất không commit vào GitHub.
 - Chromium thử ảnh minh họa 2-0.webp với YOLO26s v3, gợi ý cà chua và ớt chuông. Đã thử bỏ nhãn sai, nhập 400 g cà chua, lập lịch 3 ngày. Chỉ quan sát GET tài nguyên cục bộ, không gửi ảnh. Chưa thử điện thoại vật lý hay đánh giá lại mAP.
+
+### feat/ai-recovery
+- Tự thử suy luận trên luồng chính nếu worker không chạy được. Tách lỗi tải mô hình, WebAssembly và ảnh. Đã thử cả hai đường trong Chromium. Cua chưa thuộc 30 lớp. Cần xem ảnh, quyền sử dụng và nhãn trước khi nhập dữ liệu mới.
