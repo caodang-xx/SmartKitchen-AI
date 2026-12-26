@@ -72,7 +72,7 @@ def restore(drive, plan, run):
     return state["epoch"]
 
 
-def fit(plan, drive, data, run, device=0, workers=2, pretrained=None):
+def fit(plan, drive, data, run, device=0, workers=2, pretrained=None, names=EXPANDED):
     from ultralytics import YOLO, __version__
     if __version__ != VERSION:
         raise RuntimeError(f"Cần ultralytics=={VERSION}")
@@ -96,21 +96,21 @@ def fit(plan, drive, data, run, device=0, workers=2, pretrained=None):
             if pretrained:
                 if list(model.names.values()) != EXPANDED:
                     raise ValueError("Sai thứ tự lớp của mô hình ban đầu")
-                options.update(optimizer="AdamW", lr0=0.0002, warmup_epochs=1,
+                options.update(optimizer="AdamW", lr0=0.001 if names != EXPANDED else 0.0002, warmup_epochs=1,
                                warmup_bias_lr=0.0002, close_mosaic=2)
             model.train(project=str(run.parent), name=run.name, exist_ok=True, seed=42,
                         imgsz=plan["size"], epochs=plan["epochs"], patience=0,
                         save=True, **options)
     # Also handles interruption between final snapshot and evaluation.
     model = YOLO(str(best))
-    if list(model.names.values()) != EXPANDED:
+    if list(model.names.values()) != names:
         raise ValueError("Sai thứ tự lớp của mô hình")
     metrics = model.val(data=str(data / "data.yaml"), split="val", device=device,
                         imgsz=plan["size"], batch=plan["batch"], workers=workers,
                         project=str(run.parent), name="validation", exist_ok=True, plots=False)
     result = dict(plan=plan, best_sha256=checksum(best),
                   validation={k: float(v) for k, v in metrics.results_dict.items()},
-                  ap50={EXPANDED[int(i)]: float(score)
+                  ap50={names[int(i)]: float(score)
                         for i, score in zip(metrics.box.ap_class_index, metrics.box.ap50, strict=True)})
     publish(best, drive / "best.pt")
     publish(run / "results.csv", drive / "results.csv")
@@ -125,25 +125,32 @@ def main():
     parser.add_argument("--model", choices=WEIGHTS, default="yolo26s")
     parser.add_argument("--epochs", type=int, default=50)
     parser.add_argument("--batch", type=int, default=8)
-    parser.add_argument("--v3", action="store_true")
+    version_flags = parser.add_mutually_exclusive_group()
+    version_flags.add_argument("--v4", action="store_true")
+    version_flags.add_argument("--v3", action="store_true")
     args = parser.parse_args()
     if min(args.batch, args.epochs) < 1:
         parser.error("Số vòng và batch phải dương")
     import torch
     if not torch.cuda.is_available():
         raise RuntimeError("Chưa được cấp GPU. Dừng để tránh chạy huấn luyện trên CPU.")
-    version = "v3" if args.v3 else "v2"
+    version = "v4" if args.v4 else "v3" if args.v3 else "v2"
     data = WORK / ("public-" + version)
     expected = read(ROOT / ("v3-report.json" if args.v3 else "expanded-report.json"))["manifest_sha256"]
-    verify(data, expected, EXPANDED)
+    names = EXPANDED
+    if args.v4:
+        from build_v4 import NAMES
+        names = NAMES
+        expected = read(ROOT / "v4-report.json")["manifest_sha256"]
+    verify(data, expected, names)
     plan = dict(model=args.model, batch=args.batch, epochs=args.epochs,
                 size=640, manifest=expected, ultralytics=VERSION)
     pretrained = None
-    if args.v3:
-        baseline = read(ROOT / "v2-validation.json")
-        pretrained = args.drive / "v2-yolo26s-e50-b8" / "best.pt"
+    if args.v3 or args.v4:
+        baseline = read(ROOT / ("v3-validation.json" if args.v4 else "v2-validation.json"))
+        pretrained = args.drive / ("v3-yolo26s-e10-b8" if args.v4 else "v2-yolo26s-e50-b8") / "best.pt"
         if args.model != baseline["model"] or not pretrained.is_file() or checksum(pretrained) != baseline["best_sha256"]:
-            raise ValueError("Cần đúng best.pt YOLO26s đã xác minh của v2 trên Drive")
+            raise ValueError("Cần đúng best.pt YOLO26s đã xác minh của bản trước trên Drive")
         plan["initial_sha256"] = baseline["best_sha256"]
     name = f"{version}-{args.model}-e{args.epochs}-b{args.batch}"
     drive = args.drive.resolve() / name
@@ -157,7 +164,7 @@ def main():
     if run.exists():
         previous = Path(tempfile.mkdtemp(dir=run.parent, prefix="previous-"))
         run.rename(previous / name)
-    fit(plan, drive, data, run, pretrained=pretrained)
+    fit(plan, drive, data, run, pretrained=pretrained, names=names)
 
 
 if __name__ == "__main__":

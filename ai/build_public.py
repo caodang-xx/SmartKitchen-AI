@@ -196,6 +196,9 @@ def build(cache, out, expanded=False, extra=None):
                 (dest / (uid+ext)).write_bytes(content)
             rows.append(dict(file=file, group=group, split=split, boxes=list(labels.values()), export_id=uid))
         print(name, len(rows), flush=True)
+    return summarize(rows, stats, out, classes)
+
+def summarize(rows, stats, out, classes, test_classes=None):
     report = {"excluded": dict(stats), "images": len(rows), "boxes": sum(len(r["boxes"]) for r in rows)}
     for split in SPLITS:
         subset = [r for r in rows if r["split"] == split]
@@ -206,7 +209,7 @@ def build(cache, out, expanded=False, extra=None):
                              by_source=dict(collections.Counter(r["group"].split("/")[0] for r in subset)),
                              per_class={name: dict(images=photos[i], boxes=counts[i])
                                         for i, name in enumerate(classes)})
-        if len(photos) != len(classes):
+        if set(photos) != set(range(len(test_classes if split == "test" and test_classes else classes))):
             raise ValueError(f"Thiếu lớp trong {split}: {photos}")
     write(out / "manifest.json", rows)
     report["manifest_sha256"] = checksum(out / "manifest.json")
