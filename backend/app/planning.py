@@ -19,6 +19,7 @@ PRICE = {
 class PlanRequest(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True, str_strip_whitespace=True)
     days: int = 3
+    personalize: bool = False
     people: int = Field(default=2, ge=1, le=20)
     budget: int | None = Field(default=None, ge=0, le=100_000_000)
     max_minutes: int = Field(default=60, ge=1, le=240)
@@ -38,7 +39,7 @@ def unit(name):
     return "quả" if name == "Trứng" else "g"
 
 
-def plan(req, recipes, lots, today):
+def plan(req, recipes, lots, today, liked=()):
     avoid = {canonical_name(n) for n in req.avoid}
     dishes = [r for r in recipes if r["time"] <= req.max_minutes
               and avoid.isdisjoint(r["items"])]
@@ -90,7 +91,10 @@ def plan(req, recipes, lots, today):
     if req.budget is not None:
         model.add(sum(costs) <= req.budget)
     bound = req.days * max(sum(PRICE.get(n, 0)*q for n, q in r.items()) for r in needs)
-    model.minimize(sum(unknown)*(bound + 1) + sum(costs))
+    # Favorites break ties only, never increasing the grocery bill.
+    preferred = sum(x for row in picks for x, dish in zip(row, dishes)
+                    if req.personalize and dish["name"] in liked)
+    model.minimize((sum(unknown)*(bound + 1) + sum(costs))*(req.days + 1) - preferred)
     solver = cp_model.CpSolver()
     solver.parameters.max_time_in_seconds = 2
     solver.parameters.num_search_workers = 1

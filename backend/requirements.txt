@@ -8,3 +8,4 @@ email-validator>=2
 pydantic>=2.7,<3
 
 ortools==9.15.6755
+Pillow>=11,<14

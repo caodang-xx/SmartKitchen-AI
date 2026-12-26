@@ -213,3 +213,8 @@ Tuần 4 · feat/auth-inventory dựa trên feat/foundation. Đã build frontend
 
 - POST /api/detections/review nhận đầu ra mô phỏng hoặc dự đoán đã xử lý đúng bảng nhãn v3. Không lưu ảnh, không tự trừ hoặc thêm kho. Đã đối chiếu 30 ID với ingredients.EXPANDED.
 - 12 kiểm thử đạt trên mỗi hệ SQLite và PostgreSQL cục bộ. Chưa thử ảnh thật, chưa nối giao diện. Mô hình hiện tại giữ nguyên.
+
+### Ảnh và cá nhân hóa · feat/photo-preferences
+
+- API đọc JPEG/PNG và chạy bộ nhận diện tùy chọn trên CPU. Không đặt KITCHEN_WEIGHTS theo mặc định. Món yêu thích theo tài khoản, chỉ ưu tiên khi bật personalize và đồng hạng chi phí.
+- 15/15 kiểm thử đạt trên mỗi hệ SQLite và PostgreSQL. Thử giải mã JPEG với mô hình giả lập, thiếu tệp, ảnh lỗi và giới hạn dung lượng. Cần thử best.pt thật, nối frontend, đo tài nguyên, triển khai và đánh giá người dùng trước khi chốt báo cáo.

@@ -176,3 +176,13 @@ POST `/api/detections/review` dùng cookie đăng nhập và header `X-Kitchen: 
 API nhận tối đa 300 khung sau xử lý, không nhận ảnh. Mã trọng số do bên gửi khai báo để chọn bảng nhãn, không xác thực nguồn dự đoán. Mã chưa hỗ trợ trả 409. Khi triển khai cần kèm ai/v3-validation.json và ai/v3-report.json ở gốc repo.
 
 Mỗi loại chỉ có một gợi ý. top_confidence là điểm cao nhất trong ảnh, validation_ap50_percent là điểm của cả lớp trên tập xác thực. Không quy số khung thành số lượng. Người dùng bỏ nhãn sai, chỉnh tên, điền lượng và đơn vị rồi gửi riêng từng lô đến POST `/api/inventory`. Chưa nối camera hay chạy trọng số trên web.
+
+### Ảnh và món yêu thích
+
+Các API sau dùng cookie đăng nhập và X-Kitchen: 1.
+
+- GET /api/favorites trả về tên món của tài khoản. PUT /api/favorites với `{"dish":"Trứng xào cà chua","favorite":true}` để lưu, đổi thành false để bỏ.
+- POST /api/meal-plans nhận thêm `"personalize":true`. Khi số loại thiếu giá và tiền mua thêm bằng nhau, ưu tiên nhiều bữa có món yêu thích hơn. Mặc định tắt.
+- POST /api/detections/photo nhận trực tiếp byte JPEG hoặc PNG với Content-Type tương ứng, tối đa 6 MiB và 16 triệu điểm ảnh. Không gửi multipart. Trả về cùng cấu trúc với /api/detections/review. Chưa có trọng số hoặc máy đang bận sẽ trả 503. Cho phép nhập tay khi lỗi.
+
+Để thử riêng bằng CPU, từ backend cài `python -m pip install -r requirements-photo.txt`, đặt KITCHEN_WEIGHTS trỏ tới best.pt xuất cuối của v3 trên máy chủ rồi chạy `python -m uvicorn app.main:app --workers 1`. Chỉ dùng trọng số tin cậy khớp mã trong ai/v3-validation.json. Không đưa tệp này lên Git. Không tự tải trọng số khi khởi động. Cần đo RAM thực tế trước khi chọn nơi chạy. Chưa xác minh suy luận với trọng số thật.
