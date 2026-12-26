@@ -198,3 +198,8 @@ Tuần 4 · feat/auth-inventory dựa trên feat/foundation. Đã build frontend
 
 - Nối tiếp feat/cook-inventory. POST /api/meal-plans dùng CP-SAT cho 1, 3, 7 ngày, một món mỗi ngày. Gộp lượng thiếu, xét hạn dùng từng ngày, giữ nguyên kho. Xem README.md.
 - 10 kiểm thử đạt trên SQLite và bộ lập lịch. Đối chiếu thêm 100 tình huống 3 ngày với cách liệt kê hết phương án, chi phí đều khớp. Còn xác minh PostgreSQL, đồng bộ giá mẫu và nối giao diện.
+
+### Xác nhận nấu trên PostgreSQL · feat/postgres-plans
+
+- Tái hiện lỗi trừ hai lần khi gửi lại cùng UUID trên PostgreSQL 16.2. Dùng INSERT ... ON CONFLICT DO NOTHING RETURNING để chỉ trừ khi vừa tạo được bản ghi mới.
+- 11/11 kiểm thử đạt trên từng hệ SQLite và PostgreSQL 16.2 cục bộ. Thử nạp dữ liệu hai lần vào schema riêng, so sánh công thức với JSON, lập lịch ba ngày, nhập kho theo danh sách mua rồi xác nhận từng món hai lần. Kho hết đúng lượng, lịch sử có ba lần nấu. Chưa chạy trên dịch vụ hosting.
