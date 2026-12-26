@@ -245,6 +245,51 @@ class InventoryTests(unittest.TestCase):
             self.assertEqual(c.get("/api/inventory").json()[0]["amount"], 6)
 
 
+    def test_photo(self):
+        from app import photos
+        from io import BytesIO
+        from PIL import Image
+        from unittest.mock import MagicMock
+
+        buf = BytesIO()
+        Image.new("RGB", (20, 20)).save(buf, format="JPEG")
+        path = "/api/detections/photo"
+        with self.client() as c, patch.dict(os.environ, DATABASE_URL="", KITCHEN_WEIGHTS="missing.pt"):
+            self.account(c)
+
+            def send(body):
+                return c.post(path, content=body, headers={"Content-Type": "image/jpeg"})
+
+            self.assertEqual(send(b"x").status_code, 422)
+            self.assertEqual(send(b"x" * (photos.LIMIT+1)).status_code, 413)
+            self.assertEqual(send(buf.getvalue()).status_code, 503)
+            model = MagicMock()
+            boxes = model.predict.return_value[0].boxes
+            boxes.cls.tolist.return_value = [0.]
+            boxes.conf.tolist.return_value = [0.8]
+            with patch.object(photos, "load_model", return_value=model):
+                result = send(buf.getvalue())
+            self.assertEqual(result.json()["suggestions"][0]["name"], "Trứng")
+            self.assertIsNone(model.predictor)
+            self.assertEqual(c.get("/api/inventory").json(), [])
+
+    def test_favorites(self):
+        path = "/api/favorites"
+        with self.client() as c, patch.dict(os.environ, DATABASE_URL=""):
+            self.account(c)
+            dish = main.recipes()[0]["name"]
+            for _ in range(2):
+                self.assertEqual(c.put(path, json=dict(dish=dish, favorite=True)).status_code, 200)
+            self.assertEqual(c.get(path).json(), [dish])
+            c.post("/api/auth/logout")
+            self.account(c, "minh")
+            self.assertEqual(c.get(path).json(), [])
+            c.post("/api/auth/logout")
+            self.account(c, action="login")
+            c.put(path, json=dict(dish=dish, favorite=False))
+            self.assertEqual(c.get(path).json(), [])
+
+
 class PlannerTests(unittest.TestCase):
     def solve(self, recipes, lots=(), **params):
         from datetime import date
@@ -290,3 +335,14 @@ class PlannerTests(unittest.TestCase):
         result = self.solve([self.dish("Thịt lợn"), self.dish("Trứng", 3)],
                             days=1, people=1, avoid=[" THỊT HEO "])
         self.assertEqual(result["estimated_vnd"], 6000)
+
+    def test_personalization_only_breaks_ties(self):
+        from app.planning import PlanRequest, plan
+        from datetime import date
+        first = self.dish("Trứng")
+        second = dict(first, name="Trứng hấp")
+        request = PlanRequest(days=1, personalize=True)
+        for amount, expected in [(2, "Trứng hấp"), (3, "Trứng")]:
+            second["amounts"] = [amount]
+            result = plan(request, [first, second], [], date.today(), ["Trứng hấp"])
+            self.assertEqual(result["meals"][0]["dish"], expected)

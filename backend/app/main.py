@@ -1,3 +1,6 @@
+from fastapi import Request, HTTPException, Response
+from starlette.concurrency import run_in_threadpool
+from . import favorites, photos
 from .review import Review, suggestions
 from datetime import datetime
 from fastapi import Depends
@@ -58,9 +61,25 @@ def recipes():
 
 @app.post("/api/meal-plans", dependencies=[Depends(inv.protect)])
 def meal_plans(data: PlanRequest, user=Depends(inv.identify)):
-    return plan(data, recipes(), inv.inventory(user), datetime.now(VIETNAM).date())
+    liked = favorites.list_favorites(user) if data.personalize else []
+    return plan(data, recipes(), inv.inventory(user), datetime.now(VIETNAM).date(), liked)
 
 
 @app.post("/api/detections/review", dependencies=[Depends(inv.protect)])
 def review_detections(data: Review, user=Depends(inv.identify)):
     return suggestions(data, recipes())
+
+
+@app.put("/api/favorites", dependencies=[Depends(inv.protect)])
+def set_favorite(data: favorites.Preference, user=Depends(inv.identify)):
+    if data.favorite and not any(d["name"] == data.dish for d in recipes()):
+        raise HTTPException(404, "Không tìm thấy món.")
+    return favorites.update(user, data)
+
+
+@app.post("/api/detections/photo", dependencies=[Depends(inv.protect)])
+async def photo(request: Request, response: Response, user=Depends(inv.identify)):
+    response.headers["Cache-Control"] = "no-store"
+    with await photos.read_photo(request) as buf:
+        data = await run_in_threadpool(photos.detect, buf)
+    return suggestions(data, await run_in_threadpool(recipes))
