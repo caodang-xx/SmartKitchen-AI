@@ -81,7 +81,13 @@ def confirm(data: Confirmation, user=Depends(inv.identify)):
         # First statement claims the key and serializes SQLite writers.
         insert = pg_insert if db.dialect.name == "postgresql" else sqlite_insert
         claim = insert(receipts).values(**key, meal=meal, used=[], created=int(time.time()))
-        if not db.execute(claim.on_conflict_do_nothing()).rowcount:
+        # psycopg can report -1 for rowcount even when the key already exists.
+        claim = claim.on_conflict_do_nothing()
+        if db.dialect.name == "postgresql":
+            claimed = db.execute(claim.returning(target.request_id)).scalar_one_or_none() is not None
+        else:
+            claimed = db.execute(claim).rowcount == 1
+        if not claimed:
             saved = db.execute(select(receipts).where(predicate)).one()
             if saved.meal != meal:
                 raise HTTPException(409, "Mã xác nhận đã dùng cho nội dung khác.")

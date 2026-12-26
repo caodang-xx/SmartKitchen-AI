@@ -18,7 +18,9 @@ with patch.dict(os.environ, DATABASE_URL=""):
 class InventoryTests(unittest.TestCase):
     def setUp(self):
         url = os.getenv("TEST_DATABASE_URL")
+        self.recipe_url = ""
         if url:
+            from psycopg.conninfo import make_conninfo
             name = "sk_test_" + uuid4().hex
             base = create_engine(make_url(url).set(drivername="postgresql+psycopg"))
             self.addCleanup(base.dispose)
@@ -30,6 +32,7 @@ class InventoryTests(unittest.TestCase):
                     db.execute(DropSchema(name, cascade=True))
 
             self.addCleanup(remove_schema)
+            self.recipe_url = make_conninfo(url, options=f"-c search_path={name}")
             engine = base.execution_options(schema_translate_map={None: name})
         else:
             tmp = self.enterContext(tempfile.TemporaryDirectory())
@@ -177,6 +180,41 @@ class InventoryTests(unittest.TestCase):
             for invalid in ({"days": True}, {"days": 2}, {"budget": -1}, {"avoid": [" "]},
                             {"avoid": ["a"*61]}, {"people": 0}):
                 self.assertEqual(c.post(path, json=invalid).status_code, 422)
+
+
+    def test_plan_to_confirm(self):
+        import runpy
+
+        with patch.dict(os.environ, DATABASE_URL=self.recipe_url), self.client() as c:
+            if self.recipe_url:
+                # Exercise the real seed and recipe query inside this test schema only.
+                script = Path(__file__).with_name("seed.py")
+                runpy.run_path(str(script))
+                runpy.run_path(str(script))
+                with patch.dict(os.environ, DATABASE_URL=""):
+                    expected = main.recipes()
+                actual = c.get("/api/recipes").json()
+                self.assertCountEqual(actual, expected)
+
+            self.account(c)
+            response = c.post("/api/meal-plans", json={"days": 3})
+            self.assertEqual(response.status_code, 200)
+            plan = response.json()
+            for line in plan["shopping"]:
+                self.add(c, {k: line[k] for k in ("name", "amount", "unit")})
+            for day in plan["meals"]:
+                items = [{k: item[k] for k in ("name", "amount", "unit")}
+                         for item in day["items"]]
+                meal = dict(dish=day["dish"], items=items)
+                preview = c.post("/api/cook/preview", json=meal).json()
+                self.assertEqual(preview["missing"], [])
+                meal["request_id"] = str(uuid4())
+                receipt = c.post("/api/cook", json=meal)
+                self.assertEqual(receipt.status_code, 200)
+                self.assertEqual(receipt.json()["used"], preview["used"])
+                self.assertEqual(c.post("/api/cook", json=meal).json(), receipt.json())
+            self.assertEqual(c.get("/api/inventory").json(), [])
+            self.assertEqual(len(c.get("/api/cook/history").json()), 3)
 
 
 class PlannerTests(unittest.TestCase):
