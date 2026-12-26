@@ -1,4 +1,4 @@
-"""Build SmartKitchen public-v1 from verified archives, without extracting ZIP paths."""
+"""Build SmartKitchen public-v1 or public-v2 from verified archives, without extracting ZIP paths."""
 import argparse
 import collections
 import hashlib
@@ -17,6 +17,7 @@ from PIL import Image
 
 from dataset import CLASSES, ROOT, SPLITS, WORK, checksum, read, review, write, yolo
 from verify_public import config
+from ingredients import EXPANDED, zip_ids, video_ids
 
 KAGGLE = "https://www.kaggle.com/api/v1/datasets/download/"
 HF = "https://huggingface.co/datasets/LFTTim/multiple_smartphone_bangladesh_vegetable_detection/"
@@ -28,8 +29,6 @@ SOURCES = {
     "bangla.parquet": (HF + "resolve/main/data/train-00000-of-00001.parquet",
                        "8a1513076c339076c187da50b658698a36591c6c1377eb48ebc26a2be95be437"),
 }
-NAMES = "egg tomato carrot potato onion garlic cucumber cabbage corn lemon".split()
-BANGLA = {3: 7, 5: 2, 8: 6, 14: 9, 15: 3, 20: 1}
 # Fixed before training. Keep every DSC photo together, and group phones by date.
 FRIDGE = {"DSC": "train", "sug": "train", "20250128": "train",
           "20230412": "test", "20230428": "test", "20250130": "test", "20230502": "val"}
@@ -56,25 +55,26 @@ def clipped(c, x, y, w, h):
     if not all(map(math.isfinite, (x, y, w, h))):
         raise ValueError("Tọa độ không hữu hạn")
     box = [c, max(x, 0), max(y, 0), min(x+w, 1), min(y+h, 1)]
-    yolo(box)
+    yolo(box, EXPANDED)
     return box
 
 
-def zip_boxes(text, names):
+def zip_boxes(text, names, expanded=False):
+    ids = zip_ids(expanded)
     boxes = []
     for line in text.splitlines():
         if not line.strip():
             continue
         idx, *coords = line.split()
         name = names[int(idx)]
-        if name in NAMES:
+        if name in ids:
             values = list(map(float, coords))
             if len(values) == 4:
                 x, y, w, h = values
-                boxes.append(clipped(NAMES.index(name), x-w/2, y-h/2, w, h))
+                boxes.append(clipped(ids[name], x-w/2, y-h/2, w, h))
             elif len(values) >= 6 and len(values) % 2 == 0 and all(map(math.isfinite, values)):
                 xs, ys = values[::2], values[1::2]
-                boxes.append(clipped(NAMES.index(name), min(xs), min(ys),
+                boxes.append(clipped(ids[name], min(xs), min(ys),
                                      max(xs)-min(xs), max(ys)-min(ys)))
             else:
                 raise ValueError("Đa giác không hợp lệ")
@@ -91,7 +91,7 @@ def darkness(data):
         return sum(im.convert("L").resize((96, 96)).histogram()[:10])
 
 
-def archive_rows(path, stats):
+def archive_rows(path, stats, expanded=False):
     with zipfile.ZipFile(path) as z:
         names = yaml.safe_load(z.read("data.yaml"))["names"]
         variants = collections.defaultdict(list)
@@ -99,7 +99,7 @@ def archive_rows(path, stats):
             if not file.endswith(".jpg"):
                 continue
             label = file.replace("images/", "labels/")[:-4] + ".txt"
-            boxes = zip_boxes(z.read(label).decode(), names)
+            boxes = zip_boxes(z.read(label).decode(), names, expanded)
             if not boxes:
                 continue
             stem = Path(file).name.split(".rf.")[0]
@@ -125,17 +125,19 @@ def archive_rows(path, stats):
             yield file, group, split, boxes, z.read(file)
 
 
-def video_boxes(objects, width, height):
+def video_boxes(objects, width, height, expanded=False):
+    ids = video_ids(expanded)
     for c, (x, y, w, h) in zip(objects["categories"], objects["bbox"], strict=True):
-        if c in BANGLA:
-            yield clipped(BANGLA[c], x/width, y/height, w/width, h/height)
+        if c in ids:
+            yield clipped(ids[c], x/width, y/height, w/width, h/height)
 
 
-def video_rows(path, stats):
+def video_rows(path, stats, expanded=False):
+    ids = video_ids(expanded)
     with pq.ParquetFile(path) as data:
         videos = collections.defaultdict(list)
         for row in data.read(columns=["image.path", "objects.categories"]).to_pylist():
-            if set(row["objects"]["categories"]).intersection(BANGLA):
+            if set(row["objects"]["categories"]).intersection(ids):
                 name = row["image"]["path"]
                 videos[name.split("_mp4")[0]].append(name)
         selected = set()
@@ -150,7 +152,7 @@ def video_rows(path, stats):
                 if name in selected:
                     raw = row["image"]["bytes"]
                     with Image.open(io.BytesIO(raw)) as im:
-                        boxes = list(video_boxes(row["objects"], *im.size))
+                        boxes = list(video_boxes(row["objects"], *im.size, expanded))
                     # All clips were filmed the same day. No frames in val/test.
                     yield name, "bangla/20250228", "train", boxes, raw
 
@@ -167,12 +169,13 @@ def fingerprint(image):
     return value
 
 
-def build(cache, out):
+def build(cache, out, expanded=False):
+    classes = EXPANDED if expanded else CLASSES
     stats = collections.Counter()
     rows, hashes, groups = [], [], {}
     for name in SOURCES:
         reader = archive_rows if name.endswith(".zip") else video_rows
-        for file, group, split, boxes, raw in reader(cache / name, stats):
+        for file, group, split, boxes, raw in reader(cache / name, stats, expanded):
             if groups.setdefault(group, split) != split or split not in SPLITS:
                 raise ValueError(f"Nhóm chia sai: {group}")
             with Image.open(io.BytesIO(raw)) as im:
@@ -183,7 +186,7 @@ def build(cache, out):
                 continue
             hashes.append(digest)
             uid = hashlib.sha256(raw).hexdigest()
-            labels = {yolo(b): b for b in boxes}
+            labels = {yolo(b, classes): b for b in boxes}
             stats["duplicate_boxes"] += len(boxes)-len(labels)
             for folder, ext, content in (("images", ".jpg", raw),
                                          ("labels", ".txt", ("\n".join(labels)+"\n").encode())):
@@ -201,31 +204,33 @@ def build(cache, out):
                              groups=len({r["group"] for r in subset}),
                              by_source=dict(collections.Counter(r["group"].split("/")[0] for r in subset)),
                              per_class={name: dict(images=photos[i], boxes=counts[i])
-                                        for i, name in enumerate(CLASSES)})
-        if len(photos) != len(CLASSES):
+                                        for i, name in enumerate(classes)})
+        if len(photos) != len(classes):
             raise ValueError(f"Thiếu lớp trong {split}: {photos}")
     write(out / "manifest.json", rows)
     report["manifest_sha256"] = checksum(out / "manifest.json")
     write(out / "report.json", report)
-    review(rows, out)
+    review(rows, out, classes)
     return report
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cache", type=Path, default=WORK / "downloads")
+    parser.add_argument("--expanded", action="store_true", help="30 lớp thay cho 10 lớp")
     args = parser.parse_args()
-    target = WORK / "public-v1"
+    report_name = "expanded-report.json" if args.expanded else "public-report.json"
+    target = WORK / ("public-v2" if args.expanded else "public-v1")
     if target.exists():
         raise FileExistsError(f"Giữ nguyên dữ liệu đã có: {target}")
     WORK.mkdir(exist_ok=True)
     fetch(args.cache)
     with tempfile.TemporaryDirectory(dir=WORK) as tmp:
         out = Path(tmp) / target.name
-        report = build(args.cache, out)
-        if report != read(ROOT / "public-report.json"):
-            raise ValueError("Kết quả khác public-v1. Kiểm tra phiên bản thư viện.")
-        cfg = config(target)
+        report = build(args.cache, out, args.expanded)
+        if report != read(ROOT / report_name):
+            raise ValueError("Kết quả khác bản đã chốt. Kiểm tra phiên bản thư viện.")
+        cfg = config(target, EXPANDED if args.expanded else CLASSES)
         (out / "data.yaml").write_text(yaml.safe_dump(cfg, allow_unicode=True), encoding="utf8")
         out.rename(target)
         print(target, report["images"], "ảnh,", report["boxes"], "khung")
