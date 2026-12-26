@@ -205,3 +205,23 @@ Các API sau dùng cookie đăng nhập và X-Kitchen: 1.
 - POST /api/detections/photo nhận trực tiếp byte JPEG hoặc PNG với Content-Type tương ứng, tối đa 6 MiB và 16 triệu điểm ảnh. Không gửi multipart. Trả về cùng cấu trúc với /api/detections/review. Chưa có trọng số hoặc máy đang bận sẽ trả 503. Cho phép nhập tay khi lỗi.
 
 Để thử riêng bằng CPU, từ backend cài `python -m pip install -r requirements-photo.txt`, đặt KITCHEN_WEIGHTS trỏ tới best.pt xuất cuối của v3 trên máy chủ rồi chạy `python -m uvicorn app.main:app --workers 1`. Chỉ dùng trọng số tin cậy khớp mã trong ai/v3-validation.json. Không đưa tệp này lên Git. Không tự tải trọng số khi khởi động. Cần đo RAM thực tế trước khi chọn nơi chạy. Đã thử v3 trên CPU với ảnh minh họa của dự án, không chấm tập test.
+
+## AI trực tiếp trong trình duyệt
+
+[Bản web SmartKitchen AI Kaodang](https://smartkitchen-ai-kaodang.kao-dang-7986.chatgpt.site) dùng chế độ khách, không cần tài khoản hay dịch vụ AI tính phí. Chọn Quét nguyên liệu, tải ảnh hoặc chụp rồi nhấn Nhận diện. Ảnh được xử lý trong Web Worker trên máy. Lần đầu tải khoảng 30 MB, nên dùng Wi-Fi. Thiết bị cần hỗ trợ WebAssembly SIMD và OffscreenCanvas. Nếu chạy lỗi, nhập tay. Không có cơ chế gửi ảnh dự phòng.
+
+Mô hình v3 có 30 lớp, còn bộ công thức hiện có 20 món và chỉ dùng một phần các lớp đó. Mỗi lớp lấy điểm cao nhất trong các dự đoán đứng đầu có điểm từ 0,25. Không dùng số khung để tính lượng. Sửa tên hoặc bỏ gợi ý sai và nhập lượng trước khi tìm món. Việc lưu tham số lớn dưới dạng float16 có thể làm thay đổi kết quả. Chưa đo lại mAP của bản ONNX.
+
+### Dựng bản tĩnh từ thư mục gốc với Bash
+
+Cần Python 3.12, PyTorch CPU, thư viện backend/requirements-photo.txt và onnx==1.19.1. Đặt KITCHEN_WEIGHTS trỏ đến best.pt v3 đã xác minh trong thư mục riêng có quyền ghi. Ultralytics ghi bản xuất tạm cạnh tệp gốc.
+
+```bash
+python ai/browser_export.py /tmp/ingredient-v3.onnx
+npm install --prefix /tmp/ort onnxruntime-web@1.22.0
+cd frontend
+npm ci
+bash browser-build.sh /tmp/ingredient-v3.onnx /tmp/ort/node_modules/onnxruntime-web
+```
+
+Phục vụ dist qua HTTPS tại gốc tên miền, kèm giấy phép ONNX Runtime, Ultralytics và phông chữ. Mô hình ONNX có thể tải xuống từ website, không đưa best.pt hay dữ liệu riêng vào dist. Bản npm run build mặc định vẫn dùng FastAPI. Bản HTML mở nhanh dùng nhập tay.

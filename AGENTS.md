@@ -224,3 +224,8 @@ Tuần 4 · feat/auth-inventory dựa trên feat/foundation. Đã build frontend
 - Từ feat/photo-preferences. Camera chỉ bật sau thao tác chủ động, có xem trước, tải tệp, sửa tên, nhập lượng và xác nhận nhập nhiều lô trong một giao dịch. Thực đơn có bộ lọc, liên kết hoạt hình, Đi chợ và xác nhận trừ kho. Bản HTML mở nhanh hỗ trợ ảnh tham chiếu, nhập tay và lịch khách.
 - Đã build TypeScript, Vite và HTML ngoại tuyến. Đạt 12 kiểm thử frontend, 16 kiểm thử backend trên mỗi hệ SQLite và PostgreSQL. Thử Chromium 360, 768, 1440 px với luồng camera mô phỏng, cùng một lượt tải ảnh minh họa trên giao diện 390 px qua CPU và trọng số v3 đã đối chiếu SHA-256. Có gợi ý sai, không dùng điểm dự đoán làm số lượng.
 - Chưa thử camera vật lý hoặc triển khai hosting. Không đưa trọng số vào Git, không chấm test và chưa thay mô hình mặc định. Xem README.md để bật nhận diện trên máy chủ riêng.
+
+### feat/browser-yolo · AI trên thiết bị
+
+- Dùng VITE_BROWSER_AI=1 cho bản khách. Trình duyệt tải ONNX và WASM khi nhấn Nhận diện. Trọng số gốc và bản xuất không commit vào GitHub.
+- Chromium thử ảnh minh họa 2-0.webp với YOLO26s v3, gợi ý cà chua và ớt chuông. Đã thử bỏ nhãn sai, nhập 400 g cà chua, lập lịch 3 ngày. Chỉ quan sát GET tài nguyên cục bộ, không gửi ảnh. Chưa thử điện thoại vật lý hay đánh giá lại mAP.
