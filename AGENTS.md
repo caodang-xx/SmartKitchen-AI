@@ -183,3 +183,8 @@ Tuần 4 · feat/auth-inventory dựa trên feat/foundation. Đã build frontend
 
 - V2 hoàn thành trên Colab Free T4. Xem ai/v2-validation.json và ai/V3.md. Trọng số ở Drive, không đưa lên Git.
 - Dựng v3, xác minh 7.917 ảnh và 110.037 khung. Đã đối chiếu từng mục v2, chỉ thêm ảnh train. 17 kiểm thử đạt, thử chạy tiếp bằng mô hình nhỏ trên CPU qua hai vòng có ngắt. Giữ test riêng, chưa xác nhận chất lượng v3.
+
+### Kiểm thử API kho · feat/inventory-checks
+
+- Nối tiếp feat/ingredient-v3. Ba kiểm thử SQLite đạt với hai tài khoản, đăng nhập lại, thêm/sửa/xóa, sắp xếp hạn, tên đồng nghĩa và dữ liệu sai. Chưa kiểm tra trực tiếp từ giao diện.
+- Môi trường cục bộ không cho mở socket PostgreSQL. Kiểm tra kết quả workflow Inventory API trên GitHub trước khi xác nhận PostgreSQL. Ưu tiên tiếp theo là trừ kho theo lượng thực nấu, tránh trừ lặp và dùng lô gần hết hạn trước.

@@ -1,0 +1,43 @@
+name: Inventory API
+on:
+  push:
+    branches: ['feat/**', main]
+    paths: ['backend/**', '.github/workflows/inventory.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: kitchen_ci
+          POSTGRES_PASSWORD: local_test_only
+          POSTGRES_DB: kitchen_test
+        ports:
+          - 5432/tcp
+        options: >-
+          --health-cmd "pg_isready -U kitchen_ci -d kitchen_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-test.txt
+      - name: SQLite
+        run: python -m unittest -v test_inventory
+      - name: PostgreSQL
+        env:
+          TEST_DATABASE_URL: postgresql://kitchen_ci:local_test_only@127.0.0.1:${{ job.services.postgres.ports[5432] }}/kitchen_test
+        run: python -m unittest -v test_inventory

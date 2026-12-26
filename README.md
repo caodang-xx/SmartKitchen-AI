@@ -129,3 +129,7 @@ git pull --ff-only
 ```
 
 Mở thư mục repo trong Codex Desktop. Các bước tiếp theo làm trên nhánh riêng, commit, push và tạo pull request để xem lại trước khi merge vào main.
+
+### Kiểm tra tài khoản và tủ lạnh
+
+Dùng Python 3.12 từ thư mục backend trong môi trường ảo. Chạy `python -m pip install -r requirements-test.txt` rồi `python -m unittest -v test_inventory`. Mặc định bộ kiểm thử dùng tệp SQLite tạm. Để thử PostgreSQL, đặt TEST_DATABASE_URL trỏ tới cơ sở dữ liệu kiểm thử có quyền tạo schema. Mỗi ca tạo một schema riêng và dọn sau khi chạy. Không cần cấu hình DATABASE_URL cho bộ kiểm thử.
