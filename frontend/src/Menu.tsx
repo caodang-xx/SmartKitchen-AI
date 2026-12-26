@@ -1,3 +1,4 @@
+import { localAI } from './browserAI'
 import { useState } from 'react'
 import {
   CalendarDays,
@@ -217,7 +218,7 @@ export default function Menu({
             ) : (
               <small>
                 Bản khách ghép từng ngày, chỉ tính lượng bạn đã nhập.{' '}
-                {location.protocol !== 'file:' && (
+                {!localAI && location.protocol !== 'file:' && (
                   <>
                     <button type="button" onClick={login}>
                       Đăng nhập

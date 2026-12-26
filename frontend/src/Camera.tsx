@@ -1,3 +1,4 @@
+import { localAI, detectLocal } from './browserAI'
 import { useEffect, useRef, useState } from 'react'
 import {
   Camera as Lens,
@@ -172,19 +173,25 @@ export default function Camera({
   }
   async function analyze() {
     if (!blob) return
-    if (!account) {
+    if (!account && !localAI) {
       login()
       return
     }
     warn('')
     setBusy('Đang nhận diện nguyên liệu…')
     try {
-      const result = await api(
-        'detections/photo',
-        'POST',
-        blob,
-        AbortSignal.any([lifetime.current.signal, AbortSignal.timeout(60000)]),
-      )
+      const result = localAI
+        ? await detectLocal(
+            blob,
+            AbortSignal.any([lifetime.current.signal, AbortSignal.timeout(120000)]),
+            setBusy,
+          )
+        : await api(
+            'detections/photo',
+            'POST',
+            blob,
+            AbortSignal.any([lifetime.current.signal, AbortSignal.timeout(60000)]),
+          )
       const list: Suggestion[] = result.suggestions
       if (!list.length) {
         warn('Chưa nhận ra nguyên liệu. Thử chụp gần hơn hoặc nhập tay.')
@@ -218,7 +225,7 @@ export default function Camera({
       warn('Điền tên cho từng nguyên liệu.')
       return
     }
-    if (!account && items.some((i) => !ingredients.includes(i.name))) {
+    if (!account && !items.some((i) => ingredients.includes(i.name))) {
       warn('Hãy chọn tên nguyên liệu trong danh sách gợi ý của bếp.')
       return
     }
@@ -227,7 +234,7 @@ export default function Camera({
     try {
       if (account) await api('inventory/import', 'POST', { items, request_id: request })
       setStatus(account ? 'Đã thêm vào tủ lạnh' : 'Đã cập nhật nguyên liệu')
-      saved(items)
+      saved(account ? items : items.filter((i) => ingredients.includes(i.name)))
     } catch (e) {
       warn(message(e))
     } finally {
@@ -309,7 +316,11 @@ export default function Camera({
                   disabled={!!busy}
                 >
                   <ScanLine />
-                  {offline ? 'Nhập theo ảnh' : account ? 'Nhận diện' : 'Đăng nhập để quét'}
+                  {offline
+                    ? 'Nhập theo ảnh'
+                    : account || localAI
+                      ? 'Nhận diện'
+                      : 'Đăng nhập để quét'}
                 </button>
               </>
             ) : (
@@ -328,9 +339,11 @@ export default function Camera({
         )}
         {!editing && !live && (
           <small>
-            {offline
-              ? 'Bản ngoại tuyến giữ ảnh trên máy để bạn nhập tay. Nhận diện AI cần bản web có máy chủ.'
-              : 'Ảnh chỉ được gửi đến máy chủ khi bạn bấm Nhận diện. Hãy kiểm tra kết quả trước khi lưu.'}
+            {localAI
+              ? 'AI chạy trên thiết bị. Ảnh không gửi lên máy chủ. Lần đầu cần tải khoảng 30 MB qua mạng.'
+              : offline
+                ? 'Bản ngoại tuyến giữ ảnh trên máy để bạn nhập tay. Nhận diện AI cần bản web có máy chủ.'
+                : 'Ảnh chỉ được gửi đến máy chủ khi bạn bấm Nhận diện. Hãy kiểm tra kết quả trước khi lưu.'}
           </small>
         )}
         {!editing && error && <p role="alert">{error}</p>}
@@ -409,6 +422,11 @@ export default function Camera({
                   {r.confidence !== undefined && r.confidence < 0.5 && (
                     <p className="double-check">Độ tin cậy thấp. Hãy kiểm tra lại tên.</p>
                   )}
+                  {localAI && r.name && !ingredients.includes(canonical(r.name)) && (
+                    <p className="double-check">
+                      Chưa có công thức cho loại này. Khi tìm món sẽ bỏ qua.
+                    </p>
+                  )}
                   <div className="amount-row">
                     <label>
                       Số lượng
@@ -456,7 +474,7 @@ export default function Camera({
                 <Plus size={16} />
                 Thêm dòng
               </button>
-              {!offline && !account && (
+              {!offline && !localAI && !account && (
                 <button type="button" onClick={login}>
                   Đăng nhập để lưu
                 </button>

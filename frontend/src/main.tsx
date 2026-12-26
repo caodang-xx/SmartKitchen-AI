@@ -1,3 +1,4 @@
+import { localAI } from './browserAI'
 import { availableStock, assess, fits, gapLabel, unit, type Stock } from './planner'
 import RecipeLab from './cooking/RecipeLab'
 import { useEffect, useRef, useState } from 'react'
@@ -33,7 +34,7 @@ import Cooking from './Cooking'
 import './style.css'
 import './workspace.css'
 
-const offline = location.protocol === 'file:'
+const offline = localAI || location.protocol === 'file:'
 const scrollTo = (el: Element | null) =>
   el?.scrollIntoView({
     behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
@@ -327,7 +328,7 @@ function Kitchen() {
               <div className="hero-tools">
                 <button className="scan-action" onClick={startScan}>
                   <ScanLine size={19} />
-                  {offline ? 'Chụp nguyên liệu' : 'Quét nguyên liệu'}
+                  {offline && !localAI ? 'Chụp nguyên liệu' : 'Quét nguyên liệu'}
                 </button>
                 <button className="plan-action" onClick={startMenu}>
                   <CalendarDays size={18} />
@@ -633,7 +634,9 @@ function Kitchen() {
       )}
       <RecipeLab />
       <footer className="wrap row">
-        <span>SmartKitchen · {local ? 'Bản cục bộ' : 'Bếp nhà'}</span>
+        <span>
+          SmartKitchen · {localAI ? 'AI trên thiết bị' : local ? 'Bản cục bộ' : 'Bếp nhà'}
+        </span>
         <button onClick={home}>Về đầu trang ↑</button>
       </footer>
       {current && (
