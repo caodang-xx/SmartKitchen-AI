@@ -159,3 +159,68 @@ class InventoryTests(unittest.TestCase):
                     self.assertEqual(sorted(pool.map(submit, clients, keys)), [200, 409])
                     self.assertEqual(phone.get("/api/inventory").json(), [])
                     self.assertEqual(len(phone.get("/api/cook/history").json()), 2)
+
+    def test_plan_is_private_and_read_only(self):
+        path = "/api/meal-plans"
+        with self.client() as c, patch.dict(os.environ, DATABASE_URL=""):
+            self.assertEqual(c.post(path, json={}).status_code, 401)
+            self.account(c)
+            self.add(c, {**self.egg, "expiry": None})
+            before = c.get("/api/inventory").json()
+            for days in (1, 3, 7):
+                response = c.post(path, json={"days": days})
+                self.assertEqual(response.status_code, 200)
+                data = response.json()
+                self.assertEqual(len({m["dish"] for m in data["meals"]}), days)
+                self.assertEqual(sum(i["cost"] for i in data["shopping"]), data["estimated_vnd"])
+            self.assertEqual(before, c.get("/api/inventory").json())
+            for invalid in ({"days": True}, {"days": 2}, {"budget": -1}, {"avoid": [" "]},
+                            {"avoid": ["a"*61]}, {"people": 0}):
+                self.assertEqual(c.post(path, json=invalid).status_code, 422)
+
+
+class PlannerTests(unittest.TestCase):
+    def solve(self, recipes, lots=(), **params):
+        from datetime import date
+        from app.planning import PlanRequest, plan
+        return plan(PlanRequest(**params), recipes, lots, date(2027, 1, 1))
+
+    def dish(self, item, amount=2):
+        return dict(name=item, items=[item], amounts=[amount], servings=2, time=15)
+
+    def test_shared_stock_and_exact_budget(self):
+        from fastapi import HTTPException
+        lots = [dict(id=1, name="Trứng", unit="quả", amount=3, expiry=None)]
+        args = [self.dish("Trứng", 3)], lots
+        result = self.solve(*args, max_repeats=3, budget=18000)
+        self.assertEqual([m["items"][0]["buy"] for m in result["meals"]], [0, 3, 3])
+        self.assertEqual(result["shopping"], [dict(name="Trứng", unit="quả", amount=6, cost=18000)])
+        self.assertEqual(lots[0]["amount"], 3)
+        with self.assertRaises(HTTPException) as exc:
+            self.solve(*args, max_repeats=3, budget=17999)
+        self.assertEqual(exc.exception.status_code, 409)
+
+    def test_expiry_changes_order(self):
+        from datetime import date
+        egg = dict(name="Trứng", unit="quả", amount=1)
+        lots = [dict(egg, id=1, expiry=None), dict(egg, id=2, expiry=date(2027, 1, 1)),
+                dict(egg, id=3, expiry=date(2026, 12, 31)), dict(egg, id=4, expiry=None, unit="g")]
+        result = self.solve([self.dish(n) for n in ("Tỏi", "Trứng", "Gừng")], lots, budget=250)
+        first = result["meals"][0]
+        self.assertEqual(first["dish"], "Trứng")
+        self.assertEqual([l["lot_id"] for l in first["items"][0]["lots"]], [2, 1])
+        self.assertEqual(result["ignored_lot_ids"], [3, 4])
+
+    def test_unpriced_and_filters(self):
+        from fastapi import HTTPException
+        rice = self.dish("Cơm")
+        result = self.solve([rice], days=1)
+        self.assertIsNone(result["estimated_vnd"])
+        self.assertIsNone(result["shopping"][0]["cost"])
+        for params in (dict(days=1, budget=99999), dict(days=1, max_minutes=14), dict(days=3)):
+            with self.assertRaises(HTTPException) as exc:
+                self.solve([rice], **params)
+            self.assertEqual(exc.exception.status_code, 409)
+        result = self.solve([self.dish("Thịt lợn"), self.dish("Trứng", 3)],
+                            days=1, people=1, avoid=[" THỊT HEO "])
+        self.assertEqual(result["estimated_vnd"], 6000)

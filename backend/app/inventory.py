@@ -49,6 +49,11 @@ class Credentials(BaseModel):
     password: str = Field(min_length=8, max_length=128)
 
 
+def canonical_name(name: str) -> str:
+    aliases = {'thịt heo': 'Thịt lợn', 'đậu hũ': 'Đậu phụ', 'hành hoa': 'Hành lá'}
+    return aliases.get(name.lower(), name.capitalize())
+
+
 class Quantity(BaseModel):
     model_config = ConfigDict(str_strip_whitespace=True, extra='forbid')
     name: str = Field(min_length=1, max_length=60)
@@ -57,8 +62,7 @@ class Quantity(BaseModel):
 
     @model_validator(mode='after')
     def canonical(self):
-        aliases = {'thịt heo': 'Thịt lợn', 'đậu hũ': 'Đậu phụ', 'hành hoa': 'Hành lá'}
-        self.name = aliases.get(self.name.lower(), self.name.capitalize())
+        self.name = canonical_name(self.name)
         return self
 
 
