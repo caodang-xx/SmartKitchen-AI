@@ -54,11 +54,11 @@ def download():
         dest.write_bytes(data)
 
 
-def yolo(box):
+def yolo(box, classes=CLASSES):
     if not isinstance(box, list) or len(box) != 5:
         raise ValueError(f"Khung sai định dạng: {box}")
     c, x1, y1, x2, y2 = box
-    if type(c) is not int or not 0 <= c < len(CLASSES):
+    if type(c) is not int or not 0 <= c < len(classes):
         raise ValueError(f"Mã lớp sai: {c}")
     if not all(type(n) in (float, int) and math.isfinite(n) for n in box[1:]):
         raise ValueError("Tọa độ không hợp lệ")
@@ -125,15 +125,15 @@ def local_rows():
     return rows
 
 
-def review(rows, out):
+def review(rows, out, classes=CLASSES):
     cards = []
     for row in rows:
         split = row["split"]
         overlays = []
         for c, left, top, right, bottom in row["boxes"]:
-            overlays.append(f'<span title="{CLASSES[c]}" style="left:{left*100}%;top:{top*100}%;'
+            overlays.append(f'<span title="{classes[c]}" style="left:{left*100}%;top:{top*100}%;'
                             f'width:{(right-left)*100}%;height:{(bottom-top)*100}%"></span>')
-        labels = ", ".join(CLASSES[c] for c in sorted({b[0] for b in row["boxes"]}))
+        labels = ", ".join(classes[c] for c in sorted({b[0] for b in row["boxes"]}))
         path = f'images/{split}/{row["export_id"]}.jpg'
         cards.append(f'<article><b>{split} · {labels}</b><p>{html.escape(row["file"])}</p>'
                      f'<div><img loading="lazy" alt="{labels}" src="{path}">{"".join(overlays)}</div></article>')

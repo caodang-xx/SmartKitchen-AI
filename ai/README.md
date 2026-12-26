@@ -8,7 +8,7 @@ Mở PowerShell trong thư mục gốc của repo, sau khi lưu những thay đ�
 
 ```powershell
 git fetch origin
-git switch feat/detection-data
+git switch feat/colab-yolo26
 cd ai
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
