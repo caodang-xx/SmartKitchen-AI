@@ -203,3 +203,8 @@ Tuần 4 · feat/auth-inventory dựa trên feat/foundation. Đã build frontend
 
 - Tái hiện lỗi trừ hai lần khi gửi lại cùng UUID trên PostgreSQL 16.2. Dùng INSERT ... ON CONFLICT DO NOTHING RETURNING để chỉ trừ khi vừa tạo được bản ghi mới.
 - 11/11 kiểm thử đạt trên từng hệ SQLite và PostgreSQL 16.2 cục bộ. Thử nạp dữ liệu hai lần vào schema riêng, so sánh công thức với JSON, lập lịch ba ngày, nhập kho theo danh sách mua rồi xác nhận từng món hai lần. Kho hết đúng lượng, lịch sử có ba lần nấu. Chưa chạy trên dịch vụ hosting.
+
+### Kết quả v3 · feat/v3-validation
+
+- Đã đối chiếu summary.json, state.json và 10 dòng results.csv trên Drive. Xem ai/V3.md và ai/v3-validation.json. mAP50 đạt 58,68%, mAP50–95 đạt 44,03%. Có 16 lớp tăng, 12 giảm và 2 giữ nguyên so với v2.
+- Đề xuất thử v3 có người xác nhận. Chưa thay trọng số, chưa chấm test. Ưu tiên rà soát đậu cô ve, ớt và thu thêm ảnh bếp Việt.
