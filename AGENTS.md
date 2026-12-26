@@ -232,3 +232,7 @@ Tuần 4 · feat/auth-inventory dựa trên feat/foundation. Đã build frontend
 
 ### feat/ai-recovery
 - Tự thử suy luận trên luồng chính nếu worker không chạy được. Tách lỗi tải mô hình, WebAssembly và ảnh. Đã thử cả hai đường trong Chromium. Cua chưa thuộc 30 lớp. Cần xem ảnh, quyền sử dụng và nhãn trước khi nhập dữ liệu mới.
+
+### feat/ingredient-v4
+- SmartKitchen-v4.ipynb dùng YOLO26s v3, 20 vòng batch 8, 39 lớp. Chỉ dùng GPU miễn phí. Xem ai/V4.md.
+- Đã dựng và xác minh 9.906 ảnh, 155.390 khung, 19 kiểm thử đạt. Bổ sung 1.578 ảnh train và 411 ảnh val theo video. Chuối xanh chỉ có 5 ảnh val. Chưa xác nhận huấn luyện, chưa chấm test, chưa thay web.
