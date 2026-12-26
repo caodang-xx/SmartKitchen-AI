@@ -1,3 +1,4 @@
+from .review import Review, suggestions
 from datetime import datetime
 from fastapi import Depends
 from . import inventory as inv
@@ -58,3 +59,8 @@ def recipes():
 @app.post("/api/meal-plans", dependencies=[Depends(inv.protect)])
 def meal_plans(data: PlanRequest, user=Depends(inv.identify)):
     return plan(data, recipes(), inv.inventory(user), datetime.now(VIETNAM).date())
+
+
+@app.post("/api/detections/review", dependencies=[Depends(inv.protect)])
+def review_detections(data: Review, user=Depends(inv.identify)):
+    return suggestions(data, recipes())

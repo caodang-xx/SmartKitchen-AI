@@ -208,3 +208,8 @@ Tuần 4 · feat/auth-inventory dựa trên feat/foundation. Đã build frontend
 
 - Đã đối chiếu summary.json, state.json và 10 dòng results.csv trên Drive. Xem ai/V3.md và ai/v3-validation.json. mAP50 đạt 58,68%, mAP50–95 đạt 44,03%. Có 16 lớp tăng, 12 giảm và 2 giữ nguyên so với v2.
 - Đề xuất thử v3 có người xác nhận. Chưa thay trọng số, chưa chấm test. Ưu tiên rà soát đậu cô ve, ớt và thu thêm ảnh bếp Việt.
+
+### Kiểm tra nhãn nhận diện · feat/detection-review
+
+- POST /api/detections/review nhận đầu ra mô phỏng hoặc dự đoán đã xử lý đúng bảng nhãn v3. Không lưu ảnh, không tự trừ hoặc thêm kho. Đã đối chiếu 30 ID với ingredients.EXPANDED.
+- 12 kiểm thử đạt trên mỗi hệ SQLite và PostgreSQL cục bộ. Chưa thử ảnh thật, chưa nối giao diện. Mô hình hiện tại giữ nguyên.

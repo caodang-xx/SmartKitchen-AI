@@ -164,3 +164,15 @@ CP-SAT chọn một món mỗi ngày. Ví dụ, nếu ngày mai và ngày kia c�
 - Xem lịch không giữ chỗ hay trừ kho. Khi kho thay đổi, tạo lại lịch. Xác nhận nấu qua API riêng.
 
 Chạy từ thư mục backend bằng Python 3.12 với `python -m pip install -r requirements-test.txt` rồi `python -m unittest -v test_inventory`. Khởi động bằng `python -m uvicorn app.main:app`. Chưa nối lịch nhiều ngày với giao diện.
+
+### Kiểm tra kết quả nhận diện trước khi thêm vào kho
+
+POST `/api/detections/review` dùng cookie đăng nhập và header `X-Kitchen: 1`. Ví dụ đầu vào mô phỏng theo thứ tự lớp v3, đánh số từ 0.
+
+```json
+{"model_sha256":"7cf7784af76d173b7f29712723aba1da505dde089cb8e594d5dd0f82ca126854","detections":[{"class_id":0,"confidence":0.91}]}
+```
+
+API nhận tối đa 300 khung sau xử lý, không nhận ảnh. Mã trọng số do bên gửi khai báo để chọn bảng nhãn, không xác thực nguồn dự đoán. Mã chưa hỗ trợ trả 409. Khi triển khai cần kèm ai/v3-validation.json và ai/v3-report.json ở gốc repo.
+
+Mỗi loại chỉ có một gợi ý. top_confidence là điểm cao nhất trong ảnh, validation_ap50_percent là điểm của cả lớp trên tập xác thực. Không quy số khung thành số lượng. Người dùng bỏ nhãn sai, chỉnh tên, điền lượng và đơn vị rồi gửi riêng từng lô đến POST `/api/inventory`. Chưa nối camera hay chạy trọng số trên web.
