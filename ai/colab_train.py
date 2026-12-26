@@ -72,7 +72,7 @@ def restore(drive, plan, run):
     return state["epoch"]
 
 
-def fit(plan, drive, data, run, device=0, workers=2, pretrained=None, names=EXPANDED):
+def fit(plan, drive, data, run, device=0, workers=2, pretrained=None, names=EXPANDED, initial_names=EXPANDED):
     from ultralytics import YOLO, __version__
     if __version__ != VERSION:
         raise RuntimeError(f"Cần ultralytics=={VERSION}")
@@ -94,9 +94,9 @@ def fit(plan, drive, data, run, device=0, workers=2, pretrained=None, names=EXPA
             model.train(resume=True, **options)
         else:
             if pretrained:
-                if list(model.names.values()) != EXPANDED:
+                if list(model.names.values()) != initial_names:
                     raise ValueError("Sai thứ tự lớp của mô hình ban đầu")
-                options.update(optimizer="AdamW", lr0=0.001 if names != EXPANDED else 0.0002, warmup_epochs=1,
+                options.update(optimizer="AdamW", lr0=0.001 if names != initial_names else 0.0002, warmup_epochs=1,
                                warmup_bias_lr=0.0002, close_mosaic=2)
             model.train(project=str(run.parent), name=run.name, exist_ok=True, seed=42,
                         imgsz=plan["size"], epochs=plan["epochs"], patience=0,

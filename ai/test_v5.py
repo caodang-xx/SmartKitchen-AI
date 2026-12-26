@@ -15,3 +15,17 @@ class CandidateTests(unittest.TestCase):
             candidates("-1 .5 .5 .2 .2", ["pork"])
         with self.assertRaises(ValueError):
             candidates("0 .5 .5 0 .2", ["tofu"])
+
+
+class ReplayTests(unittest.TestCase):
+    def test_train_only_and_cap(self):
+        from train_v5 import schedule
+        rows = [dict(split="train", export_id=str(i), boxes=[[0]]) for i in range(150)]
+        rows += [dict(split="train", export_id="rare", boxes=[[0],[1],[1]])]
+        rows += [dict(split=s, export_id=s, boxes=[[1]]) for s in ("val","test")]
+        plan = dict(schedule(rows))
+        self.assertEqual(len(plan),151)
+        self.assertEqual(plan["rare"],3)
+        self.assertEqual(plan["0"],1)
+        self.assertNotIn("val",plan)
+        self.assertNotIn("test",plan)
