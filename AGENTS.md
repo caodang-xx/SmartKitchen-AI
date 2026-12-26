@@ -188,3 +188,8 @@ Tuần 4 · feat/auth-inventory dựa trên feat/foundation. Đã build frontend
 
 - Nối tiếp feat/ingredient-v3. Ba kiểm thử SQLite đạt với hai tài khoản, đăng nhập lại, thêm/sửa/xóa, sắp xếp hạn, tên đồng nghĩa và dữ liệu sai. Chưa kiểm tra trực tiếp từ giao diện.
 - Môi trường cục bộ không cho mở socket PostgreSQL. Kiểm tra kết quả workflow Inventory API trên GitHub trước khi xác nhận PostgreSQL. Ưu tiên tiếp theo là trừ kho theo lượng thực nấu, tránh trừ lặp và dùng lô gần hết hạn trước.
+
+### Trừ kho · feat/cook-inventory
+
+- Nối tiếp feat/inventory-checks. Thêm API xem trước, xác nhận bằng UUID và đọc lịch sử. Kho và lịch sử thay đổi trong một giao dịch. Xem README.md.
+- Kiểm tra SQLite trên dữ liệu tạm gồm dùng nhiều lô, hạn dùng, gửi lại, thiếu hàng, tách lịch sử hai tài khoản và yêu cầu đồng thời. Còn xác minh PostgreSQL và nối giao diện xác nhận với API.

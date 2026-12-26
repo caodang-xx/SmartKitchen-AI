@@ -49,18 +49,21 @@ class Credentials(BaseModel):
     password: str = Field(min_length=8, max_length=128)
 
 
-class Lot(BaseModel):
+class Quantity(BaseModel):
     model_config = ConfigDict(str_strip_whitespace=True, extra='forbid')
     name: str = Field(min_length=1, max_length=60)
     amount: int = Field(gt=0, le=1000000, strict=True)
     unit: str = Field(pattern='^(g|ml|quả|củ|bó|hộp)$')
-    expiry: date | None = None
 
     @model_validator(mode='after')
     def canonical(self):
         aliases = {'thịt heo': 'Thịt lợn', 'đậu hũ': 'Đậu phụ', 'hành hoa': 'Hành lá'}
         self.name = aliases.get(self.name.lower(), self.name.capitalize())
         return self
+
+
+class Lot(Quantity):
+    expiry: date | None = None
 
 
 def digest(token):

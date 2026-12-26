@@ -90,3 +90,72 @@ class InventoryTests(unittest.TestCase):
                     res = c.post("/api/inventory", json=dict(self.egg, **change))
                     self.assertEqual(res.status_code, 422)
             self.assertEqual(c.get("/api/inventory").json(), [])
+
+    def test_confirm_once_and_expiry(self):
+        with self.client() as c:
+            self.account(c)
+            eggs = dict(name="Trứng", unit="quả", amount=2)
+            last = self.add(c, eggs)
+            first = self.add(c, dict(eggs, expiry="2099-01-01"))
+            old = self.add(c, dict(eggs, expiry="2001-01-01"))
+            meal = dict(dish="Trứng chiên", items=[eggs, dict(eggs, amount=1)])
+            plan = c.post("/api/cook/preview", json=meal).json()
+            self.assertEqual([x["lot_id"] for x in plan["used"]], [first, last])
+            self.assertEqual(len(c.get("/api/inventory").json()), 3)
+            meal["request_id"] = str(uuid4())
+            result = c.post("/api/cook", json=meal)
+            self.assertEqual(result.json()["used"], plan["used"])
+            self.assertEqual(c.post("/api/cook", json=meal).json(), result.json())
+            meal["dish"] = "Món khác"
+            self.assertEqual(c.post("/api/cook", json=meal).status_code, 409)
+            self.assertEqual([(x["id"], x["amount"]) for x in c.get("/api/inventory").json()],
+                             [(old, 2), (last, 1)])
+            self.assertEqual(len(c.get("/api/cook/history").json()), 1)
+            c.post("/api/auth/logout")
+            self.account(c, "minh")
+            self.assertEqual(c.get("/api/cook/history").json(), [])
+
+    def test_shortage_rolls_back_and_allows_retry(self):
+        with self.client() as c:
+            self.account(c)
+            meat = dict(name="thịt heo", unit="g", amount=200)
+            garlic = dict(name="Tỏi", unit="g", amount=5)
+            self.add(c, meat)
+            self.add(c, dict(garlic, unit="củ"))
+            body = dict(dish="Thịt rang", request_id=str(uuid4()), items=[meat, garlic])
+            res = c.post("/api/cook", json=body)
+            self.assertEqual(res.status_code, 409)
+            self.assertEqual(res.json()["detail"]["missing"], [garlic])
+            self.assertEqual(c.get("/api/cook/history").json(), [])
+            self.assertEqual(len(c.get("/api/inventory").json()), 2)
+            self.add(c, garlic)
+            self.assertEqual(c.post("/api/cook", json=body).status_code, 200)
+            self.assertEqual(len(c.get("/api/inventory").json()), 1)
+
+    def test_parallel_confirmations(self):
+        from concurrent.futures import ThreadPoolExecutor
+        from threading import Barrier
+
+        with self.client() as phone:
+            self.account(phone)
+            eggs = dict(name="Trứng", unit="quả", amount=4)
+            self.add(phone, eggs)
+            with self.client() as laptop:
+                self.account(laptop, action="login")
+
+                def submit(client, key):
+                    body = dict(request_id=key, dish="Trứng chiên",
+                                items=[dict(eggs, amount=2)])
+                    barrier.wait(timeout=10)
+                    return client.post("/api/cook", json=body).status_code
+
+                with ThreadPoolExecutor(2) as pool:
+                    barrier = Barrier(2)
+                    same = str(uuid4())
+                    clients = [phone, laptop]
+                    self.assertEqual(list(pool.map(submit, clients, [same, same])), [200, 200])
+                    self.assertEqual(phone.get("/api/inventory").json()[0]["amount"], 2)
+                    keys = [str(uuid4()), str(uuid4())]
+                    self.assertEqual(sorted(pool.map(submit, clients, keys)), [200, 409])
+                    self.assertEqual(phone.get("/api/inventory").json(), [])
+                    self.assertEqual(len(phone.get("/api/cook/history").json()), 2)
