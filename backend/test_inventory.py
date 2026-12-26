@@ -217,6 +217,34 @@ class InventoryTests(unittest.TestCase):
             self.assertEqual(len(c.get("/api/cook/history").json()), 3)
 
 
+    def test_detection_review(self):
+        from app.review import MODEL
+        path = "/api/detections/review"
+        egg = dict(class_id=0, confidence=0.73)
+        body = dict(model_sha256=MODEL["best_sha256"], detections=[
+            egg, dict(egg, confidence=0.91), dict(egg, class_id=18)])
+        with self.client() as c, patch.dict(os.environ, DATABASE_URL=""):
+            self.assertEqual(c.post(path, json=body).status_code, 401)
+            self.account(c)
+            result = c.post(path, json=body).json()
+            self.assertTrue(result["needs_confirmation"])
+            first, second = result["suggestions"]
+            self.assertEqual((first["name"], first["boxes"], first["top_confidence"]),
+                             ("Trứng", 2, 0.91))
+            self.assertIsNone(first["amount"])
+            self.assertEqual(first["unit_hint"], "quả")
+            self.assertEqual(second["name"], "Đậu cô ve")
+            self.assertEqual(second["validation_images"], 86)
+            self.assertEqual(second["validation_ap50_percent"], 3.25)
+            self.assertEqual(c.get("/api/inventory").json(), [])
+            self.assertEqual(c.post(path, json=dict(body, detections=[])).json()["suggestions"], [])
+            self.assertEqual(c.post(path, json=dict(body, model_sha256="0"*64)).status_code, 409)
+            for bad in (dict(egg, class_id=30), dict(egg, confidence=1.1), dict(egg, amount=3)):
+                self.assertEqual(c.post(path, json=dict(body, detections=[bad])).status_code, 422)
+            self.add(c, dict(name=first["name"], unit=first["unit_hint"], amount=6))
+            self.assertEqual(c.get("/api/inventory").json()[0]["amount"], 6)
+
+
 class PlannerTests(unittest.TestCase):
     def solve(self, recipes, lots=(), **params):
         from datetime import date
