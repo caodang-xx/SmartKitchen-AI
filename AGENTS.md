@@ -242,3 +242,6 @@ Tuần 4 · feat/auth-inventory dựa trên feat/foundation. Đã build frontend
 
 ### feat/ingredient-v5
 - V5A thử cân bằng 39 lớp với 9.351 lượt trên 8.500 ảnh train mỗi vòng. Đã xác minh lịch trên CPU. Chưa xác nhận kết quả GPU. Xem ai/V5.md. Không dùng dữ liệu Roboflow chưa tải.
+
+### feat/expiry-planning
+- API thực đơn có tùy chọn prioritize_expiry và danh sách expiring_unused. Ưu tiên chi phí trước hạn dùng, rồi sở thích. Đạt 20 kiểm thử backend SQLite. Chưa kiểm tra PostgreSQL hoặc nối lên giao diện web.
