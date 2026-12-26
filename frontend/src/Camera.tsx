@@ -1,3 +1,4 @@
+import {names_by_id} from '../../ai/v3-validation.json'
 import { localAI, detectLocal } from './browserAI'
 import { useEffect, useRef, useState } from 'react'
 import {
@@ -346,6 +347,7 @@ export default function Camera({
                 : 'Ảnh chỉ được gửi đến máy chủ khi bạn bấm Nhận diện. Hãy kiểm tra kết quả trước khi lưu.'}
           </small>
         )}
+        {localAI && !editing && <details className="fine"><summary>AI nhận được những loại nào? ({names_by_id.length})</summary>{names_by_id.join(', ')}</details>}
         {!editing && error && <p role="alert">{error}</p>}
         {status && <p role="status">{status}</p>}
         {!editing && !live && !waiting && !(offline && blob) && (
