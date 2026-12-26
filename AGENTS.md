@@ -178,3 +178,8 @@ Tuần 4 · feat/auth-inventory dựa trên feat/foundation. Đã build frontend
 - Kế thừa feat/detection-data. Ưu tiên chi phí vận hành 0 đồng, huấn luyện trên Colab Free, không bật dịch vụ trả phí. Xem ai/COLAB.md. Chưa triển khai hosting.
 - Đã dựng và xác minh public-v2 hai lần, 30 lớp, 2.658 ảnh, 22.468 khung, không đổi public-v1. 14 kiểm thử đạt. Việc mở rộng nhãn chỉ áp dụng cho bộ dữ liệu công khai, chưa mở rộng trình gán nhãn hay tích hợp camera.
 - Thử YOLO26s trên CPU với 8 ảnh train và 8 ảnh val, đã khôi phục sau vòng 1, hoàn thành vòng 2. Đã kiểm tra cấu trúc notebook và phần biểu đồ. Chưa xác minh Drive thật, GPU Colab hoặc chất lượng sau 50 vòng. Giữ test cho lần đánh giá cuối. Cần bổ sung ảnh độc lập cho lớp ít mẫu trước khi kết luận.
+
+### Tuần 7 · feat/ingredient-v3
+
+- V2 hoàn thành trên Colab Free T4. Xem ai/v2-validation.json và ai/V3.md. Trọng số ở Drive, không đưa lên Git.
+- Dựng v3, xác minh 7.917 ảnh và 110.037 khung. Đã đối chiếu từng mục v2, chỉ thêm ảnh train. 17 kiểm thử đạt, thử chạy tiếp bằng mô hình nhỏ trên CPU qua hai vòng có ngắt. Giữ test riêng, chưa xác nhận chất lượng v3.
