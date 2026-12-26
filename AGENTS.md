@@ -236,3 +236,6 @@ Tuần 4 · feat/auth-inventory dựa trên feat/foundation. Đã build frontend
 ### feat/ingredient-v4
 - SmartKitchen-v4.ipynb dùng YOLO26s v3, 20 vòng batch 8, 39 lớp. Chỉ dùng GPU miễn phí. Xem ai/V4.md.
 - Đã dựng và xác minh 9.906 ảnh, 155.390 khung, 19 kiểm thử đạt. Bổ sung 1.578 ảnh train và 411 ảnh val theo video. Chuối xanh chỉ có 5 ảnh val. Chưa xác nhận huấn luyện, chưa chấm test, chưa thay web.
+
+### feat/ingredient-v5-data
+- Đã sàng lọc bằng CPU trên kho v4, 134 ảnh ứng viên cần duyệt, 21 kiểm thử đạt. Xem ai/V5.md và ai/v5-audit.json. Ba nguồn Roboflow mới ở bước khảo sát. Chưa huấn luyện v5, không tác động Colab v4.

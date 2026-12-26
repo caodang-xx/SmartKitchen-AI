@@ -1,0 +1,45 @@
+{
+  "images": 134,
+  "sources": {
+    "food.zip": {
+      "sha256": "f3e22703aaf6f01a830dbfdb6f069fa6528221623ef5a2a8664cb379599dfe79",
+      "images": 12,
+      "per_class": {
+        "Cải thìa": 1,
+        "Khoai lang": 1,
+        "Sườn lợn": 6,
+        "Thịt gà": 2,
+        "Xoài": 1,
+        "Ổi": 1
+      },
+      "excluded": {
+        "excluded_stem": 82,
+        "already_v4": 2
+      }
+    },
+    "fridge.zip": {
+      "sha256": "6276d5a9f2e92a4ffc0cc7e66848c196b69385cf36a91324119b20405ecc0b96",
+      "images": 16,
+      "per_class": {
+        "Khoai lang": 13,
+        "Thịt gà": 8
+      },
+      "excluded": {
+        "excluded_stem": 523,
+        "already_v4": 6,
+        "similar": 3
+      }
+    },
+    "2.zip": {
+      "sha256": "12f4c870fa6ef3c8f0c605fc162883c448cc614429c46bcbf3086bc4398a353a",
+      "images": 106,
+      "per_class": {
+        "Dứa": 63,
+        "Thịt gà": 43
+      },
+      "excluded": {
+        "excluded_stem": 323
+      }
+    }
+  }
+}
