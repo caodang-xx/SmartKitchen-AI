@@ -7,6 +7,7 @@ from contextlib import asynccontextmanager
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from .inventory import router, schema, engine
+from .cooking import router as cooking_router
 
 
 @asynccontextmanager
@@ -18,6 +19,7 @@ async def lifespan(app):
 
 app = FastAPI(title="SmartKitchen", version="0.4.0", lifespan=lifespan)
 app.include_router(router)
+app.include_router(cooking_router)
 
 
 @app.exception_handler(RequestValidationError)

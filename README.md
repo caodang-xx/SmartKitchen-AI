@@ -133,3 +133,15 @@ Mở thư mục repo trong Codex Desktop. Các bước tiếp theo làm trên nh
 ### Kiểm tra tài khoản và tủ lạnh
 
 Dùng Python 3.12 từ thư mục backend trong môi trường ảo. Chạy `python -m pip install -r requirements-test.txt` rồi `python -m unittest -v test_inventory`. Mặc định bộ kiểm thử dùng tệp SQLite tạm. Để thử PostgreSQL, đặt TEST_DATABASE_URL trỏ tới cơ sở dữ liệu kiểm thử có quyền tạo schema. Mỗi ca tạo một schema riêng và dọn sau khi chạy. Không cần cấu hình DATABASE_URL cho bộ kiểm thử.
+
+### Xác nhận đã nấu qua API
+
+Sau khi đăng nhập, gửi JSON với header `X-Kitchen: 1` tới `POST /api/cook/preview`. Ví dụ người dùng muốn trừ 2 quả trứng.
+
+```json
+{"dish":"Trứng chiên","items":[{"name":"Trứng","amount":2,"unit":"quả"}]}
+```
+
+Xem trước trả về các lô dự kiến dùng (`used`) và lượng thiếu (`missing`). Ưu tiên hạn gần nhất, bỏ qua lô đã quá hạn theo ngày Việt Nam, dùng lô không ghi hạn sau cùng. Không tự quy đổi đơn vị. Nếu mua thêm ngoài kho, chỉ gửi lượng thực sự lấy từ kho.
+
+Sau khi người dùng đồng ý, thêm trường `request_id` là UUID mới cho lần nấu đó, gửi `POST /api/cook`. Nếu mất mạng, gửi lại đúng mã và nội dung. Máy chủ kiểm tra lại lượng hiện có trong giao dịch. Nếu thiếu, trả 409 cùng `detail.missing` và giữ nguyên toàn bộ kho. Nếu cùng mã nhưng khác nội dung, trả 409. Dùng `GET /api/cook/history` để xem tối đa 50 lần gần đây của tài khoản.
