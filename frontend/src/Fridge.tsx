@@ -2,14 +2,15 @@ import { availableStock, type Stock } from './planner'
 import { useState, useEffect, useRef } from 'react'
 import { Refrigerator, X, Pencil, Trash2, LogOut } from 'lucide-react'
 
-type Lot = { id?: number; name: string; amount: number; unit: string; expiry: string | null }
+import { api, todayVN, type Lot } from './api'
+import { useImperativeHandle, type Ref } from 'react'
+import { ScanLine } from 'lucide-react'
+
+export type FridgeHandle = { open: (forLogin?: boolean) => void; refresh: () => Promise<void> }
 const blank: Lot = { name: '', amount: 1, unit: 'g', expiry: null }
 function remaining(date: string | null) {
   if (!date) return Infinity
-  const today = new Date()
-  return (
-    (Date.parse(date) - Date.UTC(today.getFullYear(), today.getMonth(), today.getDate())) / 86400000
-  )
+  return (Date.parse(date) - Date.parse(todayVN())) / 86400000
 }
 function expiryLabel(lot: Lot) {
   const n = remaining(lot.expiry)
@@ -18,29 +19,35 @@ function expiryLabel(lot: Lot) {
   return lot.expiry ? 'Còn ' + n + ' ngày' : 'Chưa ghi hạn'
 }
 
-async function api(path: string, method = 'GET', body?: unknown) {
-  const response = await fetch('/api/' + path, {
-    method,
-    headers: { 'Content-Type': 'application/json', 'X-Kitchen': '1' },
-    body: body ? JSON.stringify(body) : undefined,
-    cache: 'no-store',
-  })
-  const data = await response.json()
-  if (response.status === 401 && path === 'auth/me') return null
-  if (!response.ok)
-    throw new Error(typeof data.detail === 'string' ? data.detail : 'Không lưu được dữ liệu.')
-  return data
-}
-
 export default function Fridge({
   ingredients,
+  control,
+  accountChanged,
+  scan,
+  stockChanged,
   apply,
 }: {
+  control: Ref<FridgeHandle>
+  accountChanged: (email: string) => void
+  scan: () => void
+  stockChanged: (lots: Lot[]) => void
   ingredients: string[]
   apply: (values: string[], amounts?: Stock) => void
 }) {
   const ref = useRef<HTMLDialogElement>(null)
-  const [email, user] = useState('')
+  const [email, setEmail] = useState('')
+  const returnAfterLogin = useRef(false)
+  function user(value: string) {
+    setEmail(value)
+    accountChanged(value)
+  }
+  function open(forLogin = false) {
+    returnAfterLogin.current = forLogin
+    ref.current?.showModal()
+    if (!busy) void run(load)
+  }
+  useImperativeHandle(control, () => ({ open, refresh }))
+
   const [signup, register] = useState(false)
   const [lots, update] = useState<Lot[]>([])
   const [draft, set] = useState<Lot>(blank)
@@ -67,35 +74,39 @@ export default function Fridge({
     }
   }
   async function refresh() {
-    update(await api('inventory'))
+    const data = await api('inventory')
+    update(data)
+    stockChanged(data)
   }
   async function load() {
-    user('')
-    update([])
     set(blank)
     const account = await api('auth/me')
     user(account?.email || '')
     if (account) await refresh()
+    else update([])
   }
   useEffect(() => {
-    if (location.protocol !== 'file:') void run(load)
+    void run(load)
+    function end() {
+      user('')
+      update([])
+      set(blank)
+      warn('Phiên đã hết hạn. Hãy đăng nhập lại.')
+    }
+    window.addEventListener('session-ended', end)
+    return () => window.removeEventListener('session-ended', end)
   }, [])
   const available = Array.from(
     new Set(
-      lots.filter((l) => remaining(l.expiry) >= 0 && ingredients.includes(l.name)).map((l) => l.name),
+      lots
+        .filter((l) => remaining(l.expiry) >= 0 && ingredients.includes(l.name))
+        .map((l) => l.name),
     ),
   )
   const soon = lots.filter((l) => remaining(l.expiry) <= 3).length
   return (
     <>
-      <button
-        className="nav-btn"
-        onClick={() => {
-          ref.current?.showModal()
-          if (location.protocol !== 'file:') void run(load)
-        }}
-        disabled={busy}
-      >
+      <button className="nav-btn" onClick={() => open()} disabled={busy}>
         <Refrigerator size={18} />
         <span>Tủ lạnh</span> {soon > 0 && <span className="missing">{soon}</span>}
       </button>
@@ -120,6 +131,7 @@ export default function Fridge({
                   user(account.email)
                   register(false)
                   await refresh()
+                  if (returnAfterLogin.current) ref.current?.close()
                 })
               }}
             >
@@ -172,6 +184,16 @@ export default function Fridge({
                   Đăng xuất
                 </button>
               </div>
+              <button
+                className="scan-fridge"
+                disabled={busy}
+                onClick={() => {
+                  ref.current?.close()
+                  scan()
+                }}
+              >
+                <ScanLine size={19} /> Quét nguyên liệu từ ảnh
+              </button>
               <form
                 onSubmit={(e) => {
                   e.preventDefault()
@@ -193,7 +215,11 @@ export default function Fridge({
                     placeholder="Ví dụ, cà chua"
                     onChange={(e) => {
                       const name = e.target.value
-                      set({ ...draft, name, unit: name.toLowerCase() === 'trứng' ? 'quả' : draft.unit })
+                      set({
+                        ...draft,
+                        name,
+                        unit: name.toLowerCase() === 'trứng' ? 'quả' : draft.unit,
+                      })
                     }}
                   />
                 </label>
@@ -246,7 +272,9 @@ export default function Fridge({
                 </div>
               </form>
               <h2>{lots.length} lô nguyên liệu</h2>
-              {soon > 0 && <p className="soon">{soon} lô đã quá hạn hoặc đến hạn trong 3 ngày tới</p>}
+              {soon > 0 && (
+                <p className="soon">{soon} lô đã quá hạn hoặc đến hạn trong 3 ngày tới</p>
+              )}
               {lots.map((l) => (
                 <div key={l.id} className="lot">
                   <div className="flex-1">
@@ -283,17 +311,14 @@ export default function Fridge({
                 </div>
               ))}
               <small>
-                Chọn các loại đã có trong công thức, bỏ qua lô quá hạn. Cộng các lô cùng đơn vị. Bấm lại
-                sau mỗi lần sửa tủ để cập nhật gợi ý.
+                Chọn các loại đã có trong công thức, bỏ qua lô quá hạn. Cộng các lô cùng đơn vị. Bấm
+                lại sau mỗi lần sửa tủ để cập nhật gợi ý.
               </small>
               <button
                 className="action"
                 disabled={!available.length || busy}
                 onClick={() => {
-                  const date = new Date()
-                  const today = new Date(date.getTime() - date.getTimezoneOffset() * 60000)
-                    .toISOString()
-                    .slice(0, 10)
+                  const today = todayVN()
                   apply(
                     available,
                     availableStock(

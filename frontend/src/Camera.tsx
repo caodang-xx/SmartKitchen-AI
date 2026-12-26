@@ -1,0 +1,475 @@
+import { useEffect, useRef, useState } from 'react'
+import {
+  Camera as Lens,
+  ImagePlus,
+  Plus,
+  ScanLine,
+  Trash2,
+  Check,
+  Pencil,
+  RotateCcw,
+  LoaderCircle,
+} from 'lucide-react'
+import { api, message, requestId, todayVN, type Lot } from './api'
+import Panel from './Panel'
+import { aliases, normalize } from './catalog'
+import { unit } from './planner'
+
+const offline = location.protocol === 'file:'
+type Suggestion = { name: string; top_confidence: number; unit_hint: string | null }
+type Entry = Lot & { key: string; confidence?: number }
+function entry(name = '', hint?: string | null, confidence?: number): Entry {
+  return { name, unit: hint || unit(name), amount: 0, expiry: null, key: requestId(), confidence }
+}
+async function compress(source: CanvasImageSource, w: number, h: number) {
+  if (!w || !h) throw Error('Chưa lấy được hình ảnh.')
+  const ratio = Math.min(1, 1600 / Math.max(w, h))
+  const canvas = document.createElement('canvas')
+  canvas.width = Math.max(1, Math.round(w * ratio))
+  canvas.height = Math.max(1, Math.round(h * ratio))
+  const ctx = canvas.getContext('2d')!
+  ctx.fillStyle = 'white'
+  ctx.fillRect(0, 0, canvas.width, canvas.height)
+  ctx.drawImage(source, 0, 0, canvas.width, canvas.height)
+  return new Promise<Blob>((resolve, reject) =>
+    canvas.toBlob(
+      (b) => (b ? resolve(b) : reject(Error('Không thể chuyển đổi ảnh.'))),
+      'image/jpeg',
+      0.9,
+    ),
+  )
+}
+export default function Camera({
+  account,
+  login,
+  close,
+  saved,
+  ingredients,
+}: {
+  account: string
+  login: () => void
+  close: () => void
+  saved: (lots: Lot[]) => void
+  ingredients: string[]
+}) {
+  const [blob, setBlob] = useState<Blob>()
+  const [url, setUrl] = useState('')
+  const [rows, setRows] = useState<Entry[]>([])
+  const [error, warn] = useState('')
+  const [status, setStatus] = useState('')
+  const [busy, setBusy] = useState('')
+  const [live, setLive] = useState(false)
+  const [waiting, setWaiting] = useState(false)
+  const [request] = useState(requestId)
+  const input = useRef<HTMLInputElement>(null)
+  const video = useRef<HTMLVideoElement>(null)
+  const stream = useRef<MediaStream | null>(null)
+  const lifetime = useRef(new AbortController())
+  const generation = useRef(0)
+  const field = useRef<HTMLFormElement>(null)
+  function stop() {
+    generation.current++
+    stream.current?.getTracks().forEach((t) => t.stop())
+    stream.current = null
+    setLive(false)
+    setWaiting(false)
+  }
+  useEffect(() => {
+    const cancel = lifetime.current
+    function hide() {
+      if (document.hidden) stop()
+    }
+    document.addEventListener('visibilitychange', hide)
+    return () => {
+      cancel.abort()
+      stop()
+      document.removeEventListener('visibilitychange', hide)
+    }
+  }, [])
+  useEffect(() => {
+    if (!blob) {
+      setUrl('')
+      return
+    }
+    const temp = URL.createObjectURL(blob)
+    setUrl(temp)
+    return () => URL.revokeObjectURL(temp)
+  }, [blob])
+  async function start() {
+    stop()
+    warn('')
+    setWaiting(true)
+    const id = generation.current
+    try {
+      if (!navigator.mediaDevices?.getUserMedia) throw Error()
+      const media = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: { ideal: 'environment' }, width: { ideal: 1600 } },
+        audio: false,
+      })
+      if (id !== generation.current) {
+        media.getTracks().forEach((t) => t.stop())
+        return
+      }
+      stream.current = media
+      video.current!.srcObject = media
+      setWaiting(false)
+      setLive(true)
+      await video.current!.play()
+    } catch {
+      if (id === generation.current) {
+        stop()
+        warn('Không mở được camera. Hãy kiểm tra quyền truy cập, dùng HTTPS hoặc chọn ảnh từ máy.')
+      }
+    }
+  }
+  async function select(file: File) {
+    stop()
+    warn('')
+    setBusy('Đang chuẩn bị ảnh…')
+    try {
+      if (
+        file.size > 24 * 1024 * 1024 ||
+        !['image/jpeg', 'image/png', 'image/webp'].includes(file.type)
+      )
+        throw Error()
+      const img = await createImageBitmap(file, { imageOrientation: 'from-image' })
+      try {
+        setBlob(await compress(img, img.width, img.height))
+      } finally {
+        img.close()
+      }
+    } catch {
+      warn('Hãy chọn ảnh JPG, PNG hoặc WebP đọc được, tối đa 24 MB.')
+    } finally {
+      setBusy('')
+    }
+  }
+  async function shoot() {
+    const el = video.current!
+    try {
+      setBlob(await compress(el, el.videoWidth, el.videoHeight))
+      stop()
+    } catch {
+      warn('Camera chưa sẵn sàng. Hãy chụp lại.')
+    }
+  }
+  function reset() {
+    if (rows.length && !confirm('Bỏ danh sách đang chỉnh sửa để chọn ảnh khác?')) return
+    stop()
+    setRows([])
+    setBlob(undefined)
+    warn('')
+    setStatus('')
+  }
+  function edit(entries: Entry[]) {
+    setRows(entries)
+    if (rows.length)
+      requestAnimationFrame(() =>
+        field.current
+          ?.querySelectorAll('.ingredient-line')
+          [entries.length - 1]?.scrollIntoView({ block: 'nearest' }),
+      )
+  }
+  async function analyze() {
+    if (!blob) return
+    if (!account) {
+      login()
+      return
+    }
+    warn('')
+    setBusy('Đang nhận diện nguyên liệu…')
+    try {
+      const result = await api(
+        'detections/photo',
+        'POST',
+        blob,
+        AbortSignal.any([lifetime.current.signal, AbortSignal.timeout(60000)]),
+      )
+      const list: Suggestion[] = result.suggestions
+      if (!list.length) {
+        warn('Chưa nhận ra nguyên liệu. Thử chụp gần hơn hoặc nhập tay.')
+        return
+      }
+      edit(list.map((s) => entry(s.name, s.unit_hint, s.top_confidence)))
+    } catch (e) {
+      warn(e instanceof DOMException ? 'Quá thời gian chờ. Hãy thử lại hoặc nhập tay.' : message(e))
+    } finally {
+      setBusy('')
+    }
+  }
+  function patch(key: string, values: Partial<Entry>) {
+    setRows((prev) => prev.map((row) => (row.key === key ? { ...row, ...values } : row)))
+  }
+  function canonical(name: string) {
+    const key = normalize(name)
+    return (
+      ingredients.find((i) => normalize(i) === key || normalize(aliases[i] || '') === key) ||
+      name.trim()
+    )
+  }
+  async function submit() {
+    const items = rows.map((r) => ({
+      name: canonical(r.name),
+      amount: r.amount,
+      unit: r.unit,
+      expiry: r.expiry,
+    }))
+    if (items.some((i) => !i.name)) {
+      warn('Điền tên cho từng nguyên liệu.')
+      return
+    }
+    if (!account && items.some((i) => !ingredients.includes(i.name))) {
+      warn('Hãy chọn tên nguyên liệu trong danh sách gợi ý của bếp.')
+      return
+    }
+    setBusy('Đang lưu…')
+    warn('')
+    try {
+      if (account) await api('inventory/import', 'POST', { items, request_id: request })
+      setStatus(account ? 'Đã thêm vào tủ lạnh' : 'Đã cập nhật nguyên liệu')
+      saved(items)
+    } catch (e) {
+      warn(message(e))
+    } finally {
+      setBusy('')
+    }
+  }
+  const editing = rows.length > 0
+  return (
+    <Panel
+      title={offline ? 'Chụp nguyên liệu' : 'Quét nguyên liệu'}
+      eyebrow="Bếp nhà · Camera"
+      kind="scanner"
+      close={close}
+      locked={busy === 'Đang lưu…'}
+    >
+      <div className="scan-body">
+        <div
+          className={
+            'viewfinder ' +
+            (blob || live ? 'has-image' : '') +
+            (busy.startsWith('Đang nhận') ? ' scanning' : '')
+          }
+        >
+          <video ref={video} muted playsInline hidden={!live} />
+          {url && <img src={url} alt="Ảnh nguyên liệu vừa chọn" />}
+          {!live && !blob && (
+            <div className="lens-empty">
+              <ScanLine size={46} strokeWidth={1.5} />
+              <b>{waiting ? 'Đang chờ quyền camera…' : 'Đặt nguyên liệu trong khung'}</b>
+              <span>Chụp từ trên xuống, đủ sáng và rõ nét</span>
+            </div>
+          )}
+          <div className="corners" aria-hidden="true">
+            <i />
+            <i />
+            <i />
+            <i />
+          </div>
+          {busy && (
+            <div className="scan-wait" role="status">
+              <LoaderCircle size={19} />
+              {busy}
+            </div>
+          )}
+        </div>
+        <input
+          hidden
+          type="file"
+          accept="image/jpeg,image/png,image/webp"
+          aria-label="Chọn ảnh nguyên liệu"
+          ref={input}
+          onChange={(e) => {
+            const file = e.target.files?.[0]
+            e.target.value = ''
+            if (file) void select(file)
+          }}
+        />
+        {!editing && (
+          <div className="button-pair">
+            {live || waiting ? (
+              <>
+                <button className="soft" onClick={stop}>
+                  Hủy
+                </button>
+                <button className="solid" onClick={shoot} disabled={!live}>
+                  <Lens />
+                  Chụp ảnh
+                </button>
+              </>
+            ) : blob ? (
+              <>
+                <button className="soft" onClick={reset} disabled={!!busy}>
+                  <RotateCcw />
+                  Chọn lại
+                </button>
+                <button
+                  className="solid"
+                  onClick={offline ? () => edit([entry()]) : analyze}
+                  disabled={!!busy}
+                >
+                  <ScanLine />
+                  {offline ? 'Nhập theo ảnh' : account ? 'Nhận diện' : 'Đăng nhập để quét'}
+                </button>
+              </>
+            ) : (
+              <>
+                <button className="solid" onClick={start} disabled={!!busy}>
+                  <Lens />
+                  Mở camera
+                </button>
+                <button className="soft" disabled={!!busy} onClick={() => input.current?.click()}>
+                  <ImagePlus />
+                  Tải ảnh lên
+                </button>
+              </>
+            )}
+          </div>
+        )}
+        {!editing && !live && (
+          <small>
+            {offline
+              ? 'Bản ngoại tuyến giữ ảnh trên máy để bạn nhập tay. Nhận diện AI cần bản web có máy chủ.'
+              : 'Ảnh chỉ được gửi đến máy chủ khi bạn bấm Nhận diện. Hãy kiểm tra kết quả trước khi lưu.'}
+          </small>
+        )}
+        {!editing && error && <p role="alert">{error}</p>}
+        {status && <p role="status">{status}</p>}
+        {!editing && !live && !waiting && !(offline && blob) && (
+          <button
+            className="manual"
+            disabled={!!busy}
+            onClick={() => {
+              warn('')
+              edit([entry()])
+            }}
+          >
+            <Pencil size={16} />
+            Nhập nguyên liệu bằng tay
+          </button>
+        )}
+        {editing && (
+          <form
+            ref={field}
+            onSubmit={(e) => {
+              e.preventDefault()
+              void submit()
+            }}
+          >
+            <div className="row">
+              <b>Kiểm tra {rows.length} nguyên liệu</b>
+              <button type="button" disabled={!!busy} onClick={reset}>
+                Làm lại
+              </button>
+            </div>
+            <p className="fine">
+              Sửa tên, bỏ gợi ý sai và nhập lượng thực tế.{' '}
+              {account ? 'Hạn dùng có thể để trống.' : 'Bản khách chỉ dùng lượng cho lần tìm này.'}
+            </p>
+            <datalist id="scan-names">
+              {ingredients.map((n) => (
+                <option key={n} value={n} />
+              ))}
+            </datalist>
+            <fieldset disabled={!!busy}>
+              {rows.map((r, i) => (
+                <div className="ingredient-line" key={r.key}>
+                  <div className="row">
+                    <input
+                      aria-label={'Nguyên liệu ' + (i + 1)}
+                      required
+                      maxLength={60}
+                      placeholder="Tên nguyên liệu"
+                      list="scan-names"
+                      value={r.name}
+                      onChange={(e) =>
+                        patch(r.key, {
+                          name: e.target.value,
+                          unit: unit(canonical(e.target.value)),
+                          confidence: undefined,
+                        })
+                      }
+                    />
+                    {r.confidence !== undefined && (
+                      <span
+                        className={r.confidence < 0.5 ? 'score uncertain' : 'score'}
+                        title="Độ tin cậy của dự đoán"
+                      >
+                        {Math.round(r.confidence * 100)}%
+                      </span>
+                    )}
+                    <button
+                      type="button"
+                      aria-label={'Bỏ dòng ' + (i + 1)}
+                      onClick={() => setRows(rows.filter((a) => a.key !== r.key))}
+                    >
+                      <Trash2 size={17} />
+                    </button>
+                  </div>
+                  {r.confidence !== undefined && r.confidence < 0.5 && (
+                    <p className="double-check">Độ tin cậy thấp. Hãy kiểm tra lại tên.</p>
+                  )}
+                  <div className="amount-row">
+                    <label>
+                      Số lượng
+                      <input
+                        required
+                        type="number"
+                        inputMode="numeric"
+                        min="1"
+                        max="1000000"
+                        value={r.amount || ''}
+                        placeholder="Nhập lượng"
+                        onChange={(e) => patch(r.key, { amount: Number(e.target.value) })}
+                      />
+                    </label>
+                    <label>
+                      Đơn vị
+                      <select
+                        value={r.unit}
+                        onChange={(e) => patch(r.key, { unit: e.target.value })}
+                      >
+                        {['g', 'quả', 'ml', 'bó', 'củ', 'hộp'].map((u) => (
+                          <option key={u}>{u}</option>
+                        ))}
+                      </select>
+                    </label>
+                    {account && (
+                      <label>
+                        Hạn dùng
+                        <input
+                          type="date"
+                          min={todayVN()}
+                          value={r.expiry || ''}
+                          onChange={(e) => patch(r.key, { expiry: e.target.value || null })}
+                        />
+                      </label>
+                    )}
+                  </div>
+                </div>
+              ))}
+              <button
+                type="button"
+                disabled={rows.length >= 60}
+                onClick={() => edit([...rows, entry()])}
+              >
+                <Plus size={16} />
+                Thêm dòng
+              </button>
+              {!offline && !account && (
+                <button type="button" onClick={login}>
+                  Đăng nhập để lưu
+                </button>
+              )}
+              {error && <p role="alert">{error}</p>}
+              <button className="solid full">
+                <Check />
+                {account ? 'Xác nhận thêm vào tủ' : 'Tìm món từ nguyên liệu'}
+              </button>
+            </fieldset>
+          </form>
+        )}
+      </div>
+    </Panel>
+  )
+}

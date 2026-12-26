@@ -1,8 +1,10 @@
-import { assess, fits, gapLabel, unit, type Stock } from './planner'
+import { availableStock, assess, fits, gapLabel, unit, type Stock } from './planner'
 import RecipeLab from './cooking/RecipeLab'
 import { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
+  CalendarDays,
+  ScanLine,
   ArrowUpRight,
   ChefHat,
   Check,
@@ -22,9 +24,14 @@ import sample from './dishes.json'
 import { asset, photo, rank, type Dish } from './catalog'
 import { useSaved } from './useSaved'
 import SearchBox from './SearchBox'
-import Fridge from './Fridge'
+import Fridge, { type FridgeHandle } from './Fridge'
+import Camera from './Camera'
+import Menu from './Menu'
+import { api, message, todayVN, type Lot } from './api'
+import { menuList, menuPrefix, type MenuState, type Meal } from './menuLogic'
 import Cooking from './Cooking'
 import './style.css'
+import './workspace.css'
 
 const offline = location.protocol === 'file:'
 const scrollTo = (el: Element | null) =>
@@ -44,10 +51,40 @@ function Kitchen() {
   const [budget, setBudget] = useState<number | null>(null)
   const [avoid, setAvoid] = useState<string[]>([])
   const [stock, setStock] = useState<Stock>({})
-  const pantry = useSaved('sk-pantry', [])
-  const favorites = useSaved('sk-favorites', [])
-  const cart = useSaved('sk-shopping', [])
-  const checked = useSaved('sk-purchased', [])
+  const [account, setAccount] = useState('')
+  const [mode, panel] = useState<'camera' | 'menu' | null>(null)
+  const [menu, setMenu] = useState<MenuState>()
+  const [planned, selectMeal] = useState<Meal>()
+  const [notice, notify] = useState('')
+  const [profileLikes, likes] = useState<string[]>([])
+  const [syncing, sync] = useState(false)
+  const fridge = useRef<FridgeHandle>(null)
+  const lastStock = useRef('')
+  const accountRef = useRef('')
+  const [names, setNames] = useState<string[]>([])
+  const guestPantry = useSaved('sk-pantry', [])
+  const pantry = account ? { values: names, replace: setNames } : guestPantry
+  const guestLikes = useSaved('sk-favorites', [])
+  const favorites = account
+    ? {
+        values: profileLikes,
+        toggle: async (dish: string) => {
+          const favorite = !profileLikes.includes(dish)
+          sync(true)
+          try {
+            await api('favorites', 'PUT', { dish, favorite })
+            if (accountRef.current === account)
+              likes(favorite ? [...profileLikes, dish] : profileLikes.filter((i) => i !== dish))
+          } catch (e) {
+            notify(message(e))
+          } finally {
+            sync(false)
+          }
+        },
+      }
+    : guestLikes
+  const cart = useSaved('sk-shopping', [], account)
+  const checked = useSaved('sk-purchased', [], account)
   const ingredients = [...new Set(dishes.flatMap((d) => d.items))]
   const list = useRef<HTMLElement>(null)
   const shopping = useRef<HTMLDialogElement>(null)
@@ -66,6 +103,89 @@ function Kitchen() {
       .catch(() => setLocal(true))
   }, [])
 
+  useEffect(() => {
+    if (!notice) return
+    const id = setTimeout(() => notify(''), 4500)
+    return () => clearTimeout(id)
+  }, [notice])
+  useEffect(() => {
+    if (account && menu) {
+      try {
+        sessionStorage.setItem('sk-menu:' + account, JSON.stringify(menu))
+      } catch {
+        /* use memory only */
+      }
+    }
+  }, [account, menu])
+  function session(email: string) {
+    if (accountRef.current === email) return
+    if (accountRef.current) {
+      try {
+        for (const name of ['sk-menu', 'sk-shopping', 'sk-purchased'])
+          sessionStorage.removeItem(name + ':' + accountRef.current)
+      } catch {
+        /* session unavailable */
+      }
+    }
+    accountRef.current = email
+    setAccount(email)
+    likes([])
+    setMenu(undefined)
+    setNames([])
+    setStock({})
+    lastStock.current = ''
+    if (!email) {
+      panel(null)
+      show(null)
+      selectMeal(undefined)
+    }
+    if (email) {
+      try {
+        const recent = JSON.parse(sessionStorage.getItem('sk-menu:' + email) ?? 'null')
+        if (recent?.result?.meals?.length && recent.settings) setMenu(recent)
+      } catch {
+        /* start a fresh menu */
+      }
+    }
+    if (email)
+      api('favorites')
+        .then((data) => {
+          if (accountRef.current === email) likes(data)
+        })
+        .catch((e) => notify(message(e)))
+  }
+  function inventoryChanged(lots: Lot[]) {
+    const signature = JSON.stringify(lots.map((l) => [l.id, l.amount, l.name, l.unit, l.expiry]))
+    setMenu((m) => (m && m.inventory !== signature ? { ...m, stale: true } : m))
+    lastStock.current = signature
+  }
+  function useLots(lots: Lot[]) {
+    const amounts = availableStock(lots, todayVN())
+    const items = Object.keys(amounts).filter((n) => ingredients.includes(n))
+    reset()
+    change(items)
+    setStock(amounts)
+    if (items.length) reveal()
+  }
+  async function reloadStock() {
+    try {
+      const lots: Lot[] = await api('inventory')
+      if (accountRef.current !== account) return
+      inventoryChanged(lots)
+      useLots(lots)
+    } catch {
+      notify('Đã lưu. Mở Tủ lạnh để cập nhật số lượng.')
+    }
+  }
+  function login() {
+    fridge.current?.open(true)
+  }
+  function startMenu() {
+    panel('menu')
+  }
+  function startScan() {
+    panel('camera')
+  }
   const categories: Record<string, (d: Dish) => boolean> = {
     'Tất cả': () => true,
     'Món mặn': (d) =>
@@ -86,7 +206,9 @@ function Kitchen() {
     )
     .filter(
       (d) =>
-        categories[category](d) && (!limit || d.time <= limit) && (!ready || !d.plan.missing.length),
+        categories[category](d) &&
+        (!limit || d.time <= limit) &&
+        (!ready || !d.plan.missing.length),
     )
     .sort(
       (a, b) =>
@@ -105,6 +227,7 @@ function Kitchen() {
     setAvoid([])
   }
   function change(items: string[]) {
+    if (!account) setMenu((m) => m && { ...m, stale: true })
     setStock((prev) =>
       Object.fromEntries(Object.entries(prev).filter(([name]) => items.includes(name))),
     )
@@ -148,6 +271,10 @@ function Kitchen() {
             </button>
           ) : (
             <Fridge
+              control={fridge}
+              accountChanged={session}
+              stockChanged={inventoryChanged}
+              scan={startScan}
               ingredients={ingredients}
               apply={(items, amounts) => {
                 change(items)
@@ -156,6 +283,10 @@ function Kitchen() {
               }}
             />
           )}
+          <button className="nav-btn" onClick={startMenu}>
+            <CalendarDays size={18} />
+            Thực đơn
+          </button>
           <button
             className="nav-btn"
             aria-pressed={saved}
@@ -186,13 +317,23 @@ function Kitchen() {
               <h1>
                 Hôm nay <em>ăn gì?</em>
               </h1>
-              <p>Chọn đồ có sẵn trong bếp để tìm món và xem cần mua thêm gì.</p>
+              <p>Chọn nguyên liệu đang có, tìm món Việt và lên thực đơn vừa túi tiền.</p>
               <SearchBox
                 ingredients={ingredients}
                 selected={selected}
                 change={change}
                 reveal={reveal}
               />
+              <div className="hero-tools">
+                <button className="scan-action" onClick={startScan}>
+                  <ScanLine size={19} />
+                  {offline ? 'Chụp nguyên liệu' : 'Quét nguyên liệu'}
+                </button>
+                <button className="plan-action" onClick={startMenu}>
+                  <CalendarDays size={18} />
+                  {menu?.result ? 'Xem thực đơn' : 'Lập thực đơn'}
+                </button>
+              </div>
             </div>
             <button
               className="cover"
@@ -271,6 +412,7 @@ function Kitchen() {
                             Math.max(0, Math.floor(Number(e.target.value))),
                           )
                         setStock(next)
+                        if (!account) setMenu((m) => m && { ...m, stale: true })
                       }}
                     />
                     {unit(name)}
@@ -293,8 +435,8 @@ function Kitchen() {
                 </select>
               </label>
               <label>
-                <input type="checkbox" checked={ready} onChange={() => setReady(!ready)} /> Chỉ món đủ
-                nguyên liệu
+                <input type="checkbox" checked={ready} onChange={() => setReady(!ready)} /> Chỉ món
+                đủ nguyên liệu
               </label>
               <label>
                 Tiền mua thêm (đ)
@@ -330,8 +472,8 @@ function Kitchen() {
               </details>
               <button onClick={reset}>Đặt lại</button>
               <p className="price-note">
-                Giá giả lập, tính theo lượng mua lẻ, chưa gồm gia vị. Khi đặt ngân sách, món thiếu giá
-                hoặc không đổi được đơn vị sẽ bị ẩn. Chỉ lọc các nguyên liệu được liệt kê.
+                Giá giả lập, tính theo lượng mua lẻ, chưa gồm gia vị. Khi đặt ngân sách, món thiếu
+                giá hoặc không đổi được đơn vị sẽ bị ẩn. Chỉ lọc các nguyên liệu được liệt kê.
               </p>
             </div>
           )}
@@ -414,6 +556,7 @@ function Kitchen() {
                     className="heart"
                     aria-label={'Lưu ' + dish.name}
                     aria-pressed={liked}
+                    disabled={syncing}
                     onClick={() => favorites.toggle(dish.name)}
                   >
                     <Heart size={19} fill={liked ? 'currentColor' : 'none'} />
@@ -424,6 +567,70 @@ function Kitchen() {
           </div>
         </section>
       </main>
+      {notice && (
+        <button className="sk-notice" role="status" onClick={() => notify('')}>
+          {notice}
+          <X size={17} />
+        </button>
+      )}
+      {mode === 'camera' && (
+        <Camera
+          account={account}
+          login={login}
+          close={() => panel(null)}
+          ingredients={ingredients}
+          saved={(lots) => {
+            panel(null)
+            if (account) {
+              notify('Đã lưu ' + lots.length + ' lô vào tủ lạnh.')
+              void reloadStock()
+            } else {
+              const added = availableStock(lots, todayVN())
+              const items = [...new Set([...selected, ...Object.keys(added)])]
+              reset()
+              change(items)
+              setStock({ ...stock, ...added })
+              reveal()
+            }
+          }}
+        />
+      )}
+      {mode === 'menu' && (
+        <Menu
+          account={account}
+          login={login}
+          close={() => panel(null)}
+          dishes={dishes}
+          stock={stock}
+          liked={favorites.values}
+          state={menu}
+          save={(value) => {
+            if (accountRef.current === account) setMenu({ ...value, inventory: lastStock.current })
+          }}
+          initial={{
+            days: 3,
+            people,
+            budget,
+            avoid,
+            max_minutes: limit || 60,
+            max_repeats: 1,
+            personalize: false,
+          }}
+          open={(dish, meal, n) => {
+            selectMeal(meal)
+            show(dish)
+            setPeople(n)
+          }}
+          shop={(schedule) => {
+            const items = menuList(schedule)
+            cart.replace([...cart.values.filter((v) => !v.startsWith(menuPrefix)), ...items])
+            checked.replace(
+              checked.values.filter((v) => !v.startsWith(menuPrefix) || items.includes(v)),
+            )
+            shopping.current?.showModal()
+          }}
+        />
+      )}
       <RecipeLab />
       <footer className="wrap row">
         <span>SmartKitchen · {local ? 'Bản cục bộ' : 'Bếp nhà'}</span>
@@ -434,9 +641,41 @@ function Kitchen() {
           dish={current}
           people={people}
           setPeople={setPeople}
-          plan={assess(current, people, selected, stock)}
+          plan={
+            planned
+              ? assess(
+                  current,
+                  people,
+                  current.items,
+                  Object.fromEntries(planned.items.map((i) => [i.name, i.amount - i.buy])),
+                  true,
+                )
+              : assess(current, people, selected, stock)
+          }
+          account={account}
+          planned={planned}
+          refresh={async () => {
+            if (planned && accountRef.current === account)
+              setMenu((prev) =>
+                prev?.result
+                  ? {
+                      ...prev,
+                      result: {
+                        ...prev.result,
+                        meals: prev.result.meals.map((m) =>
+                          m.confirmation === planned.confirmation ? { ...m, cooked: true } : m,
+                        ),
+                      },
+                    }
+                  : prev,
+              )
+            await reloadStock()
+          }}
           add={add}
-          close={() => show(null)}
+          close={() => {
+            show(null)
+            selectMeal(undefined)
+          }}
         />
       )}
       <dialog ref={servings} aria-label="Khẩu phần">
@@ -474,8 +713,8 @@ function Kitchen() {
           ) : (
             <>
               <small>
-                Mỗi món dùng số lượng tại lúc thêm. Thêm lại để cập nhật. Các món tính riêng, chưa chia
-                lượng tồn chung.
+                Mục “Thực đơn” đã gộp lượng thiếu cho cả lịch. Các món thêm riêng được tính độc lập.
+                Đánh dấu đã mua chưa tự nhập kho.
               </small>
               {cart.values.map((item) => (
                 <label className="shopping-item" key={item}>
@@ -510,8 +749,8 @@ function Kitchen() {
             </button>
           </div>
           <p className="my-4">
-            Chọn đồ đang có trong bếp. Để quản lý số lượng và hạn dùng theo tài khoản, hãy chạy bản web
-            có máy chủ.
+            Chọn đồ đang có trong bếp. Để quản lý số lượng và hạn dùng theo tài khoản, hãy chạy bản
+            web có máy chủ.
           </p>
           <div className="pills">
             {ingredients.map((item) => (
@@ -520,7 +759,9 @@ function Kitchen() {
                 aria-pressed={selected.includes(item)}
                 onClick={() =>
                   change(
-                    selected.includes(item) ? selected.filter((n) => n !== item) : [...selected, item],
+                    selected.includes(item)
+                      ? selected.filter((n) => n !== item)
+                      : [...selected, item],
                   )
                 }
               >

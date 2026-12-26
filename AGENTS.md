@@ -218,3 +218,9 @@ Tuần 4 · feat/auth-inventory dựa trên feat/foundation. Đã build frontend
 
 - API đọc JPEG/PNG và chạy bộ nhận diện tùy chọn trên CPU. Không đặt KITCHEN_WEIGHTS theo mặc định. Món yêu thích theo tài khoản, chỉ ưu tiên khi bật personalize và đồng hạng chi phí.
 - 15/15 kiểm thử đạt trên mỗi hệ SQLite và PostgreSQL. Thử giải mã JPEG với mô hình giả lập, thiếu tệp, ảnh lỗi và giới hạn dung lượng. Cần thử best.pt thật, nối frontend, đo tài nguyên, triển khai và đánh giá người dùng trước khi chốt báo cáo.
+
+### Giao diện camera và thực đơn · feat/camera-meal-ui
+
+- Từ feat/photo-preferences. Camera chỉ bật sau thao tác chủ động, có xem trước, tải tệp, sửa tên, nhập lượng và xác nhận nhập nhiều lô trong một giao dịch. Thực đơn có bộ lọc, liên kết hoạt hình, Đi chợ và xác nhận trừ kho. Bản HTML mở nhanh hỗ trợ ảnh tham chiếu, nhập tay và lịch khách.
+- Đã build TypeScript, Vite và HTML ngoại tuyến. Đạt 12 kiểm thử frontend, 16 kiểm thử backend trên mỗi hệ SQLite và PostgreSQL. Thử Chromium 360, 768, 1440 px với luồng camera mô phỏng, cùng một lượt tải ảnh minh họa trên giao diện 390 px qua CPU và trọng số v3 đã đối chiếu SHA-256. Có gợi ý sai, không dùng điểm dự đoán làm số lượng.
+- Chưa thử camera vật lý hoặc triển khai hosting. Không đưa trọng số vào Git, không chấm test và chưa thay mô hình mặc định. Xem README.md để bật nhận diện trên máy chủ riêng.

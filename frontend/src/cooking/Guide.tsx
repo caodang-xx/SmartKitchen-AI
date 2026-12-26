@@ -20,6 +20,7 @@ import './motion.css'
 import './guide.css'
 
 type GuideProps = {
+  finish?: () => void
   draft?: boolean
   dish: Pick<Dish, 'name' | 'steps' | 'time'>
   people: number
@@ -86,7 +87,11 @@ function Player({ scenes, paused, toggle, done }: PlayerProps) {
           onClick={toggle}
           aria-label={paused ? 'Phát minh họa' : 'Tạm dừng minh họa'}
         >
-          {paused ? <Play size={17} fill="currentColor" /> : <Pause size={16} fill="currentColor" />}
+          {paused ? (
+            <Play size={17} fill="currentColor" />
+          ) : (
+            <Pause size={16} fill="currentColor" />
+          )}
         </button>
         <span className="scene-label">{current.label}</span>
         {scenes.length > 1 && (
@@ -116,7 +121,16 @@ function Player({ scenes, paused, toggle, done }: PlayerProps) {
   )
 }
 
-export default function Guide({ dish, people, steps, index, close, move, draft }: GuideProps) {
+export default function Guide({
+  dish,
+  people,
+  steps,
+  index,
+  close,
+  move,
+  draft,
+  finish,
+}: GuideProps) {
   const [paused, pause] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches)
   useEffect(() => {
     const preference = matchMedia('(prefers-reduced-motion: reduce)')
@@ -174,8 +188,8 @@ export default function Guide({ dish, people, steps, index, close, move, draft }
       ) : null}
       {!done && !!plan.missed[index]?.length && (
         <div className="guide-gap">
-          {scenes?.length ? 'Chỉ minh họa một phần bước này.' : 'Chưa có minh họa cho bước này.'} Hãy
-          đọc hướng dẫn bên dưới.
+          {scenes?.length ? 'Chỉ minh họa một phần bước này.' : 'Chưa có minh họa cho bước này.'}{' '}
+          Hãy đọc hướng dẫn bên dưới.
         </div>
       )}
       <div className="step-info" aria-live="polite" aria-atomic="true">
@@ -202,11 +216,17 @@ export default function Guide({ dish, people, steps, index, close, move, draft }
           <ArrowLeft size={18} />
           {index === 0 ? (draft ? 'Chỉnh sửa' : 'Công thức') : 'Quay lại'}
         </button>
-        <button type="button" className="action" onClick={() => (done ? close() : move(index + 1))}>
+        <button
+          type="button"
+          className="action"
+          onClick={() => (done ? (finish ?? close)() : move(index + 1))}
+        >
           {done
             ? draft
               ? 'Chỉnh sửa'
-              : 'Về danh sách'
+              : finish
+                ? 'Kiểm tra kho'
+                : 'Về danh sách'
             : index === steps.length - 1
               ? 'Hoàn thành'
               : 'Bước tiếp theo'}
