@@ -172,3 +172,9 @@ Tuần 4 · feat/auth-inventory dựa trên feat/foundation. Đã build frontend
 - Kế thừa feat/ingredient-dataset. Đã dựng lại hai lần với cùng danh mục 1.787 ảnh, 14.186 khung. Train 1.275, val 365, test 147. Cả ba có đủ 10 lớp. Đã xác minh từng ảnh và nhãn, chạy 10 kiểm thử Python. Xem ai/PUBLIC.md, ai/public-report.json và ai/pilot-results.json.
 - Đã chạy YOLO11n trên CPU 3 epoch ở 160 px, val mAP50 12,68% và mAP50–95 6,69%. Đã xuất 6 ví dụ bỏ sót cục bộ. Không dùng test chọn mô hình. Chưa tích hợp vào web.
 - Còn mở phần kiểm tra độc lập theo buổi chụp và quyền từng ảnh. Nhiều khung video cùng ngày, thiếu ảnh tỏi và hành tây. Ưu tiên thêm ảnh bếp Việt, rà soát nhãn và chốt dữ liệu trước lần huấn luyện đầy đủ. Không đưa ảnh, nhãn gốc hoặc trọng số lên Git.
+
+### Tuần 7 · feat/colab-yolo26
+
+- Kế thừa feat/detection-data. Ưu tiên chi phí vận hành 0 đồng, huấn luyện trên Colab Free, không bật dịch vụ trả phí. Xem ai/COLAB.md. Chưa triển khai hosting.
+- Đã dựng và xác minh public-v2 hai lần, 30 lớp, 2.658 ảnh, 22.468 khung, không đổi public-v1. 14 kiểm thử đạt. Việc mở rộng nhãn chỉ áp dụng cho bộ dữ liệu công khai, chưa mở rộng trình gán nhãn hay tích hợp camera.
+- Thử YOLO26s trên CPU với 8 ảnh train và 8 ảnh val, đã khôi phục sau vòng 1, hoàn thành vòng 2. Đã kiểm tra cấu trúc notebook và phần biểu đồ. Chưa xác minh Drive thật, GPU Colab hoặc chất lượng sau 50 vòng. Giữ test cho lần đánh giá cuối. Cần bổ sung ảnh độc lập cho lớp ít mẫu trước khi kết luận.

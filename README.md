@@ -1,6 +1,12 @@
 # SmartKitchen · Hôm nay ăn gì?
 
-Chọn nguyên liệu đang có để tìm món Việt phù hợp, xem còn thiếu gì và đưa nguyên liệu cần mua vào danh sách đi chợ. Nhánh `feat/detection-data` kế thừa phần tài khoản và tủ lạnh ở tuần 4.
+Chọn nguyên liệu đang có để tìm món Việt phù hợp, xem còn thiếu gì và đưa nguyên liệu cần mua vào danh sách đi chợ. Nhánh `feat/colab-yolo26` kế thừa phần tài khoản và tủ lạnh ở tuần 4.
+
+## Tuần 7 · Nhận diện 30 loại nguyên liệu với YOLO26
+
+[**Mở notebook bằng Google Colab**](https://colab.research.google.com/github/caodang-xx/SmartKitchen-AI/blob/feat/colab-yolo26/ai/SmartKitchen-YOLO26.ipynb) · [Hướng dẫn và giới hạn](ai/COLAB.md) · [Số ảnh theo lớp](ai/expanded-report.json)
+
+Bộ public-v2 gồm 2.658 ảnh với 22.468 khung. Đã kiểm tra quy trình khôi phục trên tập nhỏ. Chưa huấn luyện đủ 50 vòng trên GPU. Web chưa nhận diện được 30 loại này.
 
 ## Tuần 6 · Chuẩn bị dữ liệu nhận diện
 
@@ -108,7 +114,7 @@ npm run build:offline
 Nếu chưa clone:
 
 ```powershell
-git clone -b feat/detection-data https://github.com/caodang-xx/SmartKitchen-AI.git
+git clone -b feat/colab-yolo26 https://github.com/caodang-xx/SmartKitchen-AI.git
 cd SmartKitchen-AI
 ```
 
@@ -116,7 +122,7 @@ Nếu đã clone, chạy tại thư mục repo sau khi lưu thay đổi đang l�
 
 ```powershell
 git fetch origin
-git switch feat/detection-data
+git switch feat/colab-yolo26
 git pull --ff-only
 ```
 
