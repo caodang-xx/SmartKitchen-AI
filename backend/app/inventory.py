@@ -1,3 +1,8 @@
+from uuid import UUID
+from sqlalchemy import JSON
+from sqlalchemy.dialects.postgresql import insert as pg_insert
+from sqlalchemy.dialects.sqlite import insert as sqlite_insert
+
 import hashlib
 import os
 import secrets
@@ -163,3 +168,34 @@ def edit(lot_id: int, data: Lot, user=Depends(identify)):
 @router.delete('/inventory/{lot_id}')
 def remove(lot_id: int, user=Depends(identify)):
     return change(lots.delete(), user.id, lot_id)
+
+
+# A whole tray is confirmed at once. Retries of the same submission never add it twice.
+imports = Table('inventory_imports', schema,
+                Column('owner', ForeignKey(users.c.id), primary_key=True),
+                Column('request_id', String(36), primary_key=True),
+                Column('items', JSON, nullable=False))
+
+
+class ImportRequest(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    request_id: UUID
+    items: list[Lot] = Field(min_length=1, max_length=60)
+
+
+@router.post('/inventory/import')
+def import_lots(data: ImportRequest, user=Depends(identify)):
+    key = dict(owner=user.id, request_id=str(data.request_id))
+    items = [item.model_dump(mode="json") for item in data.items]
+    with engine.begin() as db:
+        insert = pg_insert if db.dialect.name == "postgresql" else sqlite_insert
+        claim = insert(imports).values(**key, items=items).on_conflict_do_nothing()
+        if db.dialect.name == "postgresql":
+            created = db.scalar(claim.returning(imports.c.request_id)) is not None
+        else:
+            created = db.execute(claim).rowcount == 1
+        if created:
+            db.execute(lots.insert(), [dict(owner=user.id, **item.model_dump()) for item in data.items])
+        elif db.scalar(select(imports.c['items']).filter_by(**key)) != items:
+            raise HTTPException(409, 'Lần nhập này đã được lưu. Hãy kiểm tra lại tủ lạnh.')
+    return {"count": len(items)}

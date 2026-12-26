@@ -290,6 +290,24 @@ class InventoryTests(unittest.TestCase):
             self.assertEqual(c.get(path).json(), [])
 
 
+    def test_import_lots(self):
+        with self.client() as c:
+            self.account(c)
+            url = "/api/inventory/import"
+            body = dict(request_id=str(uuid4()), items=[self.egg, dict(self.egg, amount=0)])
+            self.assertEqual(c.post(url, json=body).status_code, 422)
+            self.assertEqual(c.get("/api/inventory").json(), [])
+            body["items"][1]["amount"] = 2
+            for _ in range(2):
+                self.assertEqual(c.post(url, json=body).json(), {"count": 2})
+            body["items"].pop()
+            self.assertEqual(c.post(url, json=body).status_code, 409)
+            self.assertEqual(len(c.get("/api/inventory").json()), 2)
+            c.post("/api/auth/logout")
+            self.account(c, "minh")
+            self.assertEqual(c.post(url, json=body).json(), {"count": 1})
+
+
 class PlannerTests(unittest.TestCase):
     def solve(self, recipes, lots=(), **params):
         from datetime import date

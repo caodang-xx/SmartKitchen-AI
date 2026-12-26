@@ -2,13 +2,21 @@
 
 [Huấn luyện tiếp trên 7.917 ảnh · YOLO26s v3](ai/V3.md) · [Kết quả v2](ai/v2-validation.json)
 
-Chọn nguyên liệu đang có để tìm món Việt phù hợp, xem còn thiếu gì và đưa nguyên liệu cần mua vào danh sách đi chợ. Nhánh `feat/ingredient-v3` kế thừa phần tài khoản và tủ lạnh ở tuần 4.
+Chọn nguyên liệu đang có để tìm món Việt phù hợp, xem còn thiếu gì và đưa nguyên liệu cần mua vào danh sách đi chợ. Nhánh `feat/camera-meal-ui` tích hợp camera, thực đơn và tủ lạnh.
+
+## Thử camera và lập thực đơn
+
+- **Xem ngay** bằng cách tải [XEM-NGAY.html](XEM-NGAY.html) rồi mở trong trình duyệt. Bạn có thể chọn ảnh làm mẫu để nhập tay, thử xếp 1, 3 hoặc 7 ngày, xem công thức động và gộp danh sách đi chợ. Camera trực tiếp cần trình duyệt cho phép. Bản ngoại tuyến không gửi ảnh, không chạy YOLO.
+- **Dùng AI** bằng bản web và FastAPI theo [hướng dẫn Windows](#phát-triển-trên-windows). Mở Tủ lạnh để tạo tài khoản. Chọn Quét nguyên liệu, mở camera hoặc tải JPG, PNG, WebP tối đa 24 MB. Ảnh được vẽ lại thành JPEG cạnh dài tối đa 1.600 px. Chỉ nút Nhận diện mới gửi ảnh tới API. Trên điện thoại dùng HTTPS hoặc chọn tệp có sẵn.
+- **Kiểm tra trước khi lưu.** Điểm phần trăm là độ tin cậy cao nhất cho tên này trong ảnh. Gợi ý dưới 50% có lời nhắc kiểm tra, đây là quy ước hiển thị. Sửa tên, bỏ dòng sai, thêm nguyên liệu bị sót rồi nhập lượng và đơn vị. Camera không suy ra cân nặng. Khi AI không khả dụng vẫn có thể nhập tay.
+- **Mở Thực đơn.** Chọn số ngày, số người, tiền mua thêm cho cả lịch, thời gian nấu mỗi món, số lần lặp và nguyên liệu muốn tránh. Bản khách ghép từng ngày từ lượng nhập rõ ràng, chưa đảm bảo tối ưu toàn lịch. Tài khoản dùng CP-SAT với các lô đã lưu trên máy chủ. Mỗi ngày có một món. Món đã lưu được ưu tiên khi đồng chi phí nếu bật tùy chọn.
+- **Đi chợ và nấu.** Nút Thêm vào Đi chợ thay nhóm nguyên liệu của lịch trước, giữ mục thêm riêng. Thực đơn và danh sách của tài khoản được giữ khi tải lại cùng thẻ, xóa khi đăng xuất. Mở một món để xem từng bước. Chỉ nút Xác nhận trừ kho sau bước Kiểm tra kho mới thay đổi tủ lạnh. Khi sửa kho hoặc đổi ngày, lập lại lịch để cập nhật số lượng.
 
 ## Tuần 7 · Nhận diện 30 loại nguyên liệu với YOLO26
 
 [**Mở notebook bằng Google Colab**](https://colab.research.google.com/github/caodang-xx/SmartKitchen-AI/blob/feat/ingredient-v3/ai/SmartKitchen-YOLO26.ipynb) · [Hướng dẫn và giới hạn](ai/COLAB.md) · [Số ảnh theo lớp](ai/expanded-report.json)
 
-Bộ public-v2 gồm 2.658 ảnh với 22.468 khung. Đã kiểm tra quy trình khôi phục trên tập nhỏ. Đã hoàn thành 50 vòng trên GPU T4, mAP50 xác thực đạt 51,16%. Web chưa nhận diện được 30 loại này.
+Bộ public-v2 gồm 2.658 ảnh với 22.468 khung. Đã kiểm tra quy trình khôi phục trên tập nhỏ. Đã hoàn thành 50 vòng trên GPU T4, mAP50 xác thực đạt 51,16%. Xem [so sánh 30 lớp v2 và v3](ai/V3.md).
 
 ## Tuần 6 · Chuẩn bị dữ liệu nhận diện
 
@@ -35,7 +43,7 @@ Mỗi món được tính riêng. Xếp theo số nguyên liệu thiếu, tiền
 
 Giá ở `frontend/src/planner.ts` là số giả lập để kiểm thử, không phải giá thị trường. Chưa tính gia vị, quy cách đóng gói hay chia tồn kho giữa nhiều món. Danh sách mua lưu lượng tại lúc bấm thêm và thay các dòng cùng món khi thêm lại. Không tự trừ kho. Chạy `node --experimental-strip-types --test tests/*.test.mjs` trong frontend để kiểm tra các quy tắc.
 
-Ảnh minh họa món Việt trong `frontend/public/food` được tạo bằng AI, chỉ dùng cho giao diện. Phần nhận diện nguyên liệu bằng camera chưa tích hợp.
+Ảnh minh họa món Việt trong `frontend/public/food` được tạo bằng AI, chỉ dùng cho giao diện. Dùng ảnh nguyên liệu tươi để nhận diện. Ảnh món đã nấu có thể cho gợi ý sai.
 
 ## Nấu theo hoạt hình
 
@@ -94,6 +102,17 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m uvicorn app.main:app --reload --port 8000
 ```
 
+**Tùy chọn nhận diện AI bằng CPU.** Dừng uvicorn nếu đang chạy. Tải bản `best.pt` ngoài cùng từ thư mục riêng `MyDrive/SmartKitchen/v3-yolo26s-e10-b8` về Downloads. Từ PowerShell của backend chạy các lệnh sau. Nếu lưu tệp ở vị trí khác, sửa biến KITCHEN_WEIGHTS tương ứng.
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install torch==2.10.0 torchvision==0.25.0 --index-url https://download.pytorch.org/whl/cpu
+.\.venv\Scripts\python.exe -m pip install -r requirements-photo.txt
+$env:KITCHEN_WEIGHTS = "$HOME\Downloads\best.pt"
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --port 8000 --workers 1
+```
+
+Không cần GPU. Ảnh đầu tiên phải chờ nạp mô hình. Nếu thiếu tệp hoặc mã SHA-256 không khớp, API từ chối nhận diện, các chức năng khác vẫn hoạt động.
+
 ### 2. Giao diện
 
 ```powershell
@@ -116,7 +135,7 @@ npm run build:offline
 Nếu chưa clone:
 
 ```powershell
-git clone -b feat/ingredient-v3 https://github.com/caodang-xx/SmartKitchen-AI.git
+git clone -b feat/camera-meal-ui https://github.com/caodang-xx/SmartKitchen-AI.git
 cd SmartKitchen-AI
 ```
 
@@ -124,7 +143,7 @@ Nếu đã clone, chạy tại thư mục repo sau khi lưu thay đổi đang l�
 
 ```powershell
 git fetch origin
-git switch feat/ingredient-v3
+git switch feat/camera-meal-ui
 git pull --ff-only
 ```
 
@@ -163,7 +182,7 @@ CP-SAT chọn một món mỗi ngày. Ví dụ, nếu ngày mai và ngày kia c�
 - `optimal=false` nghĩa là có phương án hợp lệ nhưng chưa chứng minh rẻ nhất. HTTP 409 khi không thể đáp ứng, 503 khi hết thời gian mà chưa tìm được lịch.
 - Xem lịch không giữ chỗ hay trừ kho. Khi kho thay đổi, tạo lại lịch. Xác nhận nấu qua API riêng.
 
-Chạy từ thư mục backend bằng Python 3.12 với `python -m pip install -r requirements-test.txt` rồi `python -m unittest -v test_inventory`. Khởi động bằng `python -m uvicorn app.main:app`. Chưa nối lịch nhiều ngày với giao diện.
+Chạy từ thư mục backend bằng Python 3.12 với `python -m pip install -r requirements-test.txt` rồi `python -m unittest -v test_inventory`. Khởi động bằng `python -m uvicorn app.main:app`. Giao diện gọi API này khi người dùng đã đăng nhập.
 
 ### Kiểm tra kết quả nhận diện trước khi thêm vào kho
 
@@ -175,7 +194,7 @@ POST `/api/detections/review` dùng cookie đăng nhập và header `X-Kitchen: 
 
 API nhận tối đa 300 khung sau xử lý, không nhận ảnh. Mã trọng số do bên gửi khai báo để chọn bảng nhãn, không xác thực nguồn dự đoán. Mã chưa hỗ trợ trả 409. Khi triển khai cần kèm ai/v3-validation.json và ai/v3-report.json ở gốc repo.
 
-Mỗi loại chỉ có một gợi ý. top_confidence là điểm cao nhất trong ảnh, validation_ap50_percent là điểm của cả lớp trên tập xác thực. Không quy số khung thành số lượng. Người dùng bỏ nhãn sai, chỉnh tên, điền lượng và đơn vị rồi gửi riêng từng lô đến POST `/api/inventory`. Chưa nối camera hay chạy trọng số trên web.
+Mỗi loại chỉ có một gợi ý. top_confidence là điểm cao nhất trong ảnh, validation_ap50_percent là điểm của cả lớp trên tập xác thực. Không quy số khung thành số lượng. Người dùng bỏ nhãn sai, chỉnh tên, điền lượng và đơn vị rồi xác nhận một lần qua POST `/api/inventory/import`. Gửi `request_id` dạng UUID và `items` gồm 1–60 lô. Gửi lại đúng mã và nội dung không nhập trùng.
 
 ### Ảnh và món yêu thích
 
@@ -185,4 +204,4 @@ Các API sau dùng cookie đăng nhập và X-Kitchen: 1.
 - POST /api/meal-plans nhận thêm `"personalize":true`. Khi số loại thiếu giá và tiền mua thêm bằng nhau, ưu tiên nhiều bữa có món yêu thích hơn. Mặc định tắt.
 - POST /api/detections/photo nhận trực tiếp byte JPEG hoặc PNG với Content-Type tương ứng, tối đa 6 MiB và 16 triệu điểm ảnh. Không gửi multipart. Trả về cùng cấu trúc với /api/detections/review. Chưa có trọng số hoặc máy đang bận sẽ trả 503. Cho phép nhập tay khi lỗi.
 
-Để thử riêng bằng CPU, từ backend cài `python -m pip install -r requirements-photo.txt`, đặt KITCHEN_WEIGHTS trỏ tới best.pt xuất cuối của v3 trên máy chủ rồi chạy `python -m uvicorn app.main:app --workers 1`. Chỉ dùng trọng số tin cậy khớp mã trong ai/v3-validation.json. Không đưa tệp này lên Git. Không tự tải trọng số khi khởi động. Cần đo RAM thực tế trước khi chọn nơi chạy. Chưa xác minh suy luận với trọng số thật.
+Để thử riêng bằng CPU, từ backend cài `python -m pip install -r requirements-photo.txt`, đặt KITCHEN_WEIGHTS trỏ tới best.pt xuất cuối của v3 trên máy chủ rồi chạy `python -m uvicorn app.main:app --workers 1`. Chỉ dùng trọng số tin cậy khớp mã trong ai/v3-validation.json. Không đưa tệp này lên Git. Không tự tải trọng số khi khởi động. Cần đo RAM thực tế trước khi chọn nơi chạy. Đã thử v3 trên CPU với ảnh minh họa của dự án, không chấm tập test.

@@ -35,12 +35,22 @@ export function availableStock(lots: Batch[], today: string) {
   return result
 }
 export const money = (value: number) => value.toLocaleString('vi-VN') + ' đ'
-export function assess(dish: Dish, people: number, selected: string[], stock: Stock) {
+export function assess(
+  dish: Dish,
+  people: number,
+  selected: string[],
+  stock: Stock,
+  roundUp = false,
+) {
   const lines = dish.items.map((name, i) => {
     const u = unit(name)
     const raw = (dish.amounts[i] * people) / dish.servings
-    const need = u === 'quả' ? Math.ceil(raw) : Math.round(raw * 100) / 100
-    const have = selected.includes(name) ? (Object.hasOwn(stock, name) ? stock[name] : undefined) : 0
+    const need = roundUp || u === 'quả' ? Math.ceil(raw) : Math.round(raw * 100) / 100
+    const have = selected.includes(name)
+      ? Object.hasOwn(stock, name)
+        ? stock[name]
+        : undefined
+      : 0
     // Quick picks assume enough stock. Unconvertible inventory needs confirmation.
     const gap = have === null ? null : Math.max(0, Math.round((need - (have ?? need)) * 100) / 100)
     const price = prices.get(name)
