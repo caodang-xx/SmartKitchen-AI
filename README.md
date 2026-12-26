@@ -170,7 +170,7 @@ Sau khi người dùng đồng ý, thêm trường `request_id` là UUID mới c
 Sau khi đăng nhập, gửi POST `/api/meal-plans` cùng cookie phiên, `X-Kitchen: 1` và JSON sau.
 
 ```json
-{"days":3,"people":2,"budget":100000,"max_minutes":30,"max_repeats":1,"avoid":["thịt heo"]}
+{"days":3,"people":2,"prioritize_expiry":true,"budget":100000,"max_minutes":30,"max_repeats":1,"avoid":["thịt heo"]}
 ```
 
 Mỗi ngày một món, bắt đầu hôm nay theo giờ Việt Nam. Chọn 1, 3 hoặc 7 ngày, 1–20 người. `max_repeats` tính cả lần đầu, mặc định mỗi món xuất hiện tối đa một lần. Bộ lọc loại nguyên liệu theo tên chuẩn trong công thức, chưa kiểm tra thành phần phụ hay dị ứng.
@@ -178,6 +178,8 @@ Mỗi ngày một món, bắt đầu hôm nay theo giờ Việt Nam. Chọn 1, 3
 CP-SAT chọn một món mỗi ngày. Ví dụ, nếu ngày mai và ngày kia cần tổng cộng 6 quả trứng thì trứng hết hạn hôm nay không thể bù vào 6 quả đó. Với mỗi nguyên liệu, tính phần thiếu từ từng ngày đến cuối lịch, lấy mức thiếu lớn nhất và tối thiểu bằng 0. Giả định mua một lần và hàng mua thêm dùng được đến hết lịch. Ưu tiên ít loại thiếu giá nhất rồi giảm tiền mua thêm. Khi đặt ngân sách cả kỳ, chỉ nhận phương án tính được đủ giá. Giá mẫu theo đồng mỗi gam hoặc mỗi quả trứng, chưa tính gia vị. Làm tròn lên mỗi món.
 
 - `meals` ghi lượng cần, các lô dự định dùng theo hạn gần nhất và lượng cần mua. `shopping` gộp phần thiếu. `estimated_vnd` là null nếu cần mua hàng chưa có giá.
+- `prioritize_expiry` mặc định tắt. Khi bật và chi phí cùng số loại thiếu giá bằng nhau, ưu tiên dùng hết nhiều loại nguyên liệu sắp hết hạn nhất trong kỳ, sau đó mới xét món yêu thích. Mỗi loại chỉ được tính một lần nếu dùng hết các lô đến hạn đúng ngày hoặc sớm hơn.
+- `expiring_unused` luôn liệt kê những lô dự kiến còn dư khi đến hạn trong kỳ, xếp theo hạn gần nhất. Ví dụ, có 3 quả trứng hết hạn hôm nay và món hôm nay cần 2 quả thì `remaining` bằng 1. Lô đã bỏ qua không xuất hiện ở đây.
 - `ignored_lot_ids` gồm lô đã hết hạn trước hôm nay hoặc khác đơn vị. Lô có hạn hôm nay vẫn dùng được hôm nay.
 - `optimal=false` nghĩa là có phương án hợp lệ nhưng chưa chứng minh rẻ nhất. HTTP 409 khi không thể đáp ứng, 503 khi hết thời gian mà chưa tìm được lịch.
 - Xem lịch không giữ chỗ hay trừ kho. Khi kho thay đổi, tạo lại lịch. Xác nhận nấu qua API riêng.

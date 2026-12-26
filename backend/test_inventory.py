@@ -364,3 +364,48 @@ class PlannerTests(unittest.TestCase):
             second["amounts"] = [amount]
             result = plan(request, [first, second], [], date.today(), ["Trứng hấp"])
             self.assertEqual(result["meals"][0]["dish"], expected)
+
+    def test_expiry_breaks_cost_ties_before_favorites(self):
+        from datetime import date
+        from app.planning import PlanRequest, plan
+        today = date(2027, 1, 1)
+        lots = [dict(id=1, name="Trứng", amount=2, unit="quả", expiry=today),
+                dict(id=2, name="Tỏi", amount=5, unit="g", expiry=None)]
+        dishes = [self.dish("Tỏi"), self.dish("Trứng")]
+        req = PlanRequest(days=1, personalize=True, budget=0)
+        default = plan(req, dishes, lots, today, ["Tỏi"])
+        self.assertEqual(default["meals"][0]["dish"], "Tỏi")
+        self.assertEqual(default["expiring_unused"][0]["remaining"], 2)
+        req.prioritize_expiry = True
+        result = plan(req, dishes, lots, today, ["Tỏi"])
+        self.assertEqual(result["meals"][0]["dish"], "Trứng")
+        self.assertEqual(result["expiring_unused"], [])
+        self.assertEqual(lots[0]["amount"], 2)
+
+    def test_expiry_never_overrides_cost_or_avoid(self):
+        from datetime import date
+        lots = [dict(id=1, name="Trứng", amount=1, unit="quả", expiry=date(2027,1,1))]
+        for avoid in ([], ["Trứng"]):
+            result = self.solve([self.dish("Tỏi"), self.dish("Trứng")], lots,
+                                days=1, prioritize_expiry=True, avoid=avoid)
+            self.assertEqual(result["estimated_vnd"], 140)
+            self.assertEqual(result["expiring_unused"][0]["lot_id"], 1)
+
+    def test_unused_lots_follow_deadlines_and_units(self):
+        from datetime import date
+        lots = [dict(id=i, name="Tỏi", amount=3, unit="ml" if i == 4 else "g",
+                     expiry=date(2027,1,day)) for i,day in enumerate([3,1,4,2,1])]
+        result = self.solve([self.dish("Tỏi")], lots, max_repeats=3, prioritize_expiry=True)
+        self.assertEqual([(x["lot_id"], x["remaining"]) for x in result["expiring_unused"]],
+                         [(1,1),(3,1),(0,1)])
+        self.assertEqual(result["ignored_lot_ids"], [4])
+
+    def test_multiple_deadlines_require_early_use(self):
+        from datetime import date
+        lots = [dict(id=i, name="Tỏi", amount=2, unit="g", expiry=date(2027,1,i))
+                for i in (1,3)]
+        lots.append(dict(id=4, name="Gừng", amount=2, unit="g", expiry=None))
+        dishes = [self.dish("Tỏi"), dict(self.dish("Tỏi"), name="Tỏi nướng"), self.dish("Gừng")]
+        result = self.solve(dishes, lots, budget=0, prioritize_expiry=True)
+        self.assertEqual(result["meals"][0]["items"][0]["lots"][0]["lot_id"], 1)
+        self.assertEqual(result["expiring_unused"], [])

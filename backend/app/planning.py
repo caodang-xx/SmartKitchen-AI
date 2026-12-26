@@ -20,6 +20,7 @@ class PlanRequest(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True, str_strip_whitespace=True)
     days: int = 3
     personalize: bool = False
+    prioritize_expiry: bool = False
     people: int = Field(default=2, ge=1, le=20)
     budget: int | None = Field(default=None, ge=0, le=100_000_000)
     max_minutes: int = Field(default=60, ge=1, le=240)
@@ -70,7 +71,7 @@ def plan(req, recipes, lots, today, liked=()):
     for column in zip(*picks):
         model.add(sum(column) <= req.max_repeats)
 
-    costs, unknown = [], []
+    costs, unknown, rescued = [], [], []
     for name in sorted(set().union(*needs)):
         amounts = [r.get(name, 0) for r in needs]
         demand = [sum(x*q for x, q in zip(row, amounts)) for row in picks]
@@ -79,6 +80,16 @@ def plan(req, recipes, lots, today, liked=()):
         deficits = [sum(demand[d:]) - sum(q for exp, _, q in stock[name] if exp >= day)
                     for d, day in enumerate(dates)]
         model.add_max_equality(buy, [0, *deficits])
+        if req.prioritize_expiry:
+            deadlines = sorted({exp for exp, _, _ in stock[name] if exp <= dates[-1]})
+            if deadlines:
+                # FEFO finishes all expiring lots iff every deadline is met.
+                saved = model.new_bool_var("saved_" + name)
+                for deadline in deadlines:
+                    due = sum(q for exp, _, q in stock[name] if exp <= deadline)
+                    through = (deadline - today).days + 1
+                    model.add(sum(demand[:through]) >= due).only_enforce_if(saved)
+                rescued.append(saved)
         if name in PRICE:
             costs.append(buy * PRICE[name])
         elif req.budget is not None:
@@ -94,7 +105,8 @@ def plan(req, recipes, lots, today, liked=()):
     # Favorites break ties only, never increasing the grocery bill.
     preferred = sum(x for row in picks for x, dish in zip(row, dishes)
                     if req.personalize and dish["name"] in liked)
-    model.minimize((sum(unknown)*(bound + 1) + sum(costs))*(req.days + 1) - preferred)
+    expense = sum(unknown)*(bound + 1) + sum(costs)
+    model.minimize((expense*(len(rescued) + 1) - sum(rescued))*(req.days + 1) - preferred)
     solver = cp_model.CpSolver()
     solver.parameters.max_time_in_seconds = 2
     solver.parameters.num_search_workers = 1
@@ -126,5 +138,12 @@ def plan(req, recipes, lots, today, liked=()):
     shopping = [dict(name=n, unit=unit(n), amount=q, cost=PRICE[n]*q if n in PRICE else None)
                 for n, q in sorted(cart.items())]
     total = sum(PRICE[n]*q for n, q in cart.items()) if cart.keys() <= PRICE.keys() else None
-    return dict(meals=meals, shopping=shopping, estimated_vnd=total, ignored_lot_ids=ignored,
+    expiring = [
+        dict(lot_id=lot_id, name=name, unit=unit(name), remaining=qty, expiry=expiry)
+        for name, batches in stock.items()
+        for expiry, lot_id, qty in batches if qty and expiry <= dates[-1]
+    ]
+    expiring.sort(key=lambda item: (item["expiry"], item["lot_id"]))
+    return dict(meals=meals, shopping=shopping, expiring_unused=expiring,
+                estimated_vnd=total, ignored_lot_ids=ignored,
                 optimal=status == cp_model.OPTIMAL, price_source="sample")
