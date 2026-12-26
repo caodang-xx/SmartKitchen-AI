@@ -1,3 +1,8 @@
+from datetime import datetime
+from fastapi import Depends
+from . import inventory as inv
+from .cooking import VIETNAM
+from .planning import PlanRequest, plan
 import json
 import os
 from pathlib import Path
@@ -48,3 +53,8 @@ def recipes():
             FROM recipes r JOIN recipe_items i ON r.name=i.recipe
             GROUP BY r.name ORDER BY r.name
         """).fetchall()
+
+
+@app.post("/api/meal-plans", dependencies=[Depends(inv.protect)])
+def meal_plans(data: PlanRequest, user=Depends(inv.identify)):
+    return plan(data, recipes(), inv.inventory(user), datetime.now(VIETNAM).date())

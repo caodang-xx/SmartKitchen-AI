@@ -193,3 +193,8 @@ Tuần 4 · feat/auth-inventory dựa trên feat/foundation. Đã build frontend
 
 - Nối tiếp feat/inventory-checks. Thêm API xem trước, xác nhận bằng UUID và đọc lịch sử. Kho và lịch sử thay đổi trong một giao dịch. Xem README.md.
 - Kiểm tra SQLite trên dữ liệu tạm gồm dùng nhiều lô, hạn dùng, gửi lại, thiếu hàng, tách lịch sử hai tài khoản và yêu cầu đồng thời. Còn xác minh PostgreSQL và nối giao diện xác nhận với API.
+
+### Lập thực đơn · feat/meal-plans
+
+- Nối tiếp feat/cook-inventory. POST /api/meal-plans dùng CP-SAT cho 1, 3, 7 ngày, một món mỗi ngày. Gộp lượng thiếu, xét hạn dùng từng ngày, giữ nguyên kho. Xem README.md.
+- 10 kiểm thử đạt trên SQLite và bộ lập lịch. Đối chiếu thêm 100 tình huống 3 ngày với cách liệt kê hết phương án, chi phí đều khớp. Còn xác minh PostgreSQL, đồng bộ giá mẫu và nối giao diện.
