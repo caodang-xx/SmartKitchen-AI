@@ -34,9 +34,9 @@ FRIDGE = {"DSC": "train", "sug": "train", "20250128": "train",
           "20230412": "test", "20230428": "test", "20250130": "test", "20230502": "val"}
 
 
-def fetch(cache):
+def fetch(cache, sources=None):
     cache.mkdir(parents=True, exist_ok=True)
-    for name, (url, digest) in SOURCES.items():
+    for name, (url, digest) in (sources or SOURCES).items():
         path = cache / name
         if not path.exists():
             with tempfile.TemporaryDirectory(dir=cache) as tmp:
@@ -169,12 +169,13 @@ def fingerprint(image):
     return value
 
 
-def build(cache, out, expanded=False):
+def build(cache, out, expanded=False, extra=None):
     classes = EXPANDED if expanded else CLASSES
     stats = collections.Counter()
     rows, hashes, groups = [], [], {}
-    for name in SOURCES:
-        reader = archive_rows if name.endswith(".zip") else video_rows
+    readers = {name: archive_rows if name.endswith(".zip") else video_rows for name in SOURCES}
+    readers.update(extra or {})
+    for name, reader in readers.items():
         for file, group, split, boxes, raw in reader(cache / name, stats, expanded):
             if groups.setdefault(group, split) != split or split not in SPLITS:
                 raise ValueError(f"Nhóm chia sai: {group}")

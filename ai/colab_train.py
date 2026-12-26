@@ -1,4 +1,4 @@
-"""Train public-v2 on Colab. Persist the last complete epoch and best weights."""
+"""Train public-v2 or fine-tune public-v3 on Colab. Persist the last complete epoch and best weights."""
 import argparse
 import shutil
 import tempfile
@@ -72,7 +72,7 @@ def restore(drive, plan, run):
     return state["epoch"]
 
 
-def fit(plan, drive, data, run, device=0, workers=2):
+def fit(plan, drive, data, run, device=0, workers=2, pretrained=None):
     from ultralytics import YOLO, __version__
     if __version__ != VERSION:
         raise RuntimeError(f"Cần ultralytics=={VERSION}")
@@ -81,7 +81,7 @@ def fit(plan, drive, data, run, device=0, workers=2):
     best = run / "weights/best.pt"
     if epoch < plan["epochs"]:
         last = run / "weights/last.pt"
-        model = YOLO(str(last if epoch else initial_weights(plan["model"])))
+        model = YOLO(str(last if epoch else (pretrained or initial_weights(plan["model"]))))
         model.add_callback("on_model_save", lambda trainer: snapshot(trainer, drive, plan))
         options = dict(device=device, data=str(data / "data.yaml"), batch=plan["batch"],
                        workers=workers, plots=False)
@@ -93,6 +93,11 @@ def fit(plan, drive, data, run, device=0, workers=2):
                 raise ValueError("Giữ nguyên đường dẫn thư mục chạy khi khôi phục")
             model.train(resume=True, **options)
         else:
+            if pretrained:
+                if list(model.names.values()) != EXPANDED:
+                    raise ValueError("Sai thứ tự lớp của mô hình ban đầu")
+                options.update(optimizer="AdamW", lr0=0.0002, warmup_epochs=1,
+                               warmup_bias_lr=0.0002, close_mosaic=2)
             model.train(project=str(run.parent), name=run.name, exist_ok=True, seed=42,
                         imgsz=plan["size"], epochs=plan["epochs"], patience=0,
                         save=True, **options)
@@ -120,18 +125,27 @@ def main():
     parser.add_argument("--model", choices=WEIGHTS, default="yolo26s")
     parser.add_argument("--epochs", type=int, default=50)
     parser.add_argument("--batch", type=int, default=8)
+    parser.add_argument("--v3", action="store_true")
     args = parser.parse_args()
     if min(args.batch, args.epochs) < 1:
         parser.error("Số vòng và batch phải dương")
     import torch
     if not torch.cuda.is_available():
         raise RuntimeError("Chưa được cấp GPU. Dừng để tránh chạy huấn luyện trên CPU.")
-    data = WORK / "public-v2"
-    expected = read(ROOT / "expanded-report.json")["manifest_sha256"]
+    version = "v3" if args.v3 else "v2"
+    data = WORK / ("public-" + version)
+    expected = read(ROOT / ("v3-report.json" if args.v3 else "expanded-report.json"))["manifest_sha256"]
     verify(data, expected, EXPANDED)
     plan = dict(model=args.model, batch=args.batch, epochs=args.epochs,
                 size=640, manifest=expected, ultralytics=VERSION)
-    name = f"v2-{args.model}-e{args.epochs}-b{args.batch}"
+    pretrained = None
+    if args.v3:
+        baseline = read(ROOT / "v2-validation.json")
+        pretrained = args.drive / "v2-yolo26s-e50-b8" / "best.pt"
+        if args.model != baseline["model"] or not pretrained.is_file() or checksum(pretrained) != baseline["best_sha256"]:
+            raise ValueError("Cần đúng best.pt YOLO26s đã xác minh của v2 trên Drive")
+        plan["initial_sha256"] = baseline["best_sha256"]
+    name = f"{version}-{args.model}-e{args.epochs}-b{args.batch}"
     drive = args.drive.resolve() / name
     if (drive / "summary.json").exists():
         report = read(drive / "summary.json")
@@ -143,7 +157,7 @@ def main():
     if run.exists():
         previous = Path(tempfile.mkdtemp(dir=run.parent, prefix="previous-"))
         run.rename(previous / name)
-    fit(plan, drive, data, run)
+    fit(plan, drive, data, run, pretrained=pretrained)
 
 
 if __name__ == "__main__":
