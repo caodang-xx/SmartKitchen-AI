@@ -35,7 +35,7 @@ test('soups, common aliases and unaccented text', () => {
 })
 test('skip unknown or negated actions, flag partial steps', () => {
   const p = compileRecipe(
-    'Thái thịt bò. Nướng cá hồi. Không xào thịt bò. Thái cà chua rồi hấp cá. Xào cá.',
+    'Thái thịt bò. Nướng cá hồi. Không xào thịt bò. Thái cà chua rồi hấp cá. Xào mực.',
   )
   assert.deepEqual(
     p.rows.map((r) => r.length),
@@ -49,4 +49,8 @@ test('skip unknown or negated actions, flag partial steps', () => {
 test('separate recipes never share pan state', () => {
   compileRecipe('Phi tỏi.')
   assert.equal(compileRecipe('Nêm muối.').rows[0].length, 0)
+})
+test('cá is now supported alongside cà chua', () => {
+  const p = compileRecipe('Xào cá với cà chua.')
+  assert.deepEqual(p.rows[0][0].food, ['fish','tomato'])
 })

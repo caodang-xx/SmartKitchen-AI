@@ -1,6 +1,10 @@
 import sample from './dishes.json'
 export type Dish = (typeof sample)[number]
 export const aliases: Record<string, string> = {
+  'Dưa chuột': 'dưa leo',
+  'Dứa': 'thơm|khóm',
+  'Giá đỗ': 'giá sống',
+  'Bún': 'bún tươi',
   'Mướp đắng': 'khổ qua',
   'Đậu cô ve': 'đậu que',
   'Bông cải xanh': 'súp lơ xanh',
@@ -9,8 +13,7 @@ export const aliases: Record<string, string> = {
   'Đậu phụ': 'đậu hũ',
   'Hành lá': 'hành hoa',
 }
-export const normalize = (s: string) =>
-  s.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replaceAll('đ', 'd').trim()
+export {normalize} from "./recipeSearch"
 
 // Link each photograph to a recipe name, independent of API ordering.
 const pictures: Record<string, string> = {

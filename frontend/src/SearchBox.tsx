@@ -1,6 +1,7 @@
+import { matcher } from "./recipeSearch"
 import { useEffect, useRef, useState } from 'react'
 import { ArrowRight, Check, Plus, Search, X } from 'lucide-react'
-import { aliases, normalize } from './catalog'
+import { aliases } from './catalog'
 
 type Props = {
   ingredients: string[]
@@ -63,8 +64,9 @@ export default function SearchBox({ ingredients, selected, change, reveal }: Pro
   const [open, expand] = useState(false)
   const container = useRef<HTMLDivElement>(null)
   const input = useRef<HTMLInputElement>(null)
+  const matches = matcher(query)
   const choices = ingredients.filter((i) =>
-    normalize(i + ' ' + (aliases[i] || '')).includes(normalize(query)),
+    matches(i + " " + (aliases[i] || "")),
   )
   useEffect(() => {
     function outside(e: PointerEvent) {

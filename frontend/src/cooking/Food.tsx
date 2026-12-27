@@ -3,6 +3,42 @@ import type { Food } from './storyboard'
 // Reusable hand-drawn ingredients, centred on (0,0) in a roughly 60 × 60 space.
 export function Ingredient({ kind, whole = false }: { kind: Food; whole?: boolean }) {
   switch (kind) {
+    case 'fish':
+      return <g stroke="#36505a" strokeWidth="2">
+        <path d="M-15 0L-29-13V13Z" fill="#f28a65"/>
+        <path d="M-20 0Q1-30 28 0Q1 30-20 0Z" fill="#93c9ca"/>
+        <path d="M10-11Q1 0 10 11M-6-6L0 0L-6 6" fill="none"/>
+        <circle cx="16" cy="-3" r="2" fill="#263640"/>
+      </g>
+    case 'lemongrass':
+      return <g transform="rotate(30)" strokeLinecap="round">
+        {[-8,0,8].map(x=><g key={x}>
+          <path d={`M${x} 22l${x/2} -47`} stroke="#659249" strokeWidth="6"/>
+          <ellipse cx={x} cy="15" rx="4" ry="12" fill="#e2e69b" stroke="#779349"/>
+        </g>)}
+      </g>
+    case 'pineapple':
+      return <g stroke="#a26021" strokeWidth="2">
+        {whole && <path d="M-5-10L-20-27L-4-21L0-34L6-20L20-27L5-9" fill="#478557"/>}
+        <ellipse cy={whole?6:0} rx="21" ry="22" fill="#ffcc44"/>
+        {whole?<path d="M-18-5L10 22M-7-14L18 11M-18 11L7-14M-10 22L18-5" fill="none"/>:<circle r="7" fill="#fff2af"/>}
+      </g>
+    case 'sprouts':
+      return <g>{[-18,-6,6,18].map(x=><g key={x} transform={`translate(${x} 0) rotate(${x})`}>
+        <path d="M0 22Q-10 4 0-17" stroke="#937942" strokeWidth="6" fill="none"/>
+        <path d="M0 22Q-10 4 0-17" stroke="#fffbe0" strokeWidth="4" fill="none"/>
+        <ellipse cy="-18" rx="5" ry="7" fill="#d7cf5b" stroke="#846522"/>
+      </g>)}</g>
+    case 'noodles':
+      return <g fill="none">{[-12,-6,0,6,12].map(y=><g key={y} transform={`translate(0 ${y})`}>
+        <path d="M-24 5C-14-21 11 17 23-5" stroke="#b4976d" strokeWidth="7"/>
+        <path d="M-24 5C-14-21 11 17 23-5" stroke="#fffdf4" strokeWidth="5"/>
+      </g>)}</g>
+    case 'cucumber':
+      return <g transform="rotate(35)">
+        <ellipse rx={whole?13:22} ry={whole?30:19} fill={whole?'#65ab55':'#dbf2a6'} stroke="#327543" strokeWidth="5"/>
+        {[-1,0,1].map(i=><ellipse key={i} cx={i*7} rx="2" ry="5" fill="#fffcdd"/>)}
+      </g>
     case 'broccoli':
     case 'cauliflower':
       return <g stroke="#446740" strokeWidth="2">

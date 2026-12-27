@@ -5,6 +5,12 @@ export const unit = (name: string) => (name === 'Trứng' ? 'quả' : 'g')
 // Illustrative retail prices in VND per kilogram, except eggs (per egg).
 const prices = new Map(
   Object.entries({
+    'Cá': 100000,
+    'Sả': 35000,
+    'Dứa': 25000,
+    'Giá đỗ': 22000,
+    'Bún': 18000,
+    'Dưa chuột': 22000,
     Trứng: 3000,
     'Cà chua': 20000,
     'Thịt lợn': 120000,

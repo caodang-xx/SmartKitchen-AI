@@ -23,6 +23,12 @@ function fold(text: string) {
     .trim()
 }
 const names: Partial<Record<Food, string[]>> = {
+  fish: ['cá', 'phi lê cá'],
+  lemongrass: ['sả'],
+  pineapple: ['dứa', 'khóm'],
+  sprouts: ['giá đỗ', 'giá sống'],
+  noodles: ['bún', 'bún tươi'],
+  cucumber: ['dưa chuột', 'dưa leo'],
   gourd: ['bầu'],
   bitter: ['mướp đắng', 'khổ qua'],
   radish: ['củ cải'],
