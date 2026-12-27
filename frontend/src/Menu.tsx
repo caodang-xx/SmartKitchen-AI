@@ -1,3 +1,4 @@
+import { DishArt } from './DishArt'
 import { localAI } from './browserAI'
 import { useState } from 'react'
 import {
@@ -205,6 +206,7 @@ export default function Menu({
               </div>
               <small>Chỉ lọc nguyên liệu trong công thức, chưa kiểm tra gia vị.</small>
             </details>
+            {account && <label className="prefer"><input type="checkbox" checked={!!form.prioritize_expiry} onChange={e=>patch({prioritize_expiry:e.target.checked})}/>Ưu tiên đồ sắp hết hạn khi cùng chi phí</label>}
             <label className="prefer">
               <input
                 type="checkbox"
@@ -296,7 +298,7 @@ export default function Menu({
                         disabled={!dish}
                         onClick={() => dish && open(dish, meal, settings.people)}
                       >
-                        {photo(meal.dish) ? <img src={photo(meal.dish)} alt="" /> : <ChefHat />}
+                        {photo(meal.dish) ? <img src={photo(meal.dish)} alt="" /> : dish ? <DishArt dish={dish}/> : <ChefHat />}
                         <span>
                           <b>{meal.dish}</b>
                           <span className="meal-min">
@@ -345,6 +347,7 @@ export default function Menu({
                   {!!result.ignored_lot_ids.length &&
                     ' Đã bỏ qua ' + result.ignored_lot_ids.length + ' lô quá hạn hoặc khác đơn vị.'}
                 </small>
+                {!!result.expiring_unused?.length && <div className="expiry-note"><strong>Còn dư khi đến hạn</strong>{result.expiring_unused.map(lot=><p key={lot.lot_id}>{dateLabel(lot.expiry)} · {lot.name} còn {lot.remaining} {lot.unit}</p>)}</div>}
                 {!!result.shopping.length && (
                   <>
                     <button className="solid full" onClick={() => shop(result)}>

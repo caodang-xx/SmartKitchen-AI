@@ -20,6 +20,18 @@ const prices = new Map(
     'Bí đỏ': 18000,
     Gừng: 55000,
     Nấm: 85000,
+    'Bầu': 18000,
+    'Mướp đắng': 32000,
+    'Củ cải': 20000,
+    'Cà tím': 24000,
+    'Chanh': 40000,
+    'Đậu cô ve': 35000,
+    'Thịt bò': 250000,
+    'Hành tây': 30000,
+    'Bông cải xanh': 55000,
+    'Súp lơ trắng': 40000,
+    'Khoai tây': 27000,
+
   }),
 )
 export function availableStock(lots: Batch[], today: string) {

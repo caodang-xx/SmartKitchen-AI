@@ -1,3 +1,4 @@
+import { DishArt } from './DishArt'
 import { gapLabel, money, type assess } from './planner'
 import { instructions } from './cooking/compiler'
 import { useEffect, useRef, useState } from 'react'
@@ -82,7 +83,7 @@ export default function Cooking({
         />
       ) : (
         <>
-          {photo(dish.name) && <img className="dish-cover" src={photo(dish.name)} alt="" />}
+          {photo(dish.name) ? <img className="dish-cover" src={photo(dish.name)} alt="" /> : <DishArt dish={dish} cover/>}
           <div className="cook-inner">
             <div className="flex items-center justify-between">
               <b className="text-sm">

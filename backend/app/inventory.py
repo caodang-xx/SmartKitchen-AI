@@ -55,7 +55,7 @@ class Credentials(BaseModel):
 
 
 def canonical_name(name: str) -> str:
-    aliases = {'thịt heo': 'Thịt lợn', 'đậu hũ': 'Đậu phụ', 'hành hoa': 'Hành lá'}
+    aliases = {'khổ qua':'Mướp đắng','đậu que':'Đậu cô ve','súp lơ xanh':'Bông cải xanh','bông cải trắng':'Súp lơ trắng','thịt heo': 'Thịt lợn', 'đậu hũ': 'Đậu phụ', 'hành hoa': 'Hành lá'}
     return aliases.get(name.lower(), name.capitalize())
 
 

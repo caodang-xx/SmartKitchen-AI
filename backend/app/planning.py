@@ -10,6 +10,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator
 from .inventory import canonical_name
 
 PRICE = {
+    "Bầu": 18, "Mướp đắng": 32, "Củ cải": 20, "Cà tím": 24, "Chanh": 40, "Đậu cô ve": 35, "Thịt bò": 250, "Hành tây": 30, "Bông cải xanh": 55, "Súp lơ trắng": 40, "Khoai tây": 27,
     "Trứng": 3000, "Cà chua": 20, "Thịt lợn": 120, "Thịt gà": 90, "Tôm": 180,
     "Hành lá": 40, "Đậu phụ": 35, "Tỏi": 70, "Cà rốt": 25, "Bắp cải": 16,
     "Cải xanh": 25, "Rau muống": 24, "Bí đỏ": 18, "Gừng": 55, "Nấm": 85,

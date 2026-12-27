@@ -1,7 +1,10 @@
-import { compileRecipe } from './compiler'
+import { compileRecipe, ingredientKind } from './compiler.ts'
+import actions from './actions.json' with {type:'json'}
+import sample from '../dishes.json' with {type:'json'}
 import type { Dish } from '../catalog'
 
 export type Food =
+  | 'gourd' | 'bitter' | 'radish' | 'aubergine' | 'lemon' | 'beans' | 'broccoli' | 'cauliflower' | 'potato'
   | 'beef'
   | 'bulb'
   | 'tomato'
@@ -23,6 +26,7 @@ export type Food =
   | 'mushroom'
   | 'omelette'
 export type Motion =
+  | 'stuff' | 'steam' | 'roast'
   | 'chop'
   | 'mince'
   | 'grate'
@@ -280,7 +284,23 @@ const scriptedText: Record<string, string> = {
   'Canh nấm đậu phụ':
     'Sơ chế nấm, thái đậu thành khối và cắt hành lá. Nấu chín nấm trong nước sôi, cho đậu vào đun nóng đều, nêm muối và rắc hành.',
 }
+const labels: Partial<Record<Motion,string>> = {
+  peel:'Gọt vỏ', mince:'Băm nhỏ', stir:'Đảo trên chảo', boil:'Nấu trong nồi', chop:'Cắt nguyên liệu',
+  egg:'Cho trứng vào', stuff:'Cho nhân vào giữa', whisk:'Đánh trứng', herbsSoup:'Thêm hành',
+  sauce:'Rưới gia vị', roast:'Nướng chín', fry:'Chiên vàng', herbs:'Thêm rau thơm', wash:'Rửa sạch',
+  clean:'Sơ chế tôm', steam:'Hấp chín', flip:'Trở trứng', water:'Thêm nước', salt:'Nêm gia vị'
+}
 export function getStory(dish: Pick<Dish, 'name' | 'steps'>) {
   if (scriptedText[dish.name] === dish.steps.trim()) return { rows: stories[dish.name], missed: [] }
+  const recipe = sample.find(d=>d.name===dish.name && d.steps===dish.steps.trim())
+  const codes = (actions as Record<string,string>)[dish.name]
+  if (recipe && codes) {
+    const rows = codes.split(' ').map(code=>{
+      const motion = code.split(/\d/)[0] as Motion
+      const food = Array.from(code.slice(motion.length),i=>ingredientKind(recipe.items[Number(i)]))
+      return [shot(motion,labels[motion]!,...food.filter((f):f is Food=>!!f))]
+    })
+    return {rows,missed:[]}
+  }
   return compileRecipe(dish.steps)
 }

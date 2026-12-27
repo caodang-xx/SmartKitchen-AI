@@ -3,6 +3,33 @@ import type { Food } from './storyboard'
 // Reusable hand-drawn ingredients, centred on (0,0) in a roughly 60 × 60 space.
 export function Ingredient({ kind, whole = false }: { kind: Food; whole?: boolean }) {
   switch (kind) {
+    case 'broccoli':
+    case 'cauliflower':
+      return <g stroke="#446740" strokeWidth="2">
+        <path d="M-5 26L-8 2L-21-9L0-5L22-10L7 6L5 26Z" fill="#b1ce77"/>
+        {[-15,0,15].map(x=><circle key={x} cx={x} cy={x?-6:-16} r="13" fill={kind==='broccoli'?'#519048':'#fff2c9'}/>)}
+      </g>
+    case 'beans':
+      return <g fill="none" strokeLinecap="round">
+        {[-10,0,10].map(x=><g key={x} transform={`translate(${x} 0)`}>
+          <path d="M-12 24Q12 6 10-24" stroke="#42692d" strokeWidth="9"/>
+          <path d="M-12 24Q12 6 10-24" stroke="#9cc851" strokeWidth="5"/>
+        </g>)}
+      </g>
+    case 'gourd':
+    case 'bitter':
+    case 'radish':
+    case 'aubergine':
+    case 'potato':
+    case 'lemon': {
+      const skin = {gourd:'#8ab853',bitter:'#4b912c',radish:'#eee8ce',aubergine:'#723970',potato:'#c08a49',lemon:'#9eb939'}[kind]
+      return <g stroke="#69482f" strokeWidth="2" transform="rotate(28)">
+        <ellipse rx={whole?17:23} ry={whole?32:19} fill={skin}/>
+        {whole ? <path d="M-6-30L0-39L7-29Z" fill="#43833a"/> :
+          <ellipse rx="18" ry="14" fill={kind==='bitter'?'#bcd974':'#fff2bd'} stroke="none"/>}
+        {[-1,0,1].map(i=><circle key={i} cx={i*9} cy={i?2:-4} r="2" fill="#d9b77b" stroke="none"/>)}
+      </g>
+    }
     case 'beef':
       return (
         <g stroke="#773327" strokeWidth="2.5">

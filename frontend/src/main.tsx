@@ -1,3 +1,5 @@
+import { Expenses } from './Expenses'
+import { DishArt } from './DishArt'
 import { localAI } from './browserAI'
 import { availableStock, assess, fits, gapLabel, unit, type Stock } from './planner'
 import RecipeLab from './cooking/RecipeLab'
@@ -7,7 +9,7 @@ import {
   CalendarDays,
   ScanLine,
   ArrowUpRight,
-  ChefHat,
+  ChefHat, Search,
   Check,
   ChevronDown,
   Clock3,
@@ -22,7 +24,7 @@ import {
   X,
 } from 'lucide-react'
 import sample from './dishes.json'
-import { asset, photo, rank, type Dish } from './catalog'
+import { asset, aliases, normalize, photo, rank, type Dish } from './catalog'
 import { useSaved } from './useSaved'
 import SearchBox from './SearchBox'
 import Fridge, { type FridgeHandle } from './Fridge'
@@ -190,14 +192,20 @@ function Kitchen() {
   const categories: Record<string, (d: Dish) => boolean> = {
     'Tất cả': () => true,
     'Món mặn': (d) =>
-      d.items.some((i) => ['Thịt lợn', 'Thịt gà', 'Tôm', 'Trứng', 'Đậu phụ'].includes(i)) &&
+      d.items.some((i) => ['Thịt lợn', 'Thịt gà', 'Thịt bò', 'Tôm', 'Trứng', 'Đậu phụ'].includes(i)) &&
       !/^(Canh|Cháo)/.test(d.name),
     'Món xào': (d) => d.name.includes('xào'),
     'Món canh': (d) => d.name.startsWith('Canh'),
     'Cơm & cháo': (d) => d.items.includes('Cơm'),
   }
   const selected = pantry.values
+  const [query,setQuery] = useState('')
+  const words = normalize(query).split(/\s+/)
   const results = dishes
+    .filter(d => {
+      const text = normalize([d.name,...d.items,...d.items.map(i=>aliases[i] ?? '')].join(' '))
+      return words.every(word=>text.includes(word))
+    })
     .map((d) => ({ ...d, plan: assess(d, people, selected, stock) }))
     .filter((d) => fits(d.plan, budget, avoid))
     .filter((d) =>
@@ -221,6 +229,7 @@ function Kitchen() {
     )
   const readyCount = results.filter((d) => !d.plan.missing.length).length
   function reset() {
+    setQuery('')
     choose('Tất cả')
     setLimit(0)
     setReady(false)
@@ -373,6 +382,11 @@ function Kitchen() {
               )}
             </button>
           </div>
+          <div className="dish-search">
+            <Search size={19}/>
+            <input aria-label="Tìm món hoặc nguyên liệu" placeholder="Tìm món hoặc nguyên liệu, ví dụ khổ qua…" value={query} onChange={e=>setQuery(e.target.value)}/>
+            {query && <button aria-label="Xóa tìm kiếm" onClick={()=>setQuery('')}><X size={18}/></button>}
+          </div>
           {selected.length > 0 && results.length > 0 && (
             <p className="summary" aria-live="polite">
               <strong>{readyCount} món có thể nấu</strong>
@@ -522,7 +536,7 @@ function Kitchen() {
                       {photo(dish.name) ? (
                         <img src={photo(dish.name)} loading={i < 4 ? 'eager' : 'lazy'} alt="" />
                       ) : (
-                        <ChefHat />
+                        <DishArt dish={dish}/>
                       )}
                       <span className="duration">
                         <Clock3 size={14} />
@@ -711,6 +725,7 @@ function Kitchen() {
               <X />
             </button>
           </div>
+          <Expenses key={account} account={account}/>
           {cart.values.length === 0 ? (
             <p className="mt-5">Mở công thức và thêm nguyên liệu còn thiếu để tạo danh sách.</p>
           ) : (

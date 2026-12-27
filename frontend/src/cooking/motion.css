@@ -570,3 +570,16 @@
     animation-delay: -2.8s;
   }
 }
+.fill-food {animation: fill-food 2.6s ease-in-out infinite both}
+.turn-food {animation: turn-food 2.8s ease-in-out infinite}
+@keyframes fill-food {
+  0% {transform:translateY(-140px);opacity:0}
+  15% {opacity:1}
+  50%,90% {transform:translateY(0) scale(.9);opacity:1}
+  100% {opacity:0}
+}
+@keyframes turn-food {
+  50% {transform:translateY(-15px) rotate(180deg)}
+  100% {transform:rotate(360deg)}
+}
+@media(prefers-reduced-motion:reduce){.fill-food,.turn-food{animation:none}}

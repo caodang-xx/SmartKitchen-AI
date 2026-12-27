@@ -7,6 +7,7 @@ import psycopg
 root = Path(__file__).resolve().parent
 data = json.loads((root.parent/'frontend/src/dishes.json').read_text(encoding='utf8'))
 aliases = {'Thịt heo':'Thịt lợn','Hành hoa':'Hành lá','Đậu hũ':'Đậu phụ'}
+aliases.update({'Khổ qua': 'Mướp đắng', 'Đậu que': 'Đậu cô ve', 'Súp lơ xanh': 'Bông cải xanh', 'Bông cải trắng': 'Súp lơ trắng'})
 with psycopg.connect(os.environ['DATABASE_URL']) as db:
     db.execute((root/'schema.sql').read_text())
     for d in data:

@@ -23,6 +23,15 @@ function fold(text: string) {
     .trim()
 }
 const names: Partial<Record<Food, string[]>> = {
+  gourd: ['bầu'],
+  bitter: ['mướp đắng', 'khổ qua'],
+  radish: ['củ cải'],
+  aubergine: ['cà tím'],
+  lemon: ['chanh'],
+  beans: ['đậu cô ve', 'đậu que'],
+  broccoli: ['bông cải xanh', 'súp lơ xanh'],
+  cauliflower: ['súp lơ trắng', 'bông cải trắng'],
+  potato: ['khoai tây'],
   beef: ['thịt bò', 'bò'],
   bulb: ['hành tây', 'củ hành tây'],
   tomato: ['cà chua'],
@@ -46,6 +55,7 @@ const aliases = new Map<string, Food>()
 for (const [key, words] of Object.entries(names)) {
   for (const word of words) aliases.set(fold(word), key as Food)
 }
+export const ingredientKind = (s:string) => aliases.get(fold(s))
 const longestFirst = [...aliases.keys()].sort((a, b) => b.length - a.length)
 const pattern = new RegExp('\\b(' + longestFirst.join('|') + ')\\b', 'g')
 function unique(items: Food[]) {
