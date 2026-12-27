@@ -121,7 +121,7 @@ npm ci
 npm run dev
 ```
 
-Mở URL do Vite hiển thị (thường http://localhost:5173). Kiểm tra /api/health qua cùng cổng. Dữ liệu 50 món nằm trong frontend/src/dishes.json. Xem thuật toán lọc trong frontend/src/main.tsx. Chạy npm run build từ frontend để kiểm tra TypeScript và đóng gói.
+Mở URL do Vite hiển thị (thường http://localhost:5173). Kiểm tra /api/health qua cùng cổng. Dữ liệu 100 món nằm trong frontend/src/dishes.json. Xem thuật toán lọc trong frontend/src/main.tsx. Chạy npm run build từ frontend để kiểm tra TypeScript và đóng gói.
 
 Để cập nhật tệp mở nhanh sau khi chỉnh sửa, chạy từ `frontend` theo thứ tự sau.
 
@@ -212,7 +212,7 @@ Các API sau dùng cookie đăng nhập và X-Kitchen: 1.
 
 [Bản web SmartKitchen AI Kaodang](https://smartkitchen-ai-kaodang.kao-dang-7986.chatgpt.site) dùng chế độ khách, không cần tài khoản hay dịch vụ AI tính phí. Chọn Quét nguyên liệu, tải ảnh hoặc chụp rồi nhấn Nhận diện. Ảnh được xử lý trong Web Worker trên máy. Lần đầu tải khoảng 30 MB, nên dùng Wi-Fi. Thiết bị cần hỗ trợ WebAssembly SIMD và OffscreenCanvas. Nếu chạy lỗi, nhập tay. Không có cơ chế gửi ảnh dự phòng.
 
-Mô hình v3 có 30 lớp, còn bộ công thức hiện có 50 món và chỉ dùng một phần các lớp đó. Mỗi lớp lấy điểm cao nhất trong các dự đoán đứng đầu có điểm từ 0,25. Không dùng số khung để tính lượng. Sửa tên hoặc bỏ gợi ý sai và nhập lượng trước khi tìm món. Việc lưu tham số lớn dưới dạng float16 có thể làm thay đổi kết quả. Chưa đo lại mAP của bản ONNX.
+Mô hình v3 có 30 lớp, còn bộ công thức hiện có 100 món và chỉ dùng một phần các lớp đó. Mỗi lớp lấy điểm cao nhất trong các dự đoán đứng đầu có điểm từ 0,25. Không dùng số khung để tính lượng. Sửa tên hoặc bỏ gợi ý sai và nhập lượng trước khi tìm món. Việc lưu tham số lớn dưới dạng float16 có thể làm thay đổi kết quả. Chưa đo lại mAP của bản ONNX.
 
 ### Dựng bản tĩnh từ thư mục gốc với Bash
 
@@ -228,7 +228,7 @@ bash browser-build.sh /tmp/ingredient-v3.onnx /tmp/ort/node_modules/onnxruntime-
 
 Phục vụ dist qua HTTPS tại gốc tên miền, kèm giấy phép ONNX Runtime, Ultralytics và phông chữ. Mô hình ONNX có thể tải xuống từ website, không đưa best.pt hay dữ liệu riêng vào dist. Bản npm run build mặc định vẫn dùng FastAPI. Bản HTML mở nhanh dùng nhập tay.
 
-### Kho 50 món Việt
+### Kho 100 món Việt
 
 Trong frontend chạy `npm ci` rồi `npm run dev`. Tìm thử “kho qua” hoặc “dau que”. Mục Đi chợ lưu số tiền thực trả trong trình duyệt khách hoặc phiên đăng nhập. Giá nguyên liệu là giả lập. Bản tĩnh dùng thực đơn khách. Chức năng ưu tiên hạn dùng cần API, tài khoản và dữ liệu kho. Khi dùng PostgreSQL, chạy lại backend/seed.py với DATABASE_URL của môi trường phát triển. XEM-NGAY.html trong Git là bản cũ. Để tạo lại, chạy `npm run build` rồi `npm run build:offline`.
 

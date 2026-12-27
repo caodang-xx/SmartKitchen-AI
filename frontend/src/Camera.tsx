@@ -211,7 +211,7 @@ export default function Camera({
   function canonical(name: string) {
     const key = normalize(name)
     return (
-      ingredients.find((i) => normalize(i) === key || normalize(aliases[i] || '') === key) ||
+      ingredients.find((i) => normalize(i) === key || (aliases[i] || '').split('|').some(alias=>normalize(alias) === key)) ||
       name.trim()
     )
   }

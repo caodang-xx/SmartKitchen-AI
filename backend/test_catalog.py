@@ -11,7 +11,7 @@ from app.planning import PRICE, PlanRequest, plan
 class CatalogTest(unittest.TestCase):
     def test_data(self):
         data = recipes()
-        self.assertGreaterEqual(len(data), 50)
+        self.assertGreaterEqual(len(data), 100)
         self.assertEqual(len({d['name'] for d in data}), len(data))
         for dish in data:
             self.assertEqual(dish['servings'], 2)
@@ -25,7 +25,7 @@ class CatalogTest(unittest.TestCase):
                 self.assertEqual(item['amount'], 2 * expected[item['name']])
 
     def test_week(self):
-        avoid = ['Thịt lợn', 'Thịt gà', 'Thịt bò', 'Tôm', 'Trứng']
+        avoid = ['Thịt lợn', 'Thịt gà', 'Thịt bò', 'Cá', 'Tôm', 'Trứng']
         req = PlanRequest(days=7, avoid=avoid, max_minutes=30, budget=250000)
         result = plan(req, recipes(), [], date.today())
         self.assertEqual(len({m['dish'] for m in result['meals']}), 7)

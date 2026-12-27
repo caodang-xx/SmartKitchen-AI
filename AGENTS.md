@@ -253,3 +253,6 @@ Tuần 4 · feat/auth-inventory dựa trên feat/foundation. Đã build frontend
 
 ### 27/12/2026 · Tủ lạnh trên trình duyệt
 - feat/local-fridge kế thừa feat/vietnamese-recipes. Bản tĩnh hỗ trợ lưu lô trên thiết bị và lập thực đơn theo hạn. Đã chạy 15 kiểm thử frontend và build bật AI. Chưa kiểm tra thiết bị thật. Không thay backend hoặc trọng số.
+
+### 27/12/2026 · 100 món Việt
+- Nhánh feat/100-mon-viet tiếp nối feat/local-fridge. 100 công thức cho 2 người, 33 nguyên liệu chính, 177 bước mới. Đã kiểm tra 22 bài backend, 17 bài frontend và build bật AI trình duyệt. Giữ mô hình v3. Giá giả lập. Chưa thử nấu thực tế hoặc kiểm tra camera trên điện thoại trong đợt này.

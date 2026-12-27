@@ -4,6 +4,7 @@ import sample from '../dishes.json' with {type:'json'}
 import type { Dish } from '../catalog'
 
 export type Food =
+  | 'fish' | 'lemongrass' | 'pineapple' | 'sprouts' | 'noodles' | 'cucumber'
   | 'gourd' | 'bitter' | 'radish' | 'aubergine' | 'lemon' | 'beans' | 'broccoli' | 'cauliflower' | 'potato'
   | 'beef'
   | 'bulb'
@@ -285,8 +286,9 @@ const scriptedText: Record<string, string> = {
     'Sơ chế nấm, thái đậu thành khối và cắt hành lá. Nấu chín nấm trong nước sôi, cho đậu vào đun nóng đều, nêm muối và rắc hành.',
 }
 const labels: Partial<Record<Motion,string>> = {
+  serve:'Dọn món', serveSoup:'Múc ra tô', eggSoup:'Rót trứng vào canh',
   peel:'Gọt vỏ', mince:'Băm nhỏ', stir:'Đảo trên chảo', boil:'Nấu trong nồi', chop:'Cắt nguyên liệu',
-  egg:'Cho trứng vào', stuff:'Cho nhân vào giữa', whisk:'Đánh trứng', herbsSoup:'Thêm hành',
+  egg:'Cho trứng vào', stuff:'Cho nhân vào giữa', whisk:'Đánh trứng', herbsSoup:'Hoàn thiện món nước',
   sauce:'Rưới gia vị', roast:'Nướng chín', fry:'Chiên vàng', herbs:'Thêm rau thơm', wash:'Rửa sạch',
   clean:'Sơ chế tôm', steam:'Hấp chín', flip:'Trở trứng', water:'Thêm nước', salt:'Nêm gia vị'
 }

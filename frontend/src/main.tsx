@@ -1,3 +1,4 @@
+import { matcher } from "./recipeSearch"
 import { LocalFridge, useLocalLots } from './LocalFridge'
 import { Expenses } from './Expenses'
 import { DishArt } from './DishArt'
@@ -25,7 +26,7 @@ import {
   X,
 } from 'lucide-react'
 import sample from './dishes.json'
-import { asset, aliases, normalize, photo, rank, type Dish } from './catalog'
+import { asset, aliases, photo, rank, type Dish } from './catalog'
 import { useSaved } from './useSaved'
 import SearchBox from './SearchBox'
 import Fridge, { type FridgeHandle } from './Fridge'
@@ -215,19 +216,20 @@ function Kitchen() {
   const categories: Record<string, (d: Dish) => boolean> = {
     'Tất cả': () => true,
     'Món mặn': (d) =>
-      d.items.some((i) => ['Thịt lợn', 'Thịt gà', 'Thịt bò', 'Tôm', 'Trứng', 'Đậu phụ'].includes(i)) &&
-      !/^(Canh|Cháo)/.test(d.name),
+      d.items.some((i) => ['Thịt lợn', 'Thịt gà', 'Thịt bò', 'Cá', 'Tôm', 'Trứng', 'Đậu phụ'].includes(i)) &&
+      !/^(Canh|Cháo|Bún)/.test(d.name),
+    'Món bún': (d) => d.items.includes('Bún'),
     'Món xào': (d) => d.name.includes('xào'),
     'Món canh': (d) => d.name.startsWith('Canh'),
     'Cơm & cháo': (d) => d.items.includes('Cơm'),
   }
   const selected = pantry.values
   const [query,setQuery] = useState('')
-  const words = normalize(query).split(/\s+/)
+  const matches = matcher(query)
   const results = dishes
     .filter(d => {
-      const text = normalize([d.name,...d.items,...d.items.map(i=>aliases[i] ?? '')].join(' '))
-      return words.every(word=>text.includes(word))
+      const text = ([d.name,...d.items,...d.items.map(i=>aliases[i] ?? '')].join(' '))
+      return matches(text)
     })
     .map((d) => ({ ...d, plan: assess(d, people, selected, stock) }))
     .filter((d) => fits(d.plan, budget, avoid))
