@@ -244,3 +244,11 @@ Mỗi mã trong frontend/src/cooking/actions.json mô tả một bước. Ví d�
 ### Tủ lạnh trên bản web tĩnh
 
 Mở Tủ lạnh, thêm từng lô theo gam hoặc quả trứng, có thể bỏ trống hạn dùng. Camera chỉ thêm sau khi xác nhận. Bấm Tìm món từ tủ lạnh để áp dụng vào bộ lọc. Thực đơn khách tự dùng các lô đã lưu theo hạn sớm nhất trước, kể cả khi bộ lọc món đang trống. Ngày hết hạn vẫn được tính. Lịch chỉ mô phỏng, chưa trừ tồn thực tế. Sửa hoặc xóa lô sau khi dùng. Dữ liệu nằm trong localStorage của trình duyệt, không đồng bộ giữa thiết bị và mất khi xóa dữ liệu trang.
+
+### Trình diễn và sao lưu tủ lạnh
+
+- [Báo cáo và kịch bản 7 phút](docs/BAO-CAO.md). Tải [7 trang trình chiếu](docs/Trinh-bay.html) và mở bằng trình duyệt, dùng phím trái và phải. Có thể in ngang thành PDF.
+- Cuối trang web có liên kết tải SmartKitchen-offline.html. Lưu tệp trước khi mất mạng. Bản này dùng nhập tay. Nếu mở từ máy khác, hãy sao lưu tủ trên máy cũ trước.
+- Trong Tủ lạnh, chọn Sao lưu và khôi phục, tải JSON và giữ riêng. Trên máy đích chọn tệp, xem trước và chỉ xác nhận khi muốn thay toàn bộ tủ. Nên sao lưu tủ đích trước. Dữ liệu chi tiêu và yêu thích không đi kèm.
+- Sau bước nấu cuối, chọn Kiểm tra kho. Khi thiếu nguyên liệu, nhập phần đã mua vào tủ trước khi xác nhận. Định lượng lẻ được làm tròn lên theo đơn vị lưu kho. Kiểm tra lại thực đơn sau khi lượng tồn thay đổi.
+- Tạo lại HTML từ frontend bằng npm ci, npm run build và npm run build:offline. Dùng phiên bản tạo mới thay cho XEM-NGAY.html cũ trong repo.

@@ -38,7 +38,7 @@ import Cooking from './Cooking'
 import './style.css'
 import './workspace.css'
 
-const offline = localAI || location.protocol === 'file:'
+const offline = localAI || location.protocol === 'file:' || !!window.kitchenImages
 const scrollTo = (el: Element | null) =>
   el?.scrollIntoView({
     behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
@@ -690,10 +690,21 @@ function Kitchen() {
         <span>
           SmartKitchen · {localAI ? 'AI trên thiết bị' : local ? 'Bản cục bộ' : 'Bếp nhà'}
         </span>
+        {localAI && <a href="/SmartKitchen-offline.html" download>Tải bản ngoại tuyến · nhập tay</a>}
         <button onClick={home}>Về đầu trang ↑</button>
       </footer>
       {current && (
         <Cooking
+          localStock={offline ? {lots: fridgeStore.lots, save: next => {
+            if (!saveLocal(next)) return false
+            if (planned) {
+              selectMeal({...planned, cooked:true})
+              setMenu(m => m?.result ? {...m, stale:true, result:{...m.result,
+                meals:m.result.meals.map(meal => meal.date === planned.date && meal.dish === planned.dish
+                  ? {...meal,cooked:true} : meal)}} : m)
+            }
+            return true
+          }} : undefined}
           dish={current}
           people={people}
           setPeople={setPeople}

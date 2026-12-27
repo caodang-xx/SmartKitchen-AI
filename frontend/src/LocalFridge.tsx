@@ -1,3 +1,4 @@
+import { StockBackup } from './StockBackup'
 import { useState } from 'react'
 import { todayVN, type Lot } from './api'
 import { unit } from './planner'
@@ -49,6 +50,7 @@ export function LocalFridge({ingredients,lots,warning,save,apply,scan}:{
   return <div className="local-fridge">
     <p>Chỉ lưu trên trình duyệt này. Thêm riêng từng lần mua để theo dõi hạn dùng.</p>
     {warning && <p role="alert">{warning}</p>}
+    <StockBackup lots={lots} ingredients={ingredients} save={next=>{if(!save(next)) return false; edit(undefined);confirm(undefined);return true}}/>
     <form key={draft?.id??'new'} onSubmit={e=>{
       e.preventDefault()
       const data=new FormData(e.currentTarget)

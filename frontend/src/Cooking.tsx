@@ -1,3 +1,4 @@
+import LocalReceipt, { type LocalStock } from './LocalReceipt'
 import { DishArt } from './DishArt'
 import { gapLabel, money, type assess } from './planner'
 import { instructions } from './cooking/compiler'
@@ -9,6 +10,7 @@ import Guide from './cooking/Guide'
 import { photo, type Dish } from './catalog'
 
 type Props = {
+  localStock?: LocalStock
   account: string
   planned?: Meal
   refresh: () => Promise<void>
@@ -27,6 +29,7 @@ export default function Cooking({
   setPeople,
   plan,
   add,
+  localStock,
   account,
   planned,
   refresh,
@@ -63,7 +66,7 @@ export default function Cooking({
         if (event.target === dialog.current) close()
       }}
     >
-      {receipt ? (
+      {receipt && localStock ? <LocalReceipt stock={localStock} dish={dish.name} plan={plan} close={close}/> : receipt ? (
         <Receipt
           confirmation={planned?.confirmation}
           dish={dish.name}
@@ -73,7 +76,7 @@ export default function Cooking({
         />
       ) : step >= 0 ? (
         <Guide
-          finish={account && !planned?.cooked ? () => confirm(true) : undefined}
+          finish={(account || localStock) && !planned?.cooked ? () => { confirm(true); dialog.current?.scrollTo(0,0) } : undefined}
           index={step}
           move={move}
           people={people}
