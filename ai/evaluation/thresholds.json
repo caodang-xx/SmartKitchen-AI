@@ -1,0 +1,67 @@
+{
+  "folds": [
+    {
+      "fold": 0,
+      "images": 29,
+      "threshold": 0.35
+    },
+    {
+      "fold": 1,
+      "images": 25,
+      "threshold": 0.35
+    },
+    {
+      "fold": 2,
+      "images": 579,
+      "threshold": 0.7
+    },
+    {
+      "fold": 3,
+      "images": 25,
+      "threshold": 0.35
+    },
+    {
+      "fold": 4,
+      "images": 26,
+      "threshold": 0.35
+    }
+  ],
+  "baseline": {
+    "tp": 434,
+    "fp": 90,
+    "fn": 381,
+    "precision": 0.8282,
+    "recall": 0.5325,
+    "f1": 0.6482
+  },
+  "held_out": {
+    "tp": 275,
+    "fp": 25,
+    "fn": 540,
+    "precision": 0.9167,
+    "recall": 0.3374,
+    "f1": 0.4933
+  },
+  "classes": [
+    "Trứng",
+    "Cà chua",
+    "Cà rốt",
+    "Khoai tây",
+    "Hành tây",
+    "Tỏi",
+    "Dưa chuột",
+    "Bắp cải",
+    "Chanh",
+    "Thịt bò",
+    "Tôm",
+    "Cà tím",
+    "Đậu cô ve",
+    "Nấm",
+    "Bông cải xanh",
+    "Súp lơ trắng",
+    "Gừng"
+  ],
+  "images": 684,
+  "sha256": "6e0cde9514cacdf417b9f5e65016ea4c861c78ce9f092d3b2fa57f80bb916a75",
+  "manifest": "f9c493585b1e9aa08e845d9e7c3fda1cc0693fcd21a1e39dbf0e85f9b8a100fb"
+}

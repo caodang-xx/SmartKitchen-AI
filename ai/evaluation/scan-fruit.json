@@ -1,0 +1,89 @@
+{
+  "model": "fruit",
+  "sha256": "499ccee2169731363de26146d9989942c27f3849f64509e0b5190cbd1c679c19",
+  "manifest": "f9c493585b1e9aa08e845d9e7c3fda1cc0693fcd21a1e39dbf0e85f9b8a100fb",
+  "images": 684,
+  "threshold": 0.25,
+  "micro": {
+    "tp": 219,
+    "fp": 142,
+    "fn": 335,
+    "precision": 0.6066,
+    "recall": 0.3953,
+    "f1": 0.4787
+  },
+  "classes": {
+    "Bắp cải": {
+      "tp": 45,
+      "fp": 3,
+      "fn": 22,
+      "precision": 0.9375,
+      "recall": 0.6716,
+      "f1": 0.7826
+    },
+    "Cà chua": {
+      "tp": 35,
+      "fp": 10,
+      "fn": 64,
+      "precision": 0.7778,
+      "recall": 0.3535,
+      "f1": 0.4861
+    },
+    "Cà rốt": {
+      "tp": 6,
+      "fp": 1,
+      "fn": 91,
+      "precision": 0.8571,
+      "recall": 0.0619,
+      "f1": 0.1154
+    },
+    "Cà tím": {
+      "tp": 42,
+      "fp": 2,
+      "fn": 51,
+      "precision": 0.9545,
+      "recall": 0.4516,
+      "f1": 0.6131
+    },
+    "Dưa chuột": {
+      "tp": 61,
+      "fp": 28,
+      "fn": 31,
+      "precision": 0.6854,
+      "recall": 0.663,
+      "f1": 0.674
+    },
+    "Gừng": {
+      "tp": 16,
+      "fp": 3,
+      "fn": 76,
+      "precision": 0.8421,
+      "recall": 0.1739,
+      "f1": 0.2883
+    },
+    "Hành tây": {
+      "tp": 7,
+      "fp": 13,
+      "fn": 0,
+      "precision": 0.35,
+      "recall": 1.0,
+      "f1": 0.5185
+    },
+    "Khoai tây": {
+      "tp": 5,
+      "fp": 76,
+      "fn": 0,
+      "precision": 0.0617,
+      "recall": 1.0,
+      "f1": 0.1163
+    },
+    "Súp lơ trắng": {
+      "tp": 2,
+      "fp": 6,
+      "fn": 0,
+      "precision": 0.25,
+      "recall": 1.0,
+      "f1": 0.4
+    }
+  }
+}
