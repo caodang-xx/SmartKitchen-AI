@@ -212,7 +212,13 @@ Các API sau dùng cookie đăng nhập và X-Kitchen: 1.
 
 [Bản web SmartKitchen AI Kaodang](https://smartkitchen-ai-kaodang.kao-dang-7986.chatgpt.site) dùng chế độ khách, không cần tài khoản hay dịch vụ AI tính phí. Chọn Quét nguyên liệu, tải ảnh hoặc chụp rồi nhấn Nhận diện. Ảnh được xử lý trong Web Worker trên máy. Lần đầu tải khoảng 30 MB, nên dùng Wi-Fi. Thiết bị cần hỗ trợ WebAssembly SIMD và OffscreenCanvas. Nếu chạy lỗi, nhập tay. Không có cơ chế gửi ảnh dự phòng.
 
-Mô hình v3 có 30 lớp, còn bộ công thức hiện có 100 món và chỉ dùng một phần các lớp đó. Mỗi lớp lấy điểm cao nhất trong các dự đoán đứng đầu có điểm từ 0,25. Không dùng số khung để tính lượng. Sửa tên hoặc bỏ gợi ý sai và nhập lượng trước khi tìm món. Việc lưu tham số lớn dưới dạng float16 có thể làm thay đổi kết quả. Chưa đo lại mAP của bản ONNX.
+V5.1 cho chọn V3 mặc định (30 loại) hoặc V5A (39 loại). Mỗi lượt chỉ tải mô hình đã chọn. Số trên khung ứng với dòng nguyên liệu. Kiểm tra lại số vật nhìn thấy, nhất là khi bị che. Chỉ trứng được điền sẵn số quả, người dùng chỉnh trước khi tìm món trong kho 100 công thức.
+
+Trên 684 ảnh val gốc public-v2, so 17 loại chung với công thức tại ngưỡng 0,25, F1 micro nhận diện sự có mặt tăng từ 64,82% lên 68,63%. Xem ai/evaluation/browser51.json. Dùng ONNX Runtime CPU với Pillow trước lọc khung, chưa đo mAP hoặc độ chính xác đếm. Có 544 ảnh cùng nhóm tủ lạnh nên cần kiểm tra thêm ở bếp Việt.
+
+### Chuẩn bị dữ liệu V6
+
+Trong ai chạy python build_v4.py rồi python prepare_v6.py với 4 ZIP nguồn trong work/downloads. Script yêu cầu đường dẫn work/v6-review chưa tồn tại để tránh ghi đè. Đối chiếu report.json với ai/v6-review-report.json. Xem manifest.json cho ảnh mới và patches.json cho nhãn bổ sung của ảnh train cũ. Tệp patches chứa cả nhãn cũ, không nối thêm lần nữa. Chưa dùng để train. Cần duyệt từng ảnh, phân biệt thịt sống với món chín, kiểm tra thiếu nhãn và quyền sử dụng, đặc biệt 2.zip theo V3.md. Không phát hành ảnh nguồn.
 
 ### Dựng bản tĩnh từ thư mục gốc với Bash
 
@@ -220,10 +226,11 @@ Cần Python 3.12, PyTorch CPU, thư viện backend/requirements-photo.txt và o
 
 ```bash
 python ai/browser_export.py /tmp/ingredient-v3.onnx
+python ai/browser_export.py /tmp/ingredient-v5a.onnx ai/work/v5a.pt
 npm install --prefix /tmp/ort onnxruntime-web@1.22.0
 cd frontend
 npm ci
-bash browser-build.sh /tmp/ingredient-v3.onnx /tmp/ort/node_modules/onnxruntime-web
+bash browser-build.sh /tmp/ingredient-v3.onnx /tmp/ort/node_modules/onnxruntime-web /tmp/ingredient-v5a.onnx
 ```
 
 Phục vụ dist qua HTTPS tại gốc tên miền, kèm giấy phép ONNX Runtime, Ultralytics và phông chữ. Mô hình ONNX có thể tải xuống từ website, không đưa best.pt hay dữ liệu riêng vào dist. Bản npm run build mặc định vẫn dùng FastAPI. Bản HTML mở nhanh dùng nhập tay.

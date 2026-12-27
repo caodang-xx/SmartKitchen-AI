@@ -1,4 +1,4 @@
-import {names_by_id} from '../../ai/v3-validation.json'
+import {classNames, type Hit, type Version} from './browserAI'
 import { localAI, detectLocal } from './browserAI'
 import { useEffect, useRef, useState } from 'react'
 import {
@@ -18,8 +18,8 @@ import { aliases, normalize } from './catalog'
 import { unit } from './planner'
 
 const offline = location.protocol === 'file:'
-type Suggestion = { name: string; top_confidence: number; unit_hint: string | null }
-type Entry = Lot & { key: string; confidence?: number }
+type Suggestion = { name: string; top_confidence: number; unit_hint: string | null; boxes?: Hit[] }
+type Entry = Lot & { key: string; confidence?: number; boxes?: Hit[] }
 function entry(name = '', hint?: string | null, confidence?: number): Entry {
   return { name, unit: hint || unit(name), amount: 0, expiry: null, key: requestId(), confidence }
 }
@@ -54,6 +54,9 @@ export default function Camera({
   saved: (lots: Lot[]) => void
   ingredients: string[]
 }) {
+  const [version,setVersion]=useState<Version>('v3')
+  const names_by_id=classNames(version)
+  const [size,setSize]=useState([1,1])
   const [blob, setBlob] = useState<Blob>()
   const [url, setUrl] = useState('')
   const [rows, setRows] = useState<Entry[]>([])
@@ -183,7 +186,7 @@ export default function Camera({
     try {
       const result = localAI
         ? await detectLocal(
-            blob,
+            version, blob,
             AbortSignal.any([lifetime.current.signal, AbortSignal.timeout(120000)]),
             setBusy,
           )
@@ -198,7 +201,11 @@ export default function Camera({
         warn('Chưa nhận ra nguyên liệu. Thử chụp gần hơn hoặc nhập tay.')
         return
       }
-      edit(list.map((s) => entry(s.name, s.unit_hint, s.top_confidence)))
+      edit(list.map(s=>({
+        ...entry(s.name,s.unit_hint,s.top_confidence),
+        boxes:s.boxes,
+        amount:s.name==='Trứng' && s.boxes ? s.boxes.length : 0,
+      })))
     } catch (e) {
       warn(e instanceof DOMException ? 'Quá thời gian chờ. Hãy thử lại hoặc nhập tay.' : message(e))
     } finally {
@@ -256,6 +263,14 @@ export default function Camera({
       locked={busy === 'Đang lưu…'}
     >
       <div className="scan-body">
+        {localAI && !editing && <fieldset disabled={!!busy} className="model-pick">
+          <legend>Chọn bộ nhận diện</legend>
+          {(['v3','v5a'] as const).map(id=><button key={id} type="button"
+            aria-pressed={version===id} onClick={()=>{setVersion(id);warn('')}}>
+            {id==='v3'?'V3 · 30 loại':'V5A · 39 loại'}
+            <small>{id==='v3'?'Mặc định':'Thử nghiệm'}</small>
+          </button>)}
+        </fieldset>}
         <div
           className={
             'viewfinder ' +
@@ -264,7 +279,21 @@ export default function Camera({
           }
         >
           <video ref={video} muted playsInline hidden={!live} />
-          {url && <img src={url} alt="Ảnh nguyên liệu vừa chọn" />}
+          {url && <img src={url} alt="Ảnh nguyên liệu vừa chọn"
+            onLoad={e=>setSize([e.currentTarget.naturalWidth,e.currentTarget.naturalHeight])}/>}
+          {url && editing && <svg className="scan-overlay" aria-hidden="true" viewBox={'0 0 '+size.join(' ')}>
+            {rows.map((r,i)=>r.boxes?.map((b,j)=>{
+              const x=b.x1*size[0], y=b.y1*size[1], scale=Math.max(...size)/26
+              return <g key={r.key+'-'+j}>
+                <rect x={x} y={y} width={(b.x2-b.x1)*size[0]} height={(b.y2-b.y1)*size[1]}
+                  stroke="#bfff8e" fill="#bfff8e12" strokeWidth="2" vectorEffect="non-scaling-stroke"/>
+                <g transform={`translate(${Math.min(x,size[0]-scale*1.6)} ${Math.min(y,size[1]-scale*1.45)}) scale(${scale})`}>
+                  <rect width="1.6" height="1.45" rx=".25" fill="#123f30"/>
+                  <text x=".8" y="1.09" fontSize="1" fontWeight="bold" textAnchor="middle" fill="white">{i+1}</text>
+                </g>
+              </g>
+            }))}
+          </svg>}
           {!live && !blob && (
             <div className="lens-empty">
               <ScanLine size={46} strokeWidth={1.5} />
@@ -382,6 +411,7 @@ export default function Camera({
               </button>
             </div>
             <p className="fine">
+               {localAI && rows.some(r=>r.boxes) && <strong>{version==='v3'?'V3':'V5A'} · Số trên ảnh ứng với dòng bên dưới. Kiểm tra số đếm, nhất là khi vật bị che. </strong>}
               Sửa tên, bỏ gợi ý sai và nhập lượng thực tế.{' '}
               {account || localAI || offline ? 'Hạn dùng có thể để trống.' : 'Bản khách chỉ dùng lượng cho lần tìm này.'}
             </p>
@@ -393,6 +423,7 @@ export default function Camera({
             <fieldset disabled={!!busy}>
               {rows.map((r, i) => (
                 <div className="ingredient-line" key={r.key}>
+                  {r.boxes && <div className="box-count"><b>{i+1}</b> {r.boxes.length} khung nhận diện{r.name==='Trứng'?' · Kiểm tra số quả':' · Nhập khối lượng bên dưới'}</div>}
                   <div className="row">
                     <input
                       aria-label={'Nguyên liệu ' + (i + 1)}
@@ -404,6 +435,7 @@ export default function Camera({
                       onChange={(e) =>
                         patch(r.key, {
                           name: e.target.value,
+                          amount: 0,
                           unit: unit(canonical(e.target.value)),
                           confidence: undefined,
                         })

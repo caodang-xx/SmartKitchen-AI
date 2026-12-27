@@ -259,3 +259,7 @@ Tuần 4 · feat/auth-inventory dựa trên feat/foundation. Đã build frontend
 
 ### 27/12/2026 · feat/recipe-ai-eval
 - V5A đã hoàn tất 8 vòng Colab Free. Xem ai/SCAN.md và ai/evaluation cho kết quả trên hai tập val, đối chứng YOLO11m và thử ngưỡng. 27 kiểm thử AI đạt. Không chạy lại khi đã có kết quả, giữ v3 trên web. Chưa thêm lớp mới hoặc chấm test.
+
+### 27/12/2026 · feat/scan-v51-v6
+- Web v5.1 đã phát hành, V3 mặc định và V5A tùy chọn. Đã kiểm tra SHA cả hai ONNX công khai, thử ảnh 3 trứng trên Chrome bản xem trước, đạt 20 bài frontend và 30 bài AI.
+- V6 có 207 ảnh mới và 96 ảnh train cần duyệt nhãn bổ sung. Chưa duyệt, chưa train. Xem ai/v6-review-report.json và README.md.
