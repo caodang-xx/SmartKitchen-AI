@@ -1,9 +1,13 @@
+import expanded from '../../ai/v5-names.json'
+export type Version = 'v3' | 'v5a'
+export type Hit = {id:number;score:number;x1:number;y1:number;x2:number;y2:number}
+export const classNames = (version:Version) => version==='v5a' ? expanded : names_by_id
 import { names_by_id } from '../../ai/v3-validation.json'
 export const localAI = import.meta.env.VITE_BROWSER_AI === '1'
 
-function background(blob: Blob, signal: AbortSignal, ready: () => void) {
-  return new Promise<number[]>((resolve, reject) => {
-    const worker = new Worker('/detect-worker.js?v=3.1', { type: 'module' })
+function background(version:Version, blob: Blob, signal: AbortSignal, ready: () => void) {
+  return new Promise<Hit[]>((resolve, reject) => {
+    const worker = new Worker('/scan-worker51.js', { type: 'module' })
     const stop = () => {
       worker.terminate()
       signal.removeEventListener('abort', fail)
@@ -17,30 +21,31 @@ function background(blob: Blob, signal: AbortSignal, ready: () => void) {
     worker.onmessage = ({ data }) => {
       if (data.ready) return ready()
       stop()
-      if (data.scores) resolve(data.scores)
+      if (data.hits) resolve(data.hits)
       else reject(Error(data.error))
     }
-    worker.postMessage(blob)
+    worker.postMessage({blob,version})
   })
 }
 export async function detectLocal(
+  version:Version,
   blob: Blob,
   signal: AbortSignal,
   progress: (text: string) => void,
 ) {
   const ready = () => progress('Đang nhận diện trên thiết bị…')
   progress('Đang mở AI trên thiết bị…')
-  let scores: number[]
+  let hits: Hit[]
   try {
-    scores = await background(blob, signal, ready)
+    hits = await background(version,blob, signal, ready)
   } catch {
     if (signal.aborted)
       throw Error('Hết thời gian tải AI. Hãy thử lại khi mạng ổn định.')
     progress('Đang thử chế độ tương thích…')
     try {
-      const path = '/inference-v3.js'
+      const path = '/scan51.js'
       const { infer } = await import(/* @vite-ignore */ path)
-      scores = await infer(blob, ready, signal)
+      hits = await infer(blob, ready, signal, version)
     } catch (e) {
       const errors: Record<string, string> = {
         download:
@@ -56,14 +61,12 @@ export async function detectLocal(
       )
     }
   }
+  const names=classNames(version)
   return {
-    suggestions: names_by_id
-      .map((name, i) => ({
-        name,
-        top_confidence: Number(scores[i]),
-        unit_hint: name === 'Trứng' ? 'quả' : 'g',
-      }))
-      .filter((s) => s.top_confidence >= 0.25)
-      .sort((a, b) => b.top_confidence - a.top_confidence),
+    suggestions: [...new Set(hits.map(h=>h.id))].map(id=>{
+      const boxes=hits.filter(h=>h.id===id)
+      return {name:names[id],top_confidence:boxes[0].score,boxes,
+        unit_hint:names[id]==='Trứng'?'quả':'g'}
+    })
   }
 }

@@ -672,3 +672,13 @@ html:has(dialog[open]) {
   font-size: 12px;
   margin-top: 6px;
 }
+.model-pick {display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;background:#eef3ea;border:0;border-radius:16px;margin:0 0 12px}
+.model-pick legend {position:absolute;clip-path:inset(100%)}
+.model-pick button {border-radius:12px;padding:9px 4px;color:#244d39;font-size:15px;font-weight:700}
+.model-pick button[aria-pressed=true] {background:#174f3d;color:white}
+.model-pick button small {display:block;font-size:12px;color:inherit;font-weight:400}
+.scan-overlay {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.scan-body:has(.scan-overlay) .viewfinder {height:clamp(190px,33dvh,330px)}
+.scan-body:has(.scan-overlay) .corners {display:none}
+.box-count {display:flex;align-items:center;gap:7px;color:#23523f;font-size:13px;margin-bottom:7px}
+.box-count b {padding:2px 8px;border-radius:6px;color:white;background:#123f30}
