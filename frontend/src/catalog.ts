@@ -1,6 +1,10 @@
 import sample from './dishes.json'
 export type Dish = (typeof sample)[number]
 export const aliases: Record<string, string> = {
+  'Mướp đắng': 'khổ qua',
+  'Đậu cô ve': 'đậu que',
+  'Bông cải xanh': 'súp lơ xanh',
+  'Súp lơ trắng': 'bông cải trắng',
   'Thịt lợn': 'thịt heo',
   'Đậu phụ': 'đậu hũ',
   'Hành lá': 'hành hoa',

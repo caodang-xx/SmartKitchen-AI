@@ -2,6 +2,7 @@ import type { Dish } from './catalog'
 import { assess, fits, type Stock } from './planner.ts'
 
 export type Settings = {
+  prioritize_expiry?: boolean
   days: number
   people: number
   max_minutes: number
@@ -21,6 +22,7 @@ export type Meal = {
   cooked?: boolean
 }
 export type Schedule = {
+  expiring_unused?: {lot_id:number; name:string;unit:string;remaining:number;expiry:string}[]
   meals: Meal[]
   shopping: Purchase[]
   estimated_vnd: number | null

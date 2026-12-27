@@ -193,6 +193,23 @@ function Pieces({ food, action }: { food: Food[]; action: string }) {
   )
 }
 export function Stove({ shot: { motion, food } }: { shot: Shot }) {
+  if (motion==='stuff') return <g transform="translate(326 200)">
+    <rect x="-185" y="-38" width="370" height="108" rx="26" fill="#ce8748" stroke="#723a29" strokeWidth="5"/>
+    {[-100,0,100].map((x,i)=><g key={x} transform={`translate(${x} 8)`}>
+      <g transform="scale(1.85)"><Ingredient kind={food[0]}/></g>
+      <g className="fill-food" style={{animationDelay:i*.32+'s'}}><Ingredient kind={food[1]}/></g>
+    </g>)}
+  </g>
+  if (motion==='steam'||motion==='roast') return <g>
+    <Burner/>
+    <rect x="192" y="161" width="268" height="56" rx="18" fill="#b0492c" stroke="#573527" strokeWidth="4"/>
+    <ellipse cx="326" cy="161" rx="136" ry="39" fill="#393e3b" stroke="#f5b65d" strokeWidth="6"/>
+    {[-70,0,70].map((x,i)=><g key={x} transform={`translate(${326+x} 153)`}>
+      <g className={motion==='roast'?'turn-food':''}><Ingredient whole kind={food[i%food.length]}/></g>
+    </g>)}
+    {motion==='steam' && <path d="M188 155Q201 53 326 53T464 155Q326 207 188 155" fill="#c4f4fa" fillOpacity=".32" stroke="#385354" strokeWidth="5"/>}
+    <Steam/>
+  </g>
   const serving = motion === 'serve' || motion === 'serveSoup'
   const soup = motion.endsWith('Soup') || motion === 'boil' || motion === 'water'
   const pour = ['egg', 'eggSoup', 'water', 'sauce'].includes(motion)

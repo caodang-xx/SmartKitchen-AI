@@ -306,5 +306,519 @@
     ],
     "steps": "Sơ chế nấm, thái đậu thành khối và cắt hành lá. Nấu chín nấm trong nước sôi, cho đậu vào đun nóng đều, nêm muối và rắc hành.",
     "servings": 2
+  },
+  {
+    "name": "Canh bầu nấu tôm",
+    "time": 20,
+    "items": [
+      "Bầu",
+      "Tôm",
+      "Hành lá"
+    ],
+    "steps": "Gọt bầu, bỏ ruột già rồi thái sợi. Bóc vỏ tôm, bỏ chỉ lưng và băm sơ. Xào tôm với đầu hành, thêm 600 ml nước và đun sôi. Cho bầu vào nấu đến khi vừa trong và tôm chín hẳn, nêm muối rồi rắc hành lá.",
+    "amounts": [
+      350,
+      120,
+      10
+    ],
+    "servings": 2
+  },
+  {
+    "name": "Bầu xào trứng",
+    "time": 15,
+    "items": [
+      "Bầu",
+      "Trứng",
+      "Tỏi"
+    ],
+    "steps": "Gọt bầu, bỏ ruột, thái mỏng và đánh tan trứng. Phi tỏi băm trong ít dầu rồi xào bầu với chút muối. Khi bầu vừa mềm, đổ trứng vào và đảo đến khi trứng chín hẳn.",
+    "amounts": [
+      300,
+      2,
+      6
+    ],
+    "servings": 2
+  },
+  {
+    "name": "Mướp đắng nhồi thịt",
+    "time": 45,
+    "items": [
+      "Mướp đắng",
+      "Thịt lợn",
+      "Nấm",
+      "Hành lá"
+    ],
+    "steps": "Cắt mướp đắng thành khoanh dày, bỏ hạt và ruột. Băm thịt cùng nấm và hành, trộn chút muối tiêu. Nhồi nhân vào từng khoanh mướp rồi thả vào 750 ml nước sôi. Nấu nhỏ lửa đến khi mướp mềm và nhân thịt chín kỹ tận giữa, nêm lại nước canh.",
+    "amounts": [
+      350,
+      180,
+      40,
+      10
+    ],
+    "servings": 2
+  },
+  {
+    "name": "Mướp đắng xào trứng",
+    "time": 15,
+    "items": [
+      "Mướp đắng",
+      "Trứng",
+      "Hành lá"
+    ],
+    "steps": "Bổ dọc mướp đắng, bỏ ruột và thái lát mỏng. Đánh trứng với chút nước mắm và hành cắt nhỏ. Xào mướp trên lửa vừa cho bớt cứng, thêm trứng rồi đảo đến khi chín hẳn.",
+    "amounts": [
+      220,
+      3,
+      10
+    ],
+    "servings": 2
+  },
+  {
+    "name": "Canh củ cải thịt viên",
+    "time": 30,
+    "items": [
+      "Củ cải",
+      "Thịt lợn",
+      "Hành lá",
+      "Gừng"
+    ],
+    "steps": "Gọt củ cải, cắt miếng vừa ăn và thái gừng thành sợi. Băm thịt, trộn với đầu hành băm và tiêu rồi vo viên nhỏ. Đun sôi 700 ml nước với gừng, thả thịt viên và củ cải vào. Nấu đến khi củ cải mềm và viên thịt chín kỹ, nêm muối rồi rắc hành.",
+    "amounts": [
+      300,
+      180,
+      10,
+      6
+    ],
+    "servings": 2
+  },
+  {
+    "name": "Củ cải kho thịt",
+    "time": 40,
+    "items": [
+      "Củ cải",
+      "Thịt lợn",
+      "Hành lá"
+    ],
+    "steps": "Gọt củ cải, cắt khúc và thái thịt thành miếng nhỏ. Ướp thịt với nước mắm, chút đường và đầu hành băm. Rang săn thịt, thêm củ cải cùng 200 ml nước. Kho nhỏ lửa đến khi thịt chín mềm và nước sánh, rắc hành lá.",
+    "amounts": [
+      300,
+      220,
+      10
+    ],
+    "servings": 2
+  },
+  {
+    "name": "Cà tím nướng mỡ hành",
+    "time": 30,
+    "items": [
+      "Cà tím",
+      "Hành lá",
+      "Tỏi",
+      "Chanh"
+    ],
+    "steps": "Rửa cà tím, châm vài lỗ trên vỏ và nướng ở 200°C đến khi ruột mềm. Cắt nhỏ hành, đảo nhanh trong dầu nóng rồi tắt bếp. Băm tỏi, pha với nước mắm, nước chanh, chút đường và nước lọc. Bóc vỏ cà, tách thớ rồi rưới mỡ hành và nước mắm.",
+    "amounts": [
+      400,
+      30,
+      6,
+      20
+    ],
+    "servings": 2
+  },
+  {
+    "name": "Cà tím bung đậu thịt",
+    "time": 35,
+    "items": [
+      "Cà tím",
+      "Đậu phụ",
+      "Thịt lợn",
+      "Cà chua",
+      "Hành lá"
+    ],
+    "steps": "Cắt cà tím thành khúc, bổ cà chua múi cau và thái thịt mỏng. Cắt đậu thành miếng và rán vàng hai mặt. Xào thịt với cà chua, thêm cà tím cùng 300 ml nước. Om đến khi thịt chín và cà mềm, thêm đậu, nêm mắm rồi rắc hành.",
+    "amounts": [
+      300,
+      200,
+      120,
+      150,
+      10
+    ],
+    "servings": 2
+  },
+  {
+    "name": "Đậu cô ve xào bò",
+    "time": 20,
+    "items": [
+      "Đậu cô ve",
+      "Thịt bò",
+      "Tỏi"
+    ],
+    "steps": "Tước xơ đậu, cắt khúc và luộc chín rồi để ráo. Thái bò ngang thớ, ướp với tỏi băm, chút dầu và tiêu. Xào bò trên lửa lớn đến khi chín rồi cho đậu vào đảo đều, nêm vừa ăn.",
+    "amounts": [
+      250,
+      160,
+      10
+    ],
+    "servings": 2
+  },
+  {
+    "name": "Đậu cô ve xào nấm",
+    "time": 18,
+    "items": [
+      "Đậu cô ve",
+      "Nấm",
+      "Tỏi"
+    ],
+    "steps": "Tước xơ đậu, cắt khúc, luộc chín và để ráo. Cắt nấm vừa ăn, phi thơm tỏi băm rồi xào nấm trên lửa lớn. Thêm đậu, đảo cùng chút nước tương đến khi nấm chín.",
+    "amounts": [
+      230,
+      150,
+      8
+    ],
+    "servings": 2
+  },
+  {
+    "name": "Bò xào hành tây",
+    "time": 18,
+    "items": [
+      "Thịt bò",
+      "Hành tây",
+      "Tỏi",
+      "Hành lá"
+    ],
+    "steps": "Thái bò mỏng ngang thớ, ướp với tiêu và nước tương. Bổ hành tây múi cau, cắt hành lá thành khúc. Phi tỏi, xào bò trên lửa lớn rồi thêm hành tây. Đảo đến khi bò chín và hành vừa trong, thêm hành lá.",
+    "amounts": [
+      200,
+      180,
+      8,
+      10
+    ],
+    "servings": 2
+  },
+  {
+    "name": "Bò xào rau muống",
+    "time": 20,
+    "items": [
+      "Thịt bò",
+      "Rau muống",
+      "Tỏi"
+    ],
+    "steps": "Nhặt rau muống, rửa sạch rồi cắt khúc. Thái bò mỏng và xào chín với một nửa số tỏi, trút ra đĩa. Phi phần tỏi còn lại, xào cọng rau trước rồi thêm lá. Khi rau chín, cho bò trở lại và nêm nước mắm.",
+    "amounts": [
+      160,
+      300,
+      12
+    ],
+    "servings": 2
+  },
+  {
+    "name": "Canh cải xanh nấu bò",
+    "time": 18,
+    "items": [
+      "Cải xanh",
+      "Thịt bò",
+      "Gừng"
+    ],
+    "steps": "Rửa cải và cắt khúc, tách cọng với lá. Thái bò mỏng, ướp chút mắm và gừng băm. Đun sôi 650 ml nước, cho cọng cải vào trước rồi thêm lá và thịt bò, khuấy tách các lát thịt và nấu chín.",
+    "amounts": [
+      300,
+      150,
+      10
+    ],
+    "servings": 2
+  },
+  {
+    "name": "Bông cải xanh xào tôm",
+    "time": 20,
+    "items": [
+      "Bông cải xanh",
+      "Tôm",
+      "Tỏi"
+    ],
+    "steps": "Tách bông cải thành nhánh nhỏ, rửa sạch rồi chần sơ. Bóc vỏ tôm, bỏ chỉ lưng và để ráo. Phi tỏi, xào tôm rồi cho bông cải cùng hai thìa nước vào. Đảo đến khi tôm chín hẳn và bông cải vừa mềm.",
+    "amounts": [
+      280,
+      160,
+      8
+    ],
+    "servings": 2
+  },
+  {
+    "name": "Súp lơ xào thịt lợn",
+    "time": 22,
+    "items": [
+      "Súp lơ trắng",
+      "Thịt lợn",
+      "Cà rốt",
+      "Tỏi"
+    ],
+    "steps": "Tách súp lơ thành nhánh nhỏ, thái cà rốt mỏng và chần sơ cả hai. Thái thịt thành lát, ướp với nước mắm và tiêu. Phi tỏi, xào thịt chín rồi thêm rau củ, đảo đều đến khi rau vừa mềm.",
+    "amounts": [
+      280,
+      170,
+      80,
+      8
+    ],
+    "servings": 2
+  },
+  {
+    "name": "Canh khoai tây cà rốt nấu gà",
+    "time": 35,
+    "items": [
+      "Khoai tây",
+      "Cà rốt",
+      "Thịt gà",
+      "Hành lá"
+    ],
+    "steps": "Gọt và cắt khoai tây, cà rốt thành miếng vừa ăn. Cắt gà nhỏ, xào săn với đầu hành băm. Thêm 750 ml nước, đun sôi và cho cà rốt vào trước khoai tây. Hầm đến khi gà chín kỹ và khoai mềm, nêm muối rồi rắc hành.",
+    "amounts": [
+      250,
+      120,
+      220,
+      10
+    ],
+    "servings": 2
+  },
+  {
+    "name": "Khoai tây xào cà chua",
+    "time": 22,
+    "items": [
+      "Khoai tây",
+      "Cà chua",
+      "Tỏi",
+      "Hành lá"
+    ],
+    "steps": "Gọt khoai, thái lát mỏng, rửa bớt tinh bột và để ráo. Phi tỏi rồi xào cà chua bổ múi cau cho mềm. Thêm khoai và 80 ml nước, đậy nắp om nhỏ lửa. Khi khoai chín mềm, nêm muối và đảo nhẹ với hành lá.",
+    "amounts": [
+      320,
+      180,
+      8,
+      10
+    ],
+    "servings": 2
+  },
+  {
+    "name": "Trứng hấp thịt băm",
+    "time": 25,
+    "items": [
+      "Trứng",
+      "Thịt lợn",
+      "Hành lá"
+    ],
+    "steps": "Băm nhỏ thịt và thái hành lá. Đánh trứng với 80 ml nước và chút mắm, trộn cùng thịt và hành. Đổ vào bát chịu nhiệt, hấp cách thủy đến khi trứng đông và thịt chín kỹ ở giữa.",
+    "amounts": [
+      3,
+      120,
+      10
+    ],
+    "servings": 2
+  },
+  {
+    "name": "Trứng cuộn cà rốt",
+    "time": 15,
+    "items": [
+      "Trứng",
+      "Cà rốt",
+      "Hành lá"
+    ],
+    "steps": "Băm nhỏ cà rốt và hành, xào sơ cà rốt rồi để nguội. Đánh trứng với rau củ và chút muối. Tráng một lớp trứng mỏng, cuộn sang mép chảo rồi đổ lớp tiếp theo. Cuộn hết trứng, áp chín các mặt và cắt khoanh.",
+    "amounts": [
+      3,
+      60,
+      10
+    ],
+    "servings": 2
+  },
+  {
+    "name": "Thịt kho trứng",
+    "time": 55,
+    "items": [
+      "Thịt lợn",
+      "Trứng",
+      "Tỏi"
+    ],
+    "steps": "Luộc trứng chín, để nguội rồi bóc vỏ. Cắt thịt thành miếng nhỏ, ướp với tỏi băm, nước mắm và đường. Xào săn thịt, thêm 350 ml nước và kho nhỏ lửa. Khi thịt chín mềm, cho trứng vào kho thêm 10 phút cho thấm.",
+    "amounts": [
+      260,
+      3,
+      8
+    ],
+    "servings": 2
+  },
+  {
+    "name": "Tôm rim thịt ba chỉ",
+    "time": 25,
+    "items": [
+      "Tôm",
+      "Thịt lợn",
+      "Hành lá",
+      "Tỏi"
+    ],
+    "steps": "Bóc vỏ tôm, bỏ chỉ lưng và thái thịt ba chỉ thành lát mỏng. Rang thịt cho xém cạnh rồi thêm tỏi băm. Cho tôm, nước mắm, chút đường và hai thìa nước vào. Rim đến khi thịt và tôm chín hẳn, nước sánh lại rồi rắc hành.",
+    "amounts": [
+      160,
+      150,
+      10,
+      6
+    ],
+    "servings": 2
+  },
+  {
+    "name": "Canh rau muống nấu tôm",
+    "time": 18,
+    "items": [
+      "Rau muống",
+      "Tôm",
+      "Hành lá"
+    ],
+    "steps": "Nhặt rau muống, rửa sạch và cắt khúc ngắn. Bóc vỏ tôm, bỏ chỉ lưng, giã sơ và xào với đầu hành. Đổ 650 ml nước vào đun sôi, thêm cọng rồi đến lá rau. Nấu đến khi rau và tôm chín, nêm vừa ăn.",
+    "amounts": [
+      280,
+      120,
+      8
+    ],
+    "servings": 2
+  },
+  {
+    "name": "Gà kho tiêu",
+    "time": 35,
+    "items": [
+      "Thịt gà",
+      "Tỏi",
+      "Hành lá"
+    ],
+    "steps": "Cắt thịt gà thành miếng nhỏ, ướp với tiêu xay, tỏi băm, mắm và chút đường. Xào gà săn lại rồi thêm 150 ml nước. Kho nhỏ lửa đến khi gà chín kỹ và nước kho sánh lại, rắc hành cùng tiêu.",
+    "amounts": [
+      300,
+      10,
+      12
+    ],
+    "servings": 2
+  },
+  {
+    "name": "Gà hấp gừng hành",
+    "time": 30,
+    "items": [
+      "Thịt gà",
+      "Gừng",
+      "Hành lá"
+    ],
+    "steps": "Thái gừng sợi, cắt hành lá thành khúc và cắt gà thành miếng đều nhau. Ướp gà với muối và một nửa số gừng. Xếp gà lên lớp hành trong đĩa chịu nhiệt, phủ phần gừng còn lại rồi hấp đến khi thịt chín kỹ cả phần dày nhất.",
+    "amounts": [
+      300,
+      20,
+      40
+    ],
+    "servings": 2
+  },
+  {
+    "name": "Đậu phụ hấp nấm",
+    "time": 20,
+    "items": [
+      "Đậu phụ",
+      "Nấm",
+      "Hành lá",
+      "Gừng"
+    ],
+    "steps": "Cắt đậu thành lát dày và xếp vào đĩa sâu lòng. Thái nấm và gừng thành sợi, trộn cùng chút nước tương. Phủ nấm lên đậu, hấp đến khi nấm chín rồi rắc hành lá và hấp thêm một phút.",
+    "amounts": [
+      300,
+      140,
+      10,
+      8
+    ],
+    "servings": 2
+  },
+  {
+    "name": "Đậu phụ nhồi thịt sốt cà",
+    "time": 35,
+    "items": [
+      "Đậu phụ",
+      "Thịt lợn",
+      "Cà chua",
+      "Hành lá"
+    ],
+    "steps": "Cắt đậu thành miếng lớn, rán vàng rồi để nguội và rạch một đường ở giữa. Băm thịt với hành, trộn tiêu và nhồi vào đậu. Xào cà chua thái nhỏ đến khi mềm, thêm 150 ml nước. Cho đậu vào sốt, đậy nắp om đến khi nhân thịt chín kỹ.",
+    "amounts": [
+      300,
+      140,
+      200,
+      12
+    ],
+    "servings": 2
+  },
+  {
+    "name": "Canh bí đỏ đậu phụ",
+    "time": 22,
+    "items": [
+      "Bí đỏ",
+      "Đậu phụ",
+      "Nấm",
+      "Hành lá"
+    ],
+    "steps": "Gọt bí đỏ, bỏ hạt và cắt miếng nhỏ. Đun 600 ml nước với bí đến khi bí gần mềm. Thêm nấm đã cắt và đậu phụ thái vuông, nấu đến khi nấm chín rồi nêm muối và thêm hành.",
+    "amounts": [
+      300,
+      200,
+      100,
+      8
+    ],
+    "servings": 2
+  },
+  {
+    "name": "Bắp cải cuộn thịt hấp",
+    "time": 35,
+    "items": [
+      "Bắp cải",
+      "Thịt lợn",
+      "Nấm",
+      "Hành lá"
+    ],
+    "steps": "Tách lá bắp cải, rửa sạch, gọt mỏng gân rồi chần lá cùng hành cho mềm. Băm thịt và nấm, trộn với chút mắm tiêu. Chia nhân vào từng lá, gấp hai mép, cuộn chặt và buộc bằng hành. Hấp cách thủy đến khi nhân thịt chín kỹ tận giữa.",
+    "amounts": [
+      300,
+      180,
+      60,
+      20
+    ],
+    "servings": 2
+  },
+  {
+    "name": "Cháo tôm bí đỏ",
+    "time": 25,
+    "items": [
+      "Cơm",
+      "Tôm",
+      "Bí đỏ",
+      "Hành lá"
+    ],
+    "steps": "Gọt bí, thái hạt lựu rồi nấu với cơm và 750 ml nước. Khuấy đều, nghiền nhẹ bí khi mềm. Bóc vỏ tôm, bỏ chỉ lưng, băm sơ rồi cho vào cháo. Nấu đến khi tôm chín hẳn, nêm nước mắm và rắc hành.",
+    "amounts": [
+      220,
+      130,
+      180,
+      10
+    ],
+    "servings": 2
+  },
+  {
+    "name": "Cơm rang tôm trứng",
+    "time": 20,
+    "items": [
+      "Cơm",
+      "Tôm",
+      "Trứng",
+      "Hành lá",
+      "Cà rốt"
+    ],
+    "steps": "Bóc vỏ tôm, bỏ chỉ lưng, thái cà rốt hạt lựu và đánh tan trứng. Xào tôm chín với cà rốt rồi trút ra đĩa. Đảo trứng trong chảo, thêm cơm và rang cho nóng đều. Cho tôm và cà rốt trở lại, nêm mắm và thêm hành lá.",
+    "amounts": [
+      350,
+      130,
+      2,
+      15,
+      60
+    ],
+    "servings": 2
   }
 ]

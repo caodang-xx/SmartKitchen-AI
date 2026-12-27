@@ -245,3 +245,8 @@ Tuần 4 · feat/auth-inventory dựa trên feat/foundation. Đã build frontend
 
 ### feat/expiry-planning
 - API thực đơn có tùy chọn prioritize_expiry và danh sách expiring_unused. Ưu tiên chi phí trước hạn dùng, rồi sở thích. Đạt 20 kiểm thử backend SQLite. Chưa kiểm tra PostgreSQL hoặc nối lên giao diện web.
+
+### 27/12/2026 · Kho món Việt
+
+- Nhánh feat/vietnamese-recipes kế thừa feat/expiry-planning. Có 50 món, 27 nguyên liệu chính, 109 bước mới kèm chỉ dẫn hình động. Tìm theo tên vùng miền, xem chi tiêu 7 ngày trong Đi chợ. Ưu tiên hạn dùng cần backend và tài khoản.
+- Đã kiểm tra 22 bài Python, 13 bài Node, build với VITE_BROWSER_AI=1. Trên Chrome thử tìm kho qua và mở bước nhồi nhân. Chưa thử camera điện thoại thật hoặc đồng bộ PostgreSQL trong đợt này. Giữ nguyên AI v3.
