@@ -268,3 +268,4 @@ Tuần 4 · feat/auth-inventory dựa trên feat/foundation. Đã build frontend
 - Compare-v6.ipynb chỉ đánh giá khi đã có summary.json. Đo chênh lệch điểm phần trăm trên 1095 ảnh val chung. Chưa có kết quả V6 được xác minh.
 - feat/expiry-shopping · Web khách ưu tiên lô sắp hết hạn trong lịch khi cùng chi phí và sao chép các mục chưa mua. 21 kiểm thử frontend đạt, VITE_BROWSER_AI=1 npm run build thành công.
 - feat/local-cook-backup · Trừ kho khách sau xác nhận, sao lưu và khôi phục tủ, bản ngoại tuyến, đo CPU, kiểm tra sở thích, báo cáo và trình chiếu trong docs. 26 frontend, 22 backend và 32 AI đạt. Chrome đã kiểm tra luồng thiếu kho. Chưa xác nhận điện thoại, video demo mới, khảo sát người thật hoặc kết quả V6.
+- feat/kaggle-v6 · SmartKitchen-Kaggle-V6.ipynb dùng Input riêng tư, kiểm SHA V5A, xuất ZIP. Đã kiểm tra cú pháp và 32 bài AI cục bộ, chưa xác nhận GPU Kaggle.
