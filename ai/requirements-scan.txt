@@ -1,0 +1,4 @@
+-r requirements-public.txt
+numpy==2.3.5
+onnxruntime==1.32.0
+ultralytics==8.4.259
