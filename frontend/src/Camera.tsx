@@ -226,6 +226,10 @@ export default function Camera({
       warn('Điền tên cho từng nguyên liệu.')
       return
     }
+    if (!account && (offline || localAI) && items.some(i=>!ingredients.includes(i.name) || i.unit!==unit(i.name))) {
+      warn('Chọn nguyên liệu trong danh sách và dùng đơn vị g, riêng trứng dùng quả.')
+      return
+    }
     if (!account && !items.some((i) => ingredients.includes(i.name))) {
       warn('Hãy chọn tên nguyên liệu trong danh sách gợi ý của bếp.')
       return
@@ -379,7 +383,7 @@ export default function Camera({
             </div>
             <p className="fine">
               Sửa tên, bỏ gợi ý sai và nhập lượng thực tế.{' '}
-              {account ? 'Hạn dùng có thể để trống.' : 'Bản khách chỉ dùng lượng cho lần tìm này.'}
+              {account || localAI || offline ? 'Hạn dùng có thể để trống.' : 'Bản khách chỉ dùng lượng cho lần tìm này.'}
             </p>
             <datalist id="scan-names">
               {ingredients.map((n) => (
@@ -426,7 +430,7 @@ export default function Camera({
                   )}
                   {localAI && r.name && !ingredients.includes(canonical(r.name)) && (
                     <p className="double-check">
-                      Chưa có công thức cho loại này. Khi tìm món sẽ bỏ qua.
+                      Chưa có công thức cho loại này. Hãy đổi hoặc xóa trước khi lưu.
                     </p>
                   )}
                   <div className="amount-row">
@@ -454,7 +458,7 @@ export default function Camera({
                         ))}
                       </select>
                     </label>
-                    {account && (
+                    {(account || localAI || offline) && (
                       <label>
                         Hạn dùng
                         <input
@@ -484,7 +488,7 @@ export default function Camera({
               {error && <p role="alert">{error}</p>}
               <button className="solid full">
                 <Check />
-                {account ? 'Xác nhận thêm vào tủ' : 'Tìm món từ nguyên liệu'}
+                {account || localAI || offline ? 'Xác nhận thêm vào tủ' : 'Tìm món từ nguyên liệu'}
               </button>
             </fieldset>
           </form>

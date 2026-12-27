@@ -1,3 +1,4 @@
+import { LocalFridge, useLocalLots } from './LocalFridge'
 import { Expenses } from './Expenses'
 import { DishArt } from './DishArt'
 import { localAI } from './browserAI'
@@ -53,7 +54,19 @@ function Kitchen() {
   const [local, setLocal] = useState(offline)
   const [budget, setBudget] = useState<number | null>(null)
   const [avoid, setAvoid] = useState<string[]>([])
-  const [stock, setStock] = useState<Stock>({})
+  const [manual, setStock] = useState<Stock>({})
+  const fridgeStore = useLocalLots(offline)
+  const [day,setDay] = useState(todayVN)
+  useEffect(()=>{
+    if(!offline) return
+    const refresh=()=>setDay(todayVN())
+    const timer=setInterval(refresh,30000)
+    window.addEventListener('focus',refresh)
+    return ()=>{clearInterval(timer);window.removeEventListener('focus',refresh)}
+  },[])
+  const stored = availableStock(fridgeStore.lots,day)
+  const stock = {...manual,...stored}
+  for (const lot of fridgeStore.lots) stock[lot.name] = stored[lot.name] ?? 0
   const [account, setAccount] = useState('')
   const [mode, panel] = useState<'camera' | 'menu' | null>(null)
   const [menu, setMenu] = useState<MenuState>()
@@ -156,6 +169,16 @@ function Kitchen() {
           if (accountRef.current === email) likes(data)
         })
         .catch((e) => notify(message(e)))
+  }
+  useEffect(()=>{
+    if(offline) setMenu(m=>m && {...m, stale:true})
+  },[day,fridgeStore.lots])
+  function saveLocal(next:Lot[]) {
+    if(!fridgeStore.save(next)) return false
+    const removed=fridgeStore.lots.filter(l=>!next.some(n=>n.name===l.name)).map(l=>l.name)
+    if(removed.length) change(pantry.values.filter(n=>!removed.includes(n)))
+    setStock(prev=>Object.fromEntries(Object.entries(prev).filter(([n])=>!next.some(l=>l.name===n))))
+    return true
   }
   function inventoryChanged(lots: Lot[]) {
     const signature = JSON.stringify(lots.map((l) => [l.id, l.amount, l.name, l.unit, l.expiry]))
@@ -415,11 +438,13 @@ function Kitchen() {
                       type="number"
                       min="0"
                       max="1000000"
+                      readOnly={fridgeStore.lots.some(l=>l.name===name)}
+                      title={fridgeStore.lots.some(l=>l.name===name)?'Sửa lượng trong Tủ lạnh':undefined}
                       aria-label={'Lượng ' + name}
                       placeholder={stock[name] === null ? 'Kiểm tra' : 'Tạm đủ'}
                       value={stock[name] ?? ''}
                       onChange={(e) => {
-                        const next = { ...stock }
+                        const next = { ...manual }
                         if (e.target.value === '') delete next[name]
                         else
                           next[name] = Math.min(
@@ -595,6 +620,16 @@ function Kitchen() {
           close={() => panel(null)}
           ingredients={ingredients}
           saved={(lots) => {
+            if(offline){
+              const id=Math.max(Date.now(),...fridgeStore.lots.map(l=>l.id!+1))
+              const next=[...fridgeStore.lots,...lots.map((l,i)=>({...l,id:id+i}))]
+              if(!saveLocal(next)) throw Error('Không thể lưu vào tủ lạnh.')
+              panel(null)
+              change([...new Set([...selected,...lots.map(l=>l.name)])])
+              reset()
+              reveal()
+              return
+            }
             panel(null)
             if (account) {
               notify('Đã lưu ' + lots.length + ' lô vào tủ lạnh.')
@@ -616,6 +651,7 @@ function Kitchen() {
           login={login}
           close={() => panel(null)}
           dishes={dishes}
+          lots={offline?fridgeStore.lots:undefined}
           stock={stock}
           liked={favorites.values}
           state={menu}
@@ -766,37 +802,14 @@ function Kitchen() {
               <X />
             </button>
           </div>
-          <p className="my-4">
-            Chọn đồ đang có trong bếp. Để quản lý số lượng và hạn dùng theo tài khoản, hãy chạy bản
-            web có máy chủ.
-          </p>
-          <div className="pills">
-            {ingredients.map((item) => (
-              <button
-                key={item}
-                aria-pressed={selected.includes(item)}
-                onClick={() =>
-                  change(
-                    selected.includes(item)
-                      ? selected.filter((n) => n !== item)
-                      : [...selected, item],
-                  )
-                }
-              >
-                {item}
-              </button>
-            ))}
-          </div>
-          <button
-            className="action mt-5"
-            onClick={() => {
+          <LocalFridge ingredients={ingredients} {...fridgeStore} save={saveLocal}
+            scan={()=>{cold.current?.close();startScan()}}
+            apply={()=>{
               cold.current?.close()
               reset()
+              change(Object.keys(availableStock(fridgeStore.lots,todayVN())))
               reveal()
-            }}
-          >
-            Xem gợi ý
-          </button>
+            }}/>
         </div>
       </dialog>
     </>
