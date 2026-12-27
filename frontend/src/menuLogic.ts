@@ -51,6 +51,9 @@ export function guestPlan(
   const meals: Meal[] = []
   const cart = new Map<string, Purchase>()
   let total: number | null = 0
+  const end = new Date(today + 'T00:00:00Z')
+  end.setUTCDate(end.getUTCDate() + settings.days - 1)
+  const lastDay = end.toISOString().slice(0, 10)
   for (let day = 0; day < settings.days; day++) {
     const date = new Date(today + 'T00:00:00Z')
     date.setUTCDate(date.getUTCDate() + day)
@@ -59,7 +62,7 @@ export function guestPlan(
     for(const name of tracked) remaining[name]=0
     for(const l of usable) remaining[l.name]=(remaining[l.name]??0)+l.amount
     const budget: number | null = settings.budget === null ? null : settings.budget - (total ?? 0)
-    const options: { dish: Dish; plan: ReturnType<typeof assess>; liked: boolean }[] = dishes
+    const options: { dish: Dish; plan: ReturnType<typeof assess>; liked: boolean; expiry: string }[] = dishes
       .filter(
         (d) =>
           d.time <= settings.max_minutes &&
@@ -68,12 +71,16 @@ export function guestPlan(
       .map((d) => ({
         dish: d,
         plan: assess(d, settings.people, Object.keys(remaining), remaining, true),
+        expiry: settings.prioritize_expiry
+          ? usable.find(l => l.amount > 0 && l.expiry && l.expiry <= lastDay && d.items.includes(l.name))?.expiry ?? '9999'
+          : '9999',
         liked: settings.personalize && liked.includes(d.name),
       }))
       .filter((o) => fits(o.plan, budget, settings.avoid))
       .sort(
         (a, b) =>
           (a.plan.cost ?? Infinity) - (b.plan.cost ?? Infinity) ||
+          a.expiry.localeCompare(b.expiry) ||
           Number(b.liked) - Number(a.liked) ||
           a.dish.time - b.dish.time,
       )

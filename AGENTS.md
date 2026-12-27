@@ -266,3 +266,4 @@ Tuần 4 · feat/auth-inventory dựa trên feat/foundation. Đã build frontend
 - Sàng lọc ảnh thu nhỏ V6 bằng mắt, 54 ảnh cần xem kỹ, 235 tạm giữ, 14 loại do nghi đã chế biến. Chạy python screen_v6.py trong ai sau prepare_v6.py để tạo inspect.json. Chưa duyệt quyền ảnh hoặc khung.
 - V6 pilot 41 lớp. Dựng thành công 8528 ảnh train và 1102 val. Nguồn extra2 xem V3.md. Chỉ 7 ảnh val mới, chưa chạy Colab, chưa thay web.
 - Compare-v6.ipynb chỉ đánh giá khi đã có summary.json. Đo chênh lệch điểm phần trăm trên 1095 ảnh val chung. Chưa có kết quả V6 được xác minh.
+- feat/expiry-shopping · Web khách ưu tiên lô sắp hết hạn trong lịch khi cùng chi phí và sao chép các mục chưa mua. 21 kiểm thử frontend đạt, VITE_BROWSER_AI=1 npm run build thành công.
