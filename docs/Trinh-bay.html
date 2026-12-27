@@ -1,0 +1,19 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SmartKitchen · Bảo vệ đồ án</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f9f6ed;color:#153e32;font:clamp(16px,2.1vw,36px)/1.48 system-ui}main{height:100dvh;overflow:auto;scroll-snap-type:y mandatory}section{min-height:100dvh;padding:9vh 10vw;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:center;gap:3vh}section:nth-child(even){background:#153e32;color:#fcfaf2}h1,h2,p{margin:0}h1,h2{font: bold clamp(34px,5.6vw,100px)/1.13 Georgia;max-width:18em}small{font-weight:700;letter-spacing:.08em;color:#a2481c}section:nth-child(even) small{color:#ffc590}p{max-width:47em}b{color:#b24716}section:nth-child(even) b{color:#ffca8c}meter{display:block;width:90%;height:1.2em;accent-color:#e48626}nav{position:fixed;bottom:3vh;right:5vw}button{border:none;background:#f3c478;color:#143e33;border-radius:3em;padding:.4em 1em;font:inherit;cursor:pointer}@page{size:landscape;margin:0}@media print{main{height:auto;overflow:visible}nav{display:none}section{break-after:page;min-height:99vh;print-color-adjust:exact}}
+</style>
+<main>
+<section><small>01 / 07 · SMARTKITCHEN AI</small><h1>Hôm nay ăn gì với những thứ đang có?</h1><p>Gợi ý món Việt theo lượng nguyên liệu, thời gian và ngân sách của gia đình.</p></section>
+<section><small>02 / 07 · TÌNH HUỐNG</small><h2>Hai quả trứng có đủ cho hai người?</h2><p>Tủ có 2 quả trứng và 200 g cà chua. Công thức trứng xào cà chua dùng 3 quả và 200 g.</p><p>Chỉ cần mua thêm <b>1 quả trứng · khoảng 3.000 đ</b> theo giá minh họa.</p></section>
+<section><small>03 / 07 · NHẬN DIỆN</small><h2>Từ ảnh chụp đến tủ lạnh</h2><p>ONNX Runtime Web chạy trên thiết bị. Mô hình khoanh vùng nguyên liệu, sau đó ứng dụng loại các khung trùng.</p><p>Người dùng kiểm tra nhãn, chỉnh số quả và nhập khối lượng trước khi lưu. Có thể nhập tay khi mất mạng.</p></section>
+<section><small>04 / 07 · LẬP THỰC ĐƠN</small><h2>100 món Việt, một lượng tồn dùng chung</h2><p>Quy đổi khẩu phần, loại món vượt ngân sách hoặc chứa nguyên liệu cần tránh. Chọn từng ngày theo chi phí mua thêm.</p><p>Khi chi phí bằng nhau, có thể ưu tiên hạn dùng rồi sở thích. Cách chọn từng ngày chưa đảm bảo tối ưu cả tuần.</p></section>
+<section><small>05 / 07 · 684 ẢNH XÁC THỰC · 17 LOẠI CHUNG</small><h2>F1 tăng 3,81 điểm phần trăm</h2><div>V3 · 64,82%<meter value="64.82" max="100"></meter>V5A · 68,63%<meter value="68.63" max="100"></meter></div><p>V5A thêm 44 lượt nhận đúng và 10 lượt báo nhầm. Chỉ số đo sự có mặt của nguyên liệu, chưa đánh giá số lượng.</p></section>
+<section><small>06 / 07 · DEMO</small><h2>Nấu xong mới trừ kho</h2><p>Nhập 2 quả trứng và 200 g cà chua. Chọn món, thêm phần thiếu vào danh sách đi chợ rồi nhập thêm 1 quả vào tủ.</p><p>Nấu theo hướng dẫn, kiểm tra lượng, xác nhận và mở lại tủ. Khi thiếu một thành phần, toàn bộ lượng tồn được giữ nguyên.</p></section>
+<section><small>07 / 07 · GIỚI HẠN VÀ HƯỚNG PHÁT TRIỂN</small><h2>Cần thêm ảnh từ bếp Việt</h2><p>544 trong 684 ảnh xác thực thuộc cùng nhóm tủ lạnh. V5A chỉ tìm thấy gừng ở 1 trong 92 ảnh có gừng.</p><p>Ưu tiên ảnh độc lập, kiểm tra trên điện thoại thực và đánh giá V6 trên cùng tập dữ liệu trước khi thay mô hình.</p></section>
+</main><nav><button aria-label="Trang trước" onclick="move(-1)">←</button> <button aria-label="Trang sau" onclick="move(1)">→</button></nav>
+<script>
+const pages=[...document.querySelectorAll('section')],main=document.querySelector('main')
+function move(d){let i=pages.findIndex(p=>p.getBoundingClientRect().bottom>innerHeight/2);pages[i+d]?.scrollIntoView()}
+document.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight'].includes(e.key))move(e.key==='ArrowRight'?1:-1)})
+</script></html>

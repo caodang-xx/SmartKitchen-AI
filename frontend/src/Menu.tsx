@@ -222,7 +222,7 @@ export default function Menu({
             ) : (
               <small>
                 Bản khách ghép từng ngày, chỉ tính lượng bạn đã nhập.{' '}
-                {!localAI && location.protocol !== 'file:' && (
+                {!localAI && !window.kitchenImages && location.protocol !== 'file:' && (
                   <>
                     <button type="button" onClick={login}>
                       Đăng nhập

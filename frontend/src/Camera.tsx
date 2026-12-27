@@ -17,7 +17,7 @@ import Panel from './Panel'
 import { aliases, normalize } from './catalog'
 import { unit } from './planner'
 
-const offline = location.protocol === 'file:'
+const offline = location.protocol === 'file:' || !!window.kitchenImages
 type Suggestion = { name: string; top_confidence: number; unit_hint: string | null; boxes?: Hit[] }
 type Entry = Lot & { key: string; confidence?: number; boxes?: Hit[] }
 function entry(name = '', hint?: string | null, confidence?: number): Entry {

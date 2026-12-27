@@ -29,4 +29,4 @@ const output = index
       js +
       '</script>',
   )
-writeFileSync('../XEM-NGAY.html', output + '\n<!--' + credits.replaceAll('--', '–') + '-->')
+writeFileSync(process.argv[2] ?? '../XEM-NGAY.html', output + '\n<!--' + credits.replaceAll('--', '–') + '-->')
