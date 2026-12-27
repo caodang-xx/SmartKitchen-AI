@@ -25,6 +25,7 @@ type Props = {
   login: () => void
   close: () => void
   dishes: Dish[]
+  lots?: import("./api").Lot[]
   stock: Stock
   liked: string[]
   initial: Settings
@@ -38,6 +39,7 @@ export default function Menu({
   login,
   close,
   dishes,
+  lots,
   stock,
   liked,
   initial,
@@ -62,7 +64,7 @@ export default function Menu({
     try {
       const data: Schedule = account
         ? await api('meal-plans', 'POST', form, AbortSignal.timeout(20000))
-        : guestPlan(form, dishes, stock, liked, todayVN())
+        : guestPlan(form, dishes, stock, liked, todayVN(),lots)
       if (account) data.meals.forEach((meal) => (meal.confirmation = requestId()))
       save({ settings: form, result: data })
       edit(false)
@@ -215,7 +217,7 @@ export default function Menu({
               />
               Ưu tiên món đã lưu khi cùng chi phí
             </label>
-            {account ? (
+            {lots ? <small>Ghép từng ngày, dùng lô gần hết hạn trước và bỏ qua lô đã quá hạn vào ngày nấu. Lập lịch chưa trừ kho.</small> : account ? (
               <small>Dùng số lượng và hạn sử dụng trong tủ lạnh. Lập lịch chưa trừ kho.</small>
             ) : (
               <small>

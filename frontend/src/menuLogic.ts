@@ -43,12 +43,21 @@ export function guestPlan(
   stock: Stock,
   liked: string[],
   today: string,
+  lots: import("./api").Lot[] = [],
 ): Schedule {
   const remaining = { ...stock }
+  const batches = lots.map(l=>({...l})).sort((a,b)=>(a.expiry??'9999').localeCompare(b.expiry??'9999'))
+  const tracked = new Set(batches.map(l=>l.name))
   const meals: Meal[] = []
   const cart = new Map<string, Purchase>()
   let total: number | null = 0
   for (let day = 0; day < settings.days; day++) {
+    const date = new Date(today + 'T00:00:00Z')
+    date.setUTCDate(date.getUTCDate() + day)
+    const cookingDay=date.toISOString().slice(0,10)
+    const usable=batches.filter(l=>!l.expiry || l.expiry>=cookingDay)
+    for(const name of tracked) remaining[name]=0
+    for(const l of usable) remaining[l.name]=(remaining[l.name]??0)+l.amount
     const budget: number | null = settings.budget === null ? null : settings.budget - (total ?? 0)
     const options: { dish: Dish; plan: ReturnType<typeof assess>; liked: boolean }[] = dishes
       .filter(
@@ -71,12 +80,18 @@ export function guestPlan(
     if (!options.length)
       throw Error('Chưa ghép đủ món. Thử tăng ngân sách, thời gian hoặc số lần lặp.')
     const { dish, plan } = options[0]
-    const date = new Date(today + 'T00:00:00Z')
-    date.setUTCDate(date.getUTCDate() + day)
+
     const items = plan.lines.map((line) => {
       const { name, need, unit, gap, cost } = line
       const buy = gap ?? need
       remaining[name] = Math.max(0, (remaining[name] ?? 0) - need)
+      let left=need
+      for (const l of usable) {
+        if(l.name!==name || !left) continue
+        const used=Math.min(left,l.amount)
+        l.amount-=used
+        left-=used
+      }
       if (buy > 0) {
         const prev = cart.get(name)
         cart.set(name, {
@@ -100,7 +115,9 @@ export function guestPlan(
     meals,
     shopping: [...cart.values()],
     estimated_vnd: total,
-    ignored_lot_ids: [],
+    ignored_lot_ids: batches.filter(l=>l.expiry && l.expiry<today).map(l=>l.id!),
+    expiring_unused:batches.filter(l=>l.amount && l.expiry && l.expiry>=today && l.expiry<=meals.at(-1)!.date)
+      .map(l=>({lot_id:l.id!,name:l.name,remaining:l.amount,unit:l.unit,expiry:l.expiry!})),
     optimal: false,
   }
 }

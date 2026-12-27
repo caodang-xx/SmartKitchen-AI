@@ -233,3 +233,7 @@ Phục vụ dist qua HTTPS tại gốc tên miền, kèm giấy phép ONNX Runti
 Trong frontend chạy `npm ci` rồi `npm run dev`. Tìm thử “kho qua” hoặc “dau que”. Mục Đi chợ lưu số tiền thực trả trong trình duyệt khách hoặc phiên đăng nhập. Giá nguyên liệu là giả lập. Bản tĩnh dùng thực đơn khách. Chức năng ưu tiên hạn dùng cần API, tài khoản và dữ liệu kho. Khi dùng PostgreSQL, chạy lại backend/seed.py với DATABASE_URL của môi trường phát triển. XEM-NGAY.html trong Git là bản cũ. Để tạo lại, chạy `npm run build` rồi `npm run build:offline`.
 
 Mỗi mã trong frontend/src/cooking/actions.json mô tả một bước. Ví dụ `stuff01` dùng thao tác nhồi và hai nguyên liệu ở vị trí 0, 1 trong items. Khi sửa thứ tự nguyên liệu hay nội dung bước, kiểm tra lại mã. Với món không có mã, ứng dụng phân tích động từ từ văn bản. Kiểm tra bằng `node --test tests/*.mjs` trong frontend và `python -m unittest -q` trong backend.
+
+### Tủ lạnh trên bản web tĩnh
+
+Mở Tủ lạnh, thêm từng lô theo gam hoặc quả trứng, có thể bỏ trống hạn dùng. Camera chỉ thêm sau khi xác nhận. Bấm Tìm món từ tủ lạnh để áp dụng vào bộ lọc. Thực đơn khách tự dùng các lô đã lưu theo hạn sớm nhất trước, kể cả khi bộ lọc món đang trống. Ngày hết hạn vẫn được tính. Lịch chỉ mô phỏng, chưa trừ tồn thực tế. Sửa hoặc xóa lô sau khi dùng. Dữ liệu nằm trong localStorage của trình duyệt, không đồng bộ giữa thiết bị và mất khi xóa dữ liệu trang.

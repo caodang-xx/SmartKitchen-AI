@@ -993,3 +993,14 @@ dialog .add {
 .expenses form button {background:#154d40;color:white;padding:8px 12px;border-radius:10px}
 .expenses .row {padding:8px 0;border-top:1px solid #cadac8}
 .expenses .row button {color:#973916}
+.local-fridge p {margin:12px 0;color:#506357;font-size:14px}
+.local-fridge form {display:grid;grid-template-columns:1fr 1fr;gap:12px;background:#edf4e8;padding:16px;border-radius:18px;margin-bottom:20px}
+.local-fridge label {display:grid;gap:6px;font-size:14px;min-width:0}
+.local-fridge label:first-child {grid-column:1/-1}
+.local-fridge :is(input,select) {background:white;border:1px solid #d3ddcf;padding:10px;min-width:0;width:100%;border-radius:10px;font-size:16px}
+.local-lot {display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid #dae3d6}
+.local-lot div {flex:1}
+.local-lot small {display:block}
+.local-lot button {padding:8px 4px;font-weight:600}
+.local-lot button:last-child,.local-lot .due,.local-fridge p[role=alert]{color:#a33e14}
+@media(max-width:520px){.local-fridge form {grid-template-columns:1fr}}
