@@ -72,6 +72,7 @@ function Kitchen() {
   const [mode, panel] = useState<'camera' | 'menu' | null>(null)
   const [menu, setMenu] = useState<MenuState>()
   const [planned, selectMeal] = useState<Meal>()
+  const [copyStatus, setCopyStatus] = useState('')
   const [notice, notify] = useState('')
   const [profileLikes, likes] = useState<string[]>([])
   const [syncing, sync] = useState(false)
@@ -755,7 +756,7 @@ function Kitchen() {
           </button>
         </div>
       </dialog>
-      <dialog ref={shopping} aria-label="Đi chợ">
+      <dialog ref={shopping} aria-label="Đi chợ" onClose={() => setCopyStatus('')}>
         <div className="cook-inner">
           <div className="row">
             <h2>Danh sách đi chợ</h2>
@@ -772,12 +773,23 @@ function Kitchen() {
                 Mục “Thực đơn” đã gộp lượng thiếu cho cả lịch. Các món thêm riêng được tính độc lập.
                 Đánh dấu đã mua chưa tự nhập kho.
               </small>
+              <button className="action" disabled={cart.values.every(item => checked.values.includes(item))}
+                onClick={async () => {
+                  const pending = cart.values.filter(item => !checked.values.includes(item))
+                  try {
+                    await navigator.clipboard.writeText(['Danh sách đi chợ', ...pending.map(item => '• ' + item)].join('\n'))
+                    setCopyStatus('Đã sao chép ' + pending.length + ' mục cần mua.')
+                  } catch {
+                    setCopyStatus('Trình duyệt chặn sao chép. Hãy chọn nội dung bên dưới để sao chép thủ công.')
+                  }
+                }}>Sao chép mục chưa mua</button>
+              <div role="status">{copyStatus}</div>
               {cart.values.map((item) => (
                 <label className="shopping-item" key={item}>
                   <input
                     type="checkbox"
                     checked={checked.values.includes(item)}
-                    onChange={() => checked.toggle(item)}
+                    onChange={() => { setCopyStatus(''); checked.toggle(item) }}
                   />
                   <span>{item}</span>
                 </label>

@@ -208,7 +208,7 @@ export default function Menu({
               </div>
               <small>Chỉ lọc nguyên liệu trong công thức, chưa kiểm tra gia vị.</small>
             </details>
-            {account && <label className="prefer"><input type="checkbox" checked={!!form.prioritize_expiry} onChange={e=>patch({prioritize_expiry:e.target.checked})}/>Ưu tiên đồ sắp hết hạn khi cùng chi phí</label>}
+            {(account || lots?.some(l => l.expiry)) && <label className="prefer"><input type="checkbox" checked={!!form.prioritize_expiry} onChange={e=>patch({prioritize_expiry:e.target.checked})}/>Ưu tiên đồ sắp hết hạn khi cùng chi phí</label>}
             <label className="prefer">
               <input
                 type="checkbox"
