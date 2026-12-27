@@ -264,3 +264,4 @@ Tuần 4 · feat/auth-inventory dựa trên feat/foundation. Đã build frontend
 - Web v5.1 đã phát hành, V3 mặc định và V5A tùy chọn. Đã kiểm tra SHA cả hai ONNX công khai, thử ảnh 3 trứng trên Chrome bản xem trước, đạt 20 bài frontend và 30 bài AI.
 - V6 có 207 ảnh mới và 96 ảnh train cần duyệt nhãn bổ sung. Chưa duyệt, chưa train. Xem ai/v6-review-report.json và README.md.
 - Sàng lọc ảnh thu nhỏ V6 bằng mắt, 54 ảnh cần xem kỹ, 235 tạm giữ, 14 loại do nghi đã chế biến. Chạy python screen_v6.py trong ai sau prepare_v6.py để tạo inspect.json. Chưa duyệt quyền ảnh hoặc khung.
+- V6 pilot 41 lớp. Dựng thành công 8528 ảnh train và 1102 val. Nguồn extra2 xem V3.md. Chỉ 7 ảnh val mới, chưa chạy Colab, chưa thay web.
