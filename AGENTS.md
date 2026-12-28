@@ -269,3 +269,5 @@ Tuần 4 · feat/auth-inventory dựa trên feat/foundation. Đã build frontend
 - feat/expiry-shopping · Web khách ưu tiên lô sắp hết hạn trong lịch khi cùng chi phí và sao chép các mục chưa mua. 21 kiểm thử frontend đạt, VITE_BROWSER_AI=1 npm run build thành công.
 - feat/local-cook-backup · Trừ kho khách sau xác nhận, sao lưu và khôi phục tủ, bản ngoại tuyến, đo CPU, kiểm tra sở thích, báo cáo và trình chiếu trong docs. 26 frontend, 22 backend và 32 AI đạt. Chrome đã kiểm tra luồng thiếu kho. Chưa xác nhận điện thoại, video demo mới, khảo sát người thật hoặc kết quả V6.
 - feat/kaggle-v6 · SmartKitchen-Kaggle-V6.ipynb dùng Input riêng tư, kiểm SHA V5A, xuất ZIP. Đã kiểm tra cú pháp và 32 bài AI cục bộ, chưa xác nhận GPU Kaggle.
+
+- feat/scan-review · Thử lọc gợi ý theo hai mức trên nhánh riêng. Chạy node --test frontend/tests/scanReview.test.mjs với Node 24. Chưa đổi trọng số hoặc triển khai. Điểm V8.1 trên Colab không đại diện V3/V5A trên trình duyệt.
