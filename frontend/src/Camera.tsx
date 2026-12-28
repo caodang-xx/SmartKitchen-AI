@@ -56,7 +56,7 @@ export default function Camera({
   saved: (lots: Lot[]) => void
   ingredients: string[]
 }) {
-  const [version,setVersion]=useState<Version>('v3')
+  const [version,setVersion]=useState<Version>('v5a')
   const names_by_id=classNames(version)
   const [size,setSize]=useState([1,1])
   const [blob, setBlob] = useState<Blob>()
@@ -298,7 +298,7 @@ export default function Camera({
           {(['v3','v5a'] as const).map(id=><button key={id} type="button"
             aria-pressed={version===id} onClick={()=>{setVersion(id);warn('')}}>
             {id==='v3'?'V3 · 30 loại':'V5A · 39 loại'}
-            <small>{id==='v3'?'Mặc định':'Thử nghiệm'}</small>
+            <small>{id==='v5a'?'Mặc định':'Cơ bản'}</small>
           </button>)}
         </fieldset>}
         <div
@@ -449,7 +449,7 @@ export default function Camera({
               </button>
             </div>
             <p className="fine">
-               {localAI && rows.some(r=>r.boxes) && <strong>{version==='v3'?'V3':'V5A'} · Số trên ảnh ứng với dòng bên dưới. Kiểm tra số đếm, nhất là khi vật bị che. </strong>}
+               {localAI && rows.some(r=>r.boxes) && <strong>Số trên ảnh ứng với dòng bên dưới. Kiểm tra số đếm, nhất là khi vật bị che. </strong>}
               Sửa tên, bỏ gợi ý sai và nhập lượng thực tế.{' '}
               {account || localAI || offline ? 'Hạn dùng có thể để trống.' : 'Bản khách chỉ dùng lượng cho lần tìm này.'}
             </p>

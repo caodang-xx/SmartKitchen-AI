@@ -279,3 +279,5 @@ Tuần 4 · feat/auth-inventory dựa trên feat/foundation. Đã build frontend
 - feat/dual48 · ai/DUAL48.md thử CPU 48 ảnh. Tăng tên đúng và tên thừa. Giữ web hiện tại.
 
 - feat/deep-scan · ai/DEEP_SCAN.md. Build và 21 kiểm thử Node đạt. Chromium xác nhận trên ảnh thật và khi tệp lỗi. Chưa phát hành.
+
+- feat/release-scan · V5A mặc định. Chia mô hình sâu thành 6 phần. 32 kiểm thử đạt. Chromium kiểm tra luồng ảnh đến nấu ăn. Cập nhật báo cáo và trình chiếu.

@@ -8,10 +8,20 @@ export async function infer(data, progress, signal, version) {
   try {
     const deep = version === 'deep'
     const expanded = version === 'v5a'
-    const res = await fetch(deep ? '/ai/deep.onnx' : expanded ? '/ai/ingredient-v5a.onnx' : '/ai/ingredient-v3.onnx', { signal })
-    if (!res.ok) throw Error(String(res.status))
-    const bytes = new Uint8Array(await res.arrayBuffer())
+    const read = async path => {
+      const response = await fetch(path,{signal})
+      if (!response.ok) throw Error(String(response.status))
+      return new Uint8Array(await response.arrayBuffer())
+    }
+    const bytes = deep ? new Uint8Array(80364043) :
+      await read(expanded ? '/ai/ingredient-v5a.onnx' : '/ai/ingredient-v3.onnx')
     if (deep) {
+      const chunk = 16000000
+      for(let i=0; i*chunk<bytes.length; i++) {
+        const part = await read('/ai/deep-6807ab13-'+i+'.bin')
+        if(part.length!==Math.min(chunk,bytes.length-i*chunk)) throw Error('Incomplete model')
+        bytes.set(part,i*chunk)
+      }
       const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))
       if (Array.from(digest,b=>b.toString(16).padStart(2,'0')).join('') !== '6807ab13b77359bcf988022a4dcc4f81a163dd95ba48126341724f8ca7ae47d7')
         throw Error('Invalid deep model')
