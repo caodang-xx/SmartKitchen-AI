@@ -44,3 +44,10 @@ test('favoring saved dishes does not overspend', () => {
   alt.amounts = [5]
   assert.equal(pick(), eggs.name)
 })
+test('use scanned stock first without a budget, keep constrained menus affordable',()=>{
+  const bitter={name:'Mướp đắng xào trứng',time:15,items:['Mướp đắng','Trứng','Hành lá'],amounts:[220,3,10],servings:2}
+  const cheap={...eggs, amounts:[1]}
+  const menu=budget=>guestPlan({...settings,days:1,budget},[cheap,bitter],{'Mướp đắng':300},[],'2026-12-28')
+  assert.equal(menu(null).meals[0].dish,bitter.name)
+  assert.equal(menu(3000).meals[0].dish,cheap.name)
+})

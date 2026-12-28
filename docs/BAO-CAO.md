@@ -56,3 +56,26 @@ Chạy node evaluate-menu.mjs trong frontend để lặp 100 tình huống giả
 Xem [README](../README.md) để cài môi trường. Trong ai chạy python bench_cpu.py đường-dẫn-v3.onnx đường-dẫn-v5a.onnx với numpy, Pillow và onnxruntime. Trong frontend chạy node --test tests/*.mjs. Bản dự phòng tạo bằng npm run build rồi npm run build:offline. Mở tệp HTML đã tải bằng trình duyệt và nhập tay. Sao lưu trước khi đổi máy hoặc xóa dữ liệu trình duyệt.
 
 Nguồn dữ liệu và quyền sử dụng xem [V3](../ai/V3.md) và [đánh giá quét](../ai/SCAN.md). V6 mới có 4 ảnh gà và 3 ảnh dứa cho val riêng. Cần bổ sung dữ liệu độc lập, kiểm tra trên điện thoại thật và khảo sát người dùng trước khi kết luận. Chưa chấm tập test.
+
+## Bản trình diễn Quét chuyên sâu
+
+V5A mặc định nhận diện 39 loại. V3 vẫn có thể chọn. Chế độ chuyên sâu chỉ tải khi bấm, dùng YOLO11m bổ sung bầu, củ cải, khoai tây và mướp đắng. Người dùng xác nhận tên rồi nhập lượng. Mô hình không cân thực phẩm. Không đưa FoodSeg103 vào bản này.
+
+```mermaid
+flowchart TD
+ A[Chụp hoặc tải ảnh] --> B[Quét thường hoặc chuyên sâu trên thiết bị]
+ B --> C[Xác nhận tên và nhập lượng]
+ D[Nhập tay] --> C
+ C --> E[Tủ lạnh trên trình duyệt]
+ E --> F[Lọc món theo thời gian và thực phẩm cần tránh]
+ F --> G{Có ngân sách?}
+ G -->|Có| H[Chọn món trong mức chi]
+ G -->|Không| I[Ưu tiên tỷ lệ nguyên liệu có sẵn]
+ H --> J[Thực đơn và danh sách mua thêm]
+ I --> J
+ J --> K[Hướng dẫn nấu từng bước]
+```
+
+Không đặt ngân sách thì điểm mỗi món bằng trung bình tỷ lệ lượng có sẵn so với lượng cần của từng nguyên liệu, giới hạn từng tỷ lệ ở 100%. Ví dụ có 300 g mướp đắng nhưng thiếu trứng và hành lá thì điểm món mướp đắng xào trứng cho hai người là 1/3. Thuật toán chọn lần lượt theo ngày, không đảm bảo tối ưu toàn tuần.
+
+Trong thử nghiệm CPU trên 40 ảnh có nhãn mục tiêu, gợi ý kết hợp tìm thấy đúng tên trên 30 ảnh so với 22 ảnh khi chỉ dùng V5A. Tên thừa xuất hiện trên 10/41 ảnh so với 6/41. Đây là lý do cần bước xác nhận. Xem [phạm vi phép đo](../ai/DUAL48.md). Kiểm tra giao diện Chromium ở 390 × 844 với ảnh mướp đắng, nhập 300 g, lập thực đơn cho hai người và mở bước sơ chế. Chưa đo hiệu năng điện thoại thật.

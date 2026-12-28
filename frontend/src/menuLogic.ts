@@ -62,6 +62,7 @@ export function guestPlan(
     for(const name of tracked) remaining[name]=0
     for(const l of usable) remaining[l.name]=(remaining[l.name]??0)+l.amount
     const budget: number | null = settings.budget === null ? null : settings.budget - (total ?? 0)
+    const coverage = (d: Dish) => d.items.reduce((sum,name,i) => sum + Math.min(1, (remaining[name] ?? 0) / Math.max(1, d.amounts[i] * settings.people / d.servings)), 0) / Math.max(1,d.items.length)
     const options: { dish: Dish; plan: ReturnType<typeof assess>; liked: boolean; expiry: string }[] = dishes
       .filter(
         (d) =>
@@ -79,6 +80,7 @@ export function guestPlan(
       .filter((o) => fits(o.plan, budget, settings.avoid))
       .sort(
         (a, b) =>
+          (budget === null ? coverage(b.dish) - coverage(a.dish) : 0) ||
           (a.plan.cost ?? Infinity) - (b.plan.cost ?? Infinity) ||
           a.expiry.localeCompare(b.expiry) ||
           Number(b.liked) - Number(a.liked) ||
