@@ -55,7 +55,7 @@ export async function infer(data, progress, signal, version) {
     })
     const out = outputs[session.outputNames[0]]
     try {
-      return boxes(out.data,out.dims,expanded ? 39 : 30,w,h)
+      return boxes(out.data,out.dims,expanded ? 39 : 30,w,h,.15)
     } finally { out.dispose() }
   } catch (e) {
     throw Error(stage, { cause: e })

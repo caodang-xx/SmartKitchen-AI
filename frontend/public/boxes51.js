@@ -1,5 +1,5 @@
 // Both ONNX exports provide center x,y,width,height followed by class scores.
-export function boxes(data, dims, classes, width, height) {
+export function boxes(data, dims, classes, width, height, minScore = .25) {
   const [batch, channels, n] = dims
   if (batch!==1 || channels!==classes+4 || n!==8400 || data.length!==channels*n)
     throw Error('Unexpected model output')
@@ -12,7 +12,7 @@ export function boxes(data, dims, classes, width, height) {
       const s=data[(k+4)*n+i]
       if(s>score){id=k;score=s}
     }
-    if(score<.25 || score>1) continue
+    if(score<minScore || score>1) continue
     const x=data[i]-left, y=data[n+i]-top, w=data[n*2+i]/2, h=data[n*3+i]/2
     const x1=clip((x-w)/width),x2=clip((x+w)/width)
     const y1=clip((y-h)/height),y2=clip((y+h)/height)

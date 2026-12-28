@@ -1,3 +1,4 @@
+import { splitScan } from './scanReview'
 import {classNames, type Hit, type Version} from './browserAI'
 import { localAI, detectLocal } from './browserAI'
 import { useEffect, useRef, useState } from 'react'
@@ -59,6 +60,7 @@ export default function Camera({
   const [size,setSize]=useState([1,1])
   const [blob, setBlob] = useState<Blob>()
   const [url, setUrl] = useState('')
+  const [review, setReview] = useState<Entry[]>([])
   const [rows, setRows] = useState<Entry[]>([])
   const [error, warn] = useState('')
   const [status, setStatus] = useState('')
@@ -161,6 +163,7 @@ export default function Camera({
   function reset() {
     if (rows.length && !confirm('Bỏ danh sách đang chỉnh sửa để chọn ảnh khác?')) return
     stop()
+    setReview([])
     setRows([])
     setBlob(undefined)
     warn('')
@@ -201,11 +204,14 @@ export default function Camera({
         warn('Chưa nhận ra nguyên liệu. Thử chụp gần hơn hoặc nhập tay.')
         return
       }
-      edit(list.map(s=>({
-        ...entry(s.name,s.unit_hint,s.top_confidence),
-        boxes:s.boxes,
-        amount:s.name==='Trứng' && s.boxes ? s.boxes.length : 0,
-      })))
+      const groups = localAI ? splitScan(list) : { primary: list, review: [] }
+      const toRow = (s: Suggestion, tentative: boolean): Entry => {
+        const boxes = localAI && !tentative ? s.boxes?.filter(b => b.score >= .25) : s.boxes
+        return { ...entry(s.name,s.unit_hint,s.top_confidence), boxes,
+          amount: !tentative && s.name === 'Trứng' && boxes ? boxes.length : 0 }
+      }
+      setReview(groups.review.map(s => toRow(s, true)))
+      edit(groups.primary.map(s => toRow(s, false)))
     } catch (e) {
       warn(e instanceof DOMException ? 'Quá thời gian chờ. Hãy thử lại hoặc nhập tay.' : message(e))
     } finally {
@@ -223,6 +229,7 @@ export default function Camera({
     )
   }
   async function submit() {
+    if (!rows.length) return
     const items = rows.map((r) => ({
       name: canonical(r.name),
       amount: r.amount,
@@ -253,7 +260,7 @@ export default function Camera({
       setBusy('')
     }
   }
-  const editing = rows.length > 0
+  const editing = rows.length > 0 || review.length > 0
   return (
     <Panel
       title={offline ? 'Chụp nguyên liệu' : 'Quét nguyên liệu'}
@@ -421,6 +428,25 @@ export default function Camera({
               ))}
             </datalist>
             <fieldset disabled={!!busy}>
+              {review.length > 0 && (
+                <section aria-label="Gợi ý cần xác nhận">
+                  <strong>Bạn có thấy những nguyên liệu này?</strong>
+                  <p className="fine">Chỉ chọn món có trong ảnh. Gợi ý chưa chọn sẽ không được lưu.</p>
+                  <div style={{display:'flex',gap:8,flexWrap:'wrap'}}>
+                    {review.map(candidate => (
+                      <button key={candidate.key} type="button" className="soft"
+                        disabled={rows.length >= 60 || rows.some(r => canonical(r.name) === canonical(candidate.name))}
+                        onClick={() => {
+                          setReview(prev => prev.filter(item => item.key !== candidate.key))
+                          edit([...rows, candidate])
+                        }}>
+                        <Plus size={16} /> {candidate.name}
+                      </button>
+                    ))}
+                  </div>
+                  <button type="button" onClick={() => setReview([])}>Bỏ qua gợi ý</button>
+                </section>
+              )}
               {rows.map((r, i) => (
                 <div className="ingredient-line" key={r.key}>
                   {r.boxes && <div className="box-count"><b>{i+1}</b> {r.boxes.length} khung nhận diện{r.name==='Trứng'?' · Kiểm tra số quả':' · Nhập khối lượng bên dưới'}</div>}
@@ -518,7 +544,7 @@ export default function Camera({
                 </button>
               )}
               {error && <p role="alert">{error}</p>}
-              <button className="solid full">
+              <button disabled={!rows.length} className="solid full">
                 <Check />
                 {account || localAI || offline ? 'Xác nhận thêm vào tủ' : 'Tìm món từ nguyên liệu'}
               </button>
