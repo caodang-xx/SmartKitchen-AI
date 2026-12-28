@@ -1,0 +1,193 @@
+[
+  {
+    "file": "01.jpg",
+    "source": "valid/images/8_jpg.rf.c406b54d8b4992003b749660259b3f9e.jpg",
+    "sha256": "5733614872ac22653f523a47b31ffea02888d7efb9c1e7dde29a43cf0ee31f99",
+    "target": "fish",
+    "yolo11": [
+      "food"
+    ],
+    "yolov8": {}
+  },
+  {
+    "file": "02.jpg",
+    "source": "valid/images/117_jpg.rf.e26bb96771b915dbe279f86d779abd6f.jpg",
+    "sha256": "84bb24cfe29ff9d7b1b81cd2bd0a338b8a2078ebb528e4aa3a7ae37d01d59882",
+    "target": "fish",
+    "yolo11": [
+      "food"
+    ],
+    "yolov8": {
+      "steak": 0.4026,
+      "carrot": 0.3054
+    }
+  },
+  {
+    "file": "04.jpg",
+    "source": "valid/images/141_jpg.rf.f119e9c53c0729ea37c90119e5eb8393.jpg",
+    "sha256": "0ee4441034da9111f942c1e0c533e2fad01ec7505bb54ea262a3baa4918b7d2e",
+    "target": "fish",
+    "yolo11": [
+      "food"
+    ],
+    "yolov8": {
+      "carrot": 0.4345
+    }
+  },
+  {
+    "file": "07.jpg",
+    "source": "valid/images/30_jpg.rf.0f28f77a3e72b6cc2a266268f8f782ed.jpg",
+    "sha256": "300c2ea5748f91d692209791dcb098723d0df011c39213b83356ce36b70c634a",
+    "target": "fish",
+    "yolo11": [
+      "food"
+    ],
+    "yolov8": {
+      "carrot": 0.3485
+    }
+  },
+  {
+    "file": "11.jpg",
+    "source": "valid/images/366_jpg.rf.5230cb626a21bc6b33fc87bcb0de10fa.jpg",
+    "sha256": "e718590313d000448ca780bedd73c0c24bb6d38054193b6bf6c9118497c62711",
+    "target": "fish",
+    "yolo11": [
+      "food"
+    ],
+    "yolov8": {
+      "strawberry": 0.3814,
+      "lemon": 0.7873
+    }
+  },
+  {
+    "file": "20.jpg",
+    "source": "valid/images/chicken-breast-279848_1280_jpg.rf.ecdc4ae2d12e4735c552ce5ad28f0d39.jpg",
+    "sha256": "cf590fcd160d4f9bbb0a97332cba84a6e5db88b1b2aa2266ebc478ac4263c83a",
+    "target": "chicken duck",
+    "yolo11": [
+      "food"
+    ],
+    "yolov8": {}
+  },
+  {
+    "file": "29.jpg",
+    "source": "valid/images/Image_2_jpg.rf.c4111697bdcd622978d70a3155eee8cf.jpg",
+    "sha256": "577fb8ebb630154b4046fbb8fe0811967bf6f0124299b494370e6afa51cec537",
+    "target": "carrot",
+    "yolo11": [
+      "food"
+    ],
+    "yolov8": {
+      "cilantro mint": 0.3808
+    }
+  },
+  {
+    "file": "30.jpg",
+    "source": "valid/images/Image_7_JPG.rf.ab24c6a842ea08b4fd2c110b4f6a81d3.jpg",
+    "sha256": "2d34e3a78840c358e9000ea70b7db167e31d102127724ae730ea62bc82f8ddbc",
+    "target": "carrot",
+    "yolo11": [
+      "food"
+    ],
+    "yolov8": {
+      "carrot": 0.8548,
+      "asparagus": 0.7987,
+      "cilantro mint": 0.6358
+    }
+  },
+  {
+    "file": "32.jpg",
+    "source": "valid/images/fresh-cabbage-500x500_jpg.rf.eb27849e9786c81b02d4ac35d3ec35be.jpg",
+    "sha256": "46c1c065c587bdb89a1d465e95db9c653a402daed65bbb75e2719300a18a1f85",
+    "target": "cabbage",
+    "yolo11": [
+      "food"
+    ],
+    "yolov8": {}
+  },
+  {
+    "file": "33.jpg",
+    "source": "valid/images/istockphoto-673162168-612x612_jpg.rf.aa4b28bbdfaeaf47717d300bc36b1957.jpg",
+    "sha256": "acbb5efebb8b12e34a31423f155e93bfac9a8c19386e38888c9ceaea64445084",
+    "target": "cabbage",
+    "yolo11": [
+      "food"
+    ],
+    "yolov8": {
+      "cilantro mint": 0.2915
+    }
+  },
+  {
+    "file": "40.jpg",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Shrimp_on_Ice-1.jpg",
+    "sha256": "f59ba6ff84f0fe460f349a3ef498a39712f5f5d3712a242d35a3aad32812d7d7",
+    "target": "shrimp",
+    "yolo11": [
+      "food"
+    ],
+    "yolov8": {
+      "noodles": 0.3658
+    }
+  },
+  {
+    "file": "41.jpg",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/3/31/Split_raw_shrimp.jpg",
+    "sha256": "7ca7105dde6ff45feed3f248aaddcacd3dd58175c32505c2abfcf60fa46b0fb6",
+    "target": "shrimp",
+    "yolo11": [
+      "food"
+    ],
+    "yolov8": {}
+  },
+  {
+    "file": "42.jpg",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/4/49/Schweinebauch-2.jpg",
+    "sha256": "60640afa0aca9d384bffbed9e7e8cdf8fc6c0a607b5e1fd84dd97ca7794a3694",
+    "target": "pork",
+    "yolo11": [
+      "food"
+    ],
+    "yolov8": {
+      "ice cream": 0.3456
+    }
+  },
+  {
+    "file": "43.jpg",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Eggs_in_basket_2020_G1.jpg",
+    "sha256": "0ec92abaed2fc96ad6d822e150f2a7088929b6c5a94c00adcff2e0d2bed8dedd",
+    "target": "egg",
+    "yolo11": [
+      "food"
+    ],
+    "yolov8": {
+      "tomato": 0.3986
+    }
+  },
+  {
+    "file": "46.jpg",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Cotelettes_de_porc.jpg",
+    "sha256": "5a8f433e6370ac7416229f4ffa508d9d1f7da7e84b8e88e718ead2a106490f32",
+    "target": "pork",
+    "yolo11": [
+      "food"
+    ],
+    "yolov8": {
+      "strawberry": 0.5784,
+      "tomato": 0.3106
+    }
+  },
+  {
+    "file": "47.jpg",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/d/df/PoussinOnHand.JPG",
+    "sha256": "aab2286e1aefed4c92f080e64fb6d7b0faa9590ac066f70cf3e4b1c6d17003bf",
+    "target": "chicken duck",
+    "yolo11": [
+      "food"
+    ],
+    "yolov8": {
+      "biscuit": 0.2866,
+      "bread": 0.3878,
+      "carrot": 0.388
+    }
+  }
+]
