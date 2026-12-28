@@ -1,0 +1,482 @@
+[
+  {
+    "path": "Vegetable Images/validation/Radish/1270.jpg",
+    "label": "Củ cải",
+    "sha256": "28e02cdfb81839ab1c19b58b7b0508892686a3418d704101bd97c8b71612b734"
+  },
+  {
+    "path": "Vegetable Images/validation/Radish/1376.jpg",
+    "label": "Củ cải",
+    "sha256": "a8f0d32dc7ea95a012d66269fcbfb666119db4fa40e7d3be62e9bc8a503bb30d"
+  },
+  {
+    "path": "Vegetable Images/validation/Radish/1354.jpg",
+    "label": "Củ cải",
+    "sha256": "d00f91ede151b14e27af2a1a25516e03ac4617e6959b4e864168b39355573078"
+  },
+  {
+    "path": "Vegetable Images/validation/Radish/1291.jpg",
+    "label": "Củ cải",
+    "sha256": "36081ab7422873826e54918aeaa8af0826baa44e26b5c833b9a58798d8f498e0"
+  },
+  {
+    "path": "Vegetable Images/validation/Radish/1264.jpg",
+    "label": "Củ cải",
+    "sha256": "0055fb3bf00ffe9bac9baca0882563ec7b21201f8d0f0bd12d82b9415518b090"
+  },
+  {
+    "path": "Vegetable Images/validation/Radish/1241.jpg",
+    "label": "Củ cải",
+    "sha256": "f5dfb4424a63d25f99738229007250b01d1e08e06c6c8d06880314825bdc0904"
+  },
+  {
+    "path": "Vegetable Images/validation/Radish/1348.jpg",
+    "label": "Củ cải",
+    "sha256": "3bbb4b890633190980ce2b4b7973c99746bd6208957e161f2e48d4d40720bb05"
+  },
+  {
+    "path": "Vegetable Images/validation/Radish/1347.jpg",
+    "label": "Củ cải",
+    "sha256": "0274e987125bc144308ad5f8eab19910fe903c26f5dd716c0264440783264fd2"
+  },
+  {
+    "path": "Vegetable Images/validation/Bottle_Gourd/1392.jpg",
+    "label": "Bầu",
+    "sha256": "aca6973a7bc18710465d84982453d3e77fb65e2f9c5319ef868c374e733e1d28"
+  },
+  {
+    "path": "Vegetable Images/validation/Bottle_Gourd/1365.jpg",
+    "label": "Bầu",
+    "sha256": "b0197b6dac1029fc3ba201b95e713536a99b95010dbe20813698ba951c92e8e3"
+  },
+  {
+    "path": "Vegetable Images/validation/Bottle_Gourd/1396.jpg",
+    "label": "Bầu",
+    "sha256": "2b53fd67536ddc9ef62717b7cf66d52c5c58514a178814ead392f60b5471704e"
+  },
+  {
+    "path": "Vegetable Images/validation/Bottle_Gourd/1373.jpg",
+    "label": "Bầu",
+    "sha256": "f328c5542876607b16fc9cb1fbf928b7da4ddb42dae5560604a5f0034f593f7e"
+  },
+  {
+    "path": "Vegetable Images/validation/Bottle_Gourd/1316.jpg",
+    "label": "Bầu",
+    "sha256": "7e70ae6cd765f21fa8dc7931419be8cb0114b36df9b6f667f4d03e6ead7caa73"
+  },
+  {
+    "path": "Vegetable Images/validation/Bottle_Gourd/1297.jpg",
+    "label": "Bầu",
+    "sha256": "5fc495040835f6103a3f3055984ba5c5e402b7ac87608bb19966b2766dbd7cf8"
+  },
+  {
+    "path": "Vegetable Images/validation/Bottle_Gourd/1317.jpg",
+    "label": "Bầu",
+    "sha256": "ce53c7079cea574a4667367debe211b6624d07b5810d1aa712323582787c8e72"
+  },
+  {
+    "path": "Vegetable Images/validation/Bottle_Gourd/1281.jpg",
+    "label": "Bầu",
+    "sha256": "eabd9d851ddd4bc7278032ee0d8687bb53cda6ef67bd411dfa559d9429b46223"
+  },
+  {
+    "path": "Vegetable Images/validation/Bitter_Gourd/1117.jpg",
+    "label": "Mướp đắng",
+    "sha256": "3c4488a93b4464ae570fbea3399a3c79753b218b69a6cc7e585a79e4893cdb1f"
+  },
+  {
+    "path": "Vegetable Images/validation/Bitter_Gourd/1107.jpg",
+    "label": "Mướp đắng",
+    "sha256": "05ee8fc3fc3507a927756b50643cf76b0e12f3f2f275615c0ef5916b8464cf9f"
+  },
+  {
+    "path": "Vegetable Images/validation/Bitter_Gourd/1103.jpg",
+    "label": "Mướp đắng",
+    "sha256": "22e8542e17cde21b0a7399273e7897df4170adac97d1b3f775ec980b0fd59024"
+  },
+  {
+    "path": "Vegetable Images/validation/Bitter_Gourd/1081.jpg",
+    "label": "Mướp đắng",
+    "sha256": "88fedd0d61937ee8789bb4b7d28dff47b2a9c126f7b8c77a60ae96e51f99cfc5"
+  },
+  {
+    "path": "Vegetable Images/validation/Bitter_Gourd/1158.jpg",
+    "label": "Mướp đắng",
+    "sha256": "bdfbac2803c827a6b7b1c69338d4463b172b5c97091e6c75d5bbe1642ebe27d8"
+  },
+  {
+    "path": "Vegetable Images/validation/Bitter_Gourd/1141.jpg",
+    "label": "Mướp đắng",
+    "sha256": "f28d38d7dd2d82f3c253058fd20f995a406b7142f4d8102fe34030f64ab25f40"
+  },
+  {
+    "path": "Vegetable Images/validation/Bitter_Gourd/1126.jpg",
+    "label": "Mướp đắng",
+    "sha256": "2bec9849e93a280bc2b9e372b3ea40f37acf84411d541dad21d9bf6227eb4fd4"
+  },
+  {
+    "path": "Vegetable Images/validation/Bitter_Gourd/1002.jpg",
+    "label": "Mướp đắng",
+    "sha256": "e1c6bc18717d349e438f42602c1c7016730df46ab813a98ee26f191181efa83c"
+  },
+  {
+    "path": "Vegetable Images/validation/Broccoli/1397.jpg",
+    "label": "Bông cải xanh",
+    "sha256": "d28334767e957e1c1a878313460958916b2eaff7390fd1af16c248cd51f7f809"
+  },
+  {
+    "path": "Vegetable Images/validation/Broccoli/1343.jpg",
+    "label": "Bông cải xanh",
+    "sha256": "d55cc296ca558f1d9345152dee51e9cfff7c61a5446f7b6c4d140550026a9aa0"
+  },
+  {
+    "path": "Vegetable Images/validation/Broccoli/1344.jpg",
+    "label": "Bông cải xanh",
+    "sha256": "97d9ec84d73b98786ce13fca1fafb2748e9b6d91d59d1b4e688c184894699cda"
+  },
+  {
+    "path": "Vegetable Images/validation/Broccoli/1269.jpg",
+    "label": "Bông cải xanh",
+    "sha256": "74ea6aba31e28530cca9d253e885ed78541e7526896fc1de6fcb858843e26284"
+  },
+  {
+    "path": "Vegetable Images/validation/Broccoli/1213.jpg",
+    "label": "Bông cải xanh",
+    "sha256": "7473d3c4532e8496da89bd89d8b906de0eed248bf2b682b7130e54e28012f6f3"
+  },
+  {
+    "path": "Vegetable Images/validation/Broccoli/1393.jpg",
+    "label": "Bông cải xanh",
+    "sha256": "50d07f2d8ddde5345b9fac68f098524c92a0cf7c1c10b0980ffebbe2dd06f584"
+  },
+  {
+    "path": "Vegetable Images/validation/Broccoli/1363.jpg",
+    "label": "Bông cải xanh",
+    "sha256": "68c88bbe3fb5754e8a2a859462ff2c6798ba6ef0d0523dbb670782b71a6b88f5"
+  },
+  {
+    "path": "Vegetable Images/validation/Broccoli/1324.jpg",
+    "label": "Bông cải xanh",
+    "sha256": "67e5d5abc3edcae63fdbdc1e67af9b13b84ead185a1acbbe6524693da0f6a809"
+  },
+  {
+    "path": "Vegetable Images/validation/Carrot/1259.jpg",
+    "label": "Cà rốt",
+    "sha256": "25e759ff1157c79679f10060ed8d90c64d522578bba28dc8b500b6ffe8114aab"
+  },
+  {
+    "path": "Vegetable Images/validation/Carrot/1230.jpg",
+    "label": "Cà rốt",
+    "sha256": "63fd7ed05e3e1fa69377d89edcf9075ead033ab6f922be76689834de7ccbb272"
+  },
+  {
+    "path": "Vegetable Images/validation/Carrot/1336.jpg",
+    "label": "Cà rốt",
+    "sha256": "eb82a512c3a635f1ee4a2fb5b53674dd2788a49485ad7fff686bd4c651abb932"
+  },
+  {
+    "path": "Vegetable Images/validation/Carrot/1324.jpg",
+    "label": "Cà rốt",
+    "sha256": "7e9d3a93ba6b56d37721ac7cba9f8f48ddb213330a9536dec1ccfeb9689ee086"
+  },
+  {
+    "path": "Vegetable Images/validation/Carrot/1210.jpg",
+    "label": "Cà rốt",
+    "sha256": "10ed1f09c1801bbf2f55d79d5ba6d5353c62bf36dac881f92d468158587e4517"
+  },
+  {
+    "path": "Vegetable Images/validation/Carrot/1344.jpg",
+    "label": "Cà rốt",
+    "sha256": "7c50e15b52a779bafb52ed35389ea29440d3c6c2d291c0f5ab63f39dc5a954ac"
+  },
+  {
+    "path": "Vegetable Images/validation/Carrot/1242.jpg",
+    "label": "Cà rốt",
+    "sha256": "fe52d1b6849ac4bdf514de65285852be98879c4388c0bf431796d6d67ffc52db"
+  },
+  {
+    "path": "Vegetable Images/validation/Carrot/1361.jpg",
+    "label": "Cà rốt",
+    "sha256": "cf4139c5db311c9adf7e5e8953365023c83472dbbd0437ebbf6efd4b3dbe5ebb"
+  },
+  {
+    "path": "Vegetable Images/validation/Cucumber/1393.jpg",
+    "label": "Dưa chuột",
+    "sha256": "0398736191b38dd70de998970a64c7ba9133a62a44374cade50acde5b6a142cd"
+  },
+  {
+    "path": "Vegetable Images/validation/Cucumber/1346.jpg",
+    "label": "Dưa chuột",
+    "sha256": "bdb07ff595a6ee4ff0e3aaf6c84fc701cc14d0e54d0f80636d4489924f5786f3"
+  },
+  {
+    "path": "Vegetable Images/validation/Cucumber/1229.jpg",
+    "label": "Dưa chuột",
+    "sha256": "8386b85c124f451b901b0063cbf5c80602d979c4d72ad2176c80f16f7a7fd205"
+  },
+  {
+    "path": "Vegetable Images/validation/Cucumber/1389.jpg",
+    "label": "Dưa chuột",
+    "sha256": "a01ed97b7ebfea563c4697f7dc61b2a89f5ad106dd810f44e46d7eb75047267e"
+  },
+  {
+    "path": "Vegetable Images/validation/Cucumber/1329.jpg",
+    "label": "Dưa chuột",
+    "sha256": "e8699572366742aac9060589d0a6272958c43fd20f7a38e331ab7714f28a6979"
+  },
+  {
+    "path": "Vegetable Images/validation/Cucumber/1257.jpg",
+    "label": "Dưa chuột",
+    "sha256": "fc089958e8e7e438cc11faeade7d8b01662633f83ec85839cf6c1faa34112deb"
+  },
+  {
+    "path": "Vegetable Images/validation/Cucumber/1251.jpg",
+    "label": "Dưa chuột",
+    "sha256": "1fa3c6bcd5c3df1a0d724fabe8ed497598662ad6f7585df1d6bf1980df1f72d0"
+  },
+  {
+    "path": "Vegetable Images/validation/Cucumber/1267.jpg",
+    "label": "Dưa chuột",
+    "sha256": "9a47fa5e875249b1549444ecb3ad9816a341e7c55f501b182b85fe79f934f072"
+  },
+  {
+    "path": "Vegetable Images/validation/Cabbage/1217.jpg",
+    "label": "Bắp cải",
+    "sha256": "da3cbf4a8978da7aa8715b15e12d3c7b76621c6978a5c16b90182a65c1b42228"
+  },
+  {
+    "path": "Vegetable Images/validation/Cabbage/1331.jpg",
+    "label": "Bắp cải",
+    "sha256": "29ad62c3a0a76b5884cc34cff21e73271bdc2fed3aa3ed79790cb68f96536f39"
+  },
+  {
+    "path": "Vegetable Images/validation/Cabbage/1203.jpg",
+    "label": "Bắp cải",
+    "sha256": "f1098dde019a0566b29d9820f9013a7e8aef247c2098c332e47902e95fb86f9d"
+  },
+  {
+    "path": "Vegetable Images/validation/Cabbage/1199.jpg",
+    "label": "Bắp cải",
+    "sha256": "a6666c30f70ef83c0d6bd9f4036ea7aa2741ee16e9d89f10b5d1cc541770bfa6"
+  },
+  {
+    "path": "Vegetable Images/validation/Cabbage/1384.jpg",
+    "label": "Bắp cải",
+    "sha256": "c20539705f014b280c75575f996f37ee84c240ff05150d3265e527a31f1ba12f"
+  },
+  {
+    "path": "Vegetable Images/validation/Cabbage/1383.jpg",
+    "label": "Bắp cải",
+    "sha256": "f4dd25844c89e1ccff2d51b96c84890b15d6154a220b3ce01a08dd236a436a6c"
+  },
+  {
+    "path": "Vegetable Images/validation/Cabbage/1350.jpg",
+    "label": "Bắp cải",
+    "sha256": "db4c0485ca3a47e3c9434ae31a0c125cc44a5269d5f696d1a65b4a0616c64048"
+  },
+  {
+    "path": "Vegetable Images/validation/Cabbage/1304.jpg",
+    "label": "Bắp cải",
+    "sha256": "22c74f314a22948844780376c91eb8c2333c6f0149e3db338448538a6eba738d"
+  },
+  {
+    "path": "Vegetable Images/validation/Cauliflower/1377.jpg",
+    "label": "Súp lơ trắng",
+    "sha256": "27a09171196ab253d27a6e488247a14ecd17afdf418aa009cca3f1990d9825dc"
+  },
+  {
+    "path": "Vegetable Images/validation/Cauliflower/1284.jpg",
+    "label": "Súp lơ trắng",
+    "sha256": "b74ce8b0c5e6e050eb0cf4f69d5731f87ea0a8f22911d9f66070ea9a04367012"
+  },
+  {
+    "path": "Vegetable Images/validation/Cauliflower/1287.jpg",
+    "label": "Súp lơ trắng",
+    "sha256": "98f0dec46350e56a338a65de11a89c495bdc6da3abbdb2a6137d63e9fc0feb89"
+  },
+  {
+    "path": "Vegetable Images/validation/Cauliflower/1272.jpg",
+    "label": "Súp lơ trắng",
+    "sha256": "a1c94695ef4297666651a62749f52441b79df1ea0a4a75934ee8c15de03575ff"
+  },
+  {
+    "path": "Vegetable Images/validation/Cauliflower/1446.jpg",
+    "label": "Súp lơ trắng",
+    "sha256": "ecd5b16ecb3fb63c7c5ea4e6b2fb0a8dca6306cb7d0eeb2037af43503c9df53d"
+  },
+  {
+    "path": "Vegetable Images/validation/Cauliflower/1438.jpg",
+    "label": "Súp lơ trắng",
+    "sha256": "bd315e402c330c9c417f654979497be6a28553ca307f0e5208a9d843f4aa1955"
+  },
+  {
+    "path": "Vegetable Images/validation/Cauliflower/1306.jpg",
+    "label": "Súp lơ trắng",
+    "sha256": "00d7a6a67b1d0853161d905a4126a9b17b6427d9beabd7e32bfa16b84f889673"
+  },
+  {
+    "path": "Vegetable Images/validation/Cauliflower/1290.jpg",
+    "label": "Súp lơ trắng",
+    "sha256": "8fbe828b0915247c84c8757c6784ee9117f83d0f9f96ecd657654de652dd8bc9"
+  },
+  {
+    "path": "Vegetable Images/validation/Potato/1365.jpg",
+    "label": "Khoai tây",
+    "sha256": "c772e8f8e52206b134a76fcbff8695227ae3a2600fce11fd05b9e0e54848c323"
+  },
+  {
+    "path": "Vegetable Images/validation/Potato/1255.jpg",
+    "label": "Khoai tây",
+    "sha256": "74ec9008dc8e61c2a942b35bb946fe78e3f2f71966e3fc89a7efed9a33051341"
+  },
+  {
+    "path": "Vegetable Images/validation/Potato/1246.jpg",
+    "label": "Khoai tây",
+    "sha256": "fb466832a57de3ecaaa266c5aebbb160cd5bfee5d9c84c166dc9bdedd917fa0a"
+  },
+  {
+    "path": "Vegetable Images/validation/Potato/1393.jpg",
+    "label": "Khoai tây",
+    "sha256": "dc59151b599878ba259d44b61a3fe547f853dbbb1991d4a4a3d898d537610cd3"
+  },
+  {
+    "path": "Vegetable Images/validation/Potato/1376.jpg",
+    "label": "Khoai tây",
+    "sha256": "c558fad7d31956df33b24755daf772b65c8255cbb6ac31594f83340be5bdce87"
+  },
+  {
+    "path": "Vegetable Images/validation/Potato/1300.jpg",
+    "label": "Khoai tây",
+    "sha256": "15b3118457b867257d282fb4b53b07776b9f2ea8e338f3abec6f8df47e308f00"
+  },
+  {
+    "path": "Vegetable Images/validation/Potato/1294.jpg",
+    "label": "Khoai tây",
+    "sha256": "e89b214af09836de554475527910d5dec4818d2da6a215b8eb43d8c4f5346e5a"
+  },
+  {
+    "path": "Vegetable Images/validation/Potato/1273.jpg",
+    "label": "Khoai tây",
+    "sha256": "b5d65c322e1614b2b122c43eaf82daf0c84c979e46a0bb5d4d5f8485dae8e42d"
+  },
+  {
+    "path": "Vegetable Images/validation/Tomato/1361.jpg",
+    "label": "Cà chua",
+    "sha256": "95ca007ae698cc91dcffe5e0de927752cee1e8c8d63bc29b344bd63cc7f64c7a"
+  },
+  {
+    "path": "Vegetable Images/validation/Tomato/1279.jpg",
+    "label": "Cà chua",
+    "sha256": "a9e9b5620f15c2a630e919fba23dcd059861062f35459a240792d20bad75b352"
+  },
+  {
+    "path": "Vegetable Images/validation/Tomato/1390.jpg",
+    "label": "Cà chua",
+    "sha256": "44cb1a42cf2030109ac5f052559c628c7a25153a9650b8def8ffce9fd478ba66"
+  },
+  {
+    "path": "Vegetable Images/validation/Tomato/1362.jpg",
+    "label": "Cà chua",
+    "sha256": "35dc9e21446a48213be9f4b1bafdcdbafd28fadc43e9fa66f01fb65db121946e"
+  },
+  {
+    "path": "Vegetable Images/validation/Tomato/1357.jpg",
+    "label": "Cà chua",
+    "sha256": "fab474f9e8681983fdc3b3a0c9c569f52966fc03cd17d9109aa4642550dfbc8d"
+  },
+  {
+    "path": "Vegetable Images/validation/Tomato/1338.jpg",
+    "label": "Cà chua",
+    "sha256": "c6188b17494b64864977f59887d4da9c34ada6bc5e01bab12a1e24e6cb2df58b"
+  },
+  {
+    "path": "Vegetable Images/validation/Tomato/1242.jpg",
+    "label": "Cà chua",
+    "sha256": "68d06426539c2bec9bad11b2a8febe357a4cee2c0db695ef5543a738309014c3"
+  },
+  {
+    "path": "Vegetable Images/validation/Tomato/1217.jpg",
+    "label": "Cà chua",
+    "sha256": "ab22ea1e04861e73bb1a160fd876a5c6a204b1e632ad2c46aaeac515884ecc5b"
+  },
+  {
+    "path": "Vegetable Images/validation/Capsicum/1396.jpg",
+    "label": "Ớt chuông",
+    "sha256": "7fea9da888c47fea9148617d4e3123f89e80aed4808ca35f88ed090f67d915dd"
+  },
+  {
+    "path": "Vegetable Images/validation/Capsicum/1232.jpg",
+    "label": "Ớt chuông",
+    "sha256": "52ee05c74a186a6a7741537d2ca7d20983ba4fe1f4606e45d28b90938a05c7d6"
+  },
+  {
+    "path": "Vegetable Images/validation/Capsicum/1338.jpg",
+    "label": "Ớt chuông",
+    "sha256": "d5cecd16fe08b474a516db17b8d237a4d4fc5c57fbc48390ecd0137203c19543"
+  },
+  {
+    "path": "Vegetable Images/validation/Capsicum/1369.jpg",
+    "label": "Ớt chuông",
+    "sha256": "c767e79f7bb5fa95fdf266446dcb947ad870b768c9b3634238b03e67404bd022"
+  },
+  {
+    "path": "Vegetable Images/validation/Capsicum/1353.jpg",
+    "label": "Ớt chuông",
+    "sha256": "214821406bffa1c2fc619f6a2a33502e99bdef3d3dc93400b6f6136e77f910ec"
+  },
+  {
+    "path": "Vegetable Images/validation/Capsicum/1224.jpg",
+    "label": "Ớt chuông",
+    "sha256": "73e8950cc8bc03a8d0b2fdcd60470963319638aaea8895fdc243bd6432fdbc7c"
+  },
+  {
+    "path": "Vegetable Images/validation/Capsicum/1340.jpg",
+    "label": "Ớt chuông",
+    "sha256": "4b4f4a0ed17d1d6563ab96c0531dc2f50a6f0eb5f5e3dddc1fc1b7f64477c80b"
+  },
+  {
+    "path": "Vegetable Images/validation/Capsicum/1269.jpg",
+    "label": "Ớt chuông",
+    "sha256": "69ef64cc4a0dd8778027ea1c763c7ac7077a7969c28f1cc7e543008a794da230"
+  },
+  {
+    "path": "Vegetable Images/validation/Pumpkin/1368.jpg",
+    "label": "Bí đỏ",
+    "sha256": "c69881babfb2ac54d5d96ce26fd9602cd3d22181ca8b788a32d62c1f3191c404"
+  },
+  {
+    "path": "Vegetable Images/validation/Pumpkin/1353.jpg",
+    "label": "Bí đỏ",
+    "sha256": "2a4c730ef802dde134417c45f9e36f4c6029a82aefe4ac45e927e17daf92ddb3"
+  },
+  {
+    "path": "Vegetable Images/validation/Pumpkin/1395.jpg",
+    "label": "Bí đỏ",
+    "sha256": "d6c1d968a6abe8e0884541c7820f64da350a53fbb4d0f40270d33ed8f80423b3"
+  },
+  {
+    "path": "Vegetable Images/validation/Pumpkin/1283.jpg",
+    "label": "Bí đỏ",
+    "sha256": "02cd651c22daf456ec2b47d2d511c9b297fe6447f98d25b358d6044e209de032"
+  },
+  {
+    "path": "Vegetable Images/validation/Pumpkin/1206.jpg",
+    "label": "Bí đỏ",
+    "sha256": "0eb7ab869933d8b633f6d3b8ab72b2d6cdd89a22d0e5f114e3ed5b9d8eb15bdb"
+  },
+  {
+    "path": "Vegetable Images/validation/Pumpkin/1363.jpg",
+    "label": "Bí đỏ",
+    "sha256": "618f69e305d383fbc0784b0da1e426ef98032947cc00c1c2774ea78cbbe3b60c"
+  },
+  {
+    "path": "Vegetable Images/validation/Pumpkin/1349.jpg",
+    "label": "Bí đỏ",
+    "sha256": "e4b9539ec2887851b8979a0ff3acd2c4da269cb6271e28f9ce1898dba32b293e"
+  },
+  {
+    "path": "Vegetable Images/validation/Pumpkin/1338.jpg",
+    "label": "Bí đỏ",
+    "sha256": "dff454b84f61d69ef5e3cf0d55fb7a8d78fffc56781d95216f0eb1e2ea35e8e1"
+  }
+]
