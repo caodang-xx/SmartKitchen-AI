@@ -275,3 +275,5 @@ Tuần 4 · feat/auth-inventory dựa trên feat/foundation. Đã build frontend
 - feat/produce96 · PR #33 tại d5626c7 đã build VITE_BROWSER_AI=1, 30 kiểm thử Node đạt. Chromium kiểm tra 4 tình huống mô phỏng và ảnh cà chua thật trên V3 và V5A. Bộ validation và kết quả CPU tại ai/PRODUCE96.md. Chưa thử camera vật lý.
 
 - feat/pretrained-produce · So sánh CPU trên 80 ảnh validation tại ai/PRETRAINED.md. V5A 46/80, YOLO11m 55/80 trước lọc khung. 6 kiểm thử đạt. Chưa đổi web.
+
+- feat/dual48 · ai/DUAL48.md thử CPU 48 ảnh. Tăng tên đúng và tên thừa. Giữ web hiện tại.

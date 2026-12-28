@@ -1,0 +1,48 @@
+{"path": "Vegetable Images/validation/Radish/1305.jpg", "label": "Củ cải", "base": [], "extra": [], "review": [], "ms": [776, 1171]}
+{"path": "Vegetable Images/validation/Radish/1247.jpg", "label": "Củ cải", "base": ["Cà rốt"], "extra": ["Củ cải"], "review": ["Củ cải"], "ms": [265, 981]}
+{"path": "Vegetable Images/validation/Radish/1317.jpg", "label": "Củ cải", "base": ["Cà rốt"], "extra": ["Củ cải"], "review": ["Củ cải"], "ms": [255, 1115]}
+{"path": "Vegetable Images/validation/Radish/1294.jpg", "label": "Củ cải", "base": [], "extra": ["Củ cải"], "review": ["Củ cải"], "ms": [370, 1435]}
+{"path": "Vegetable Images/validation/Bottle_Gourd/1383.jpg", "label": "Bầu", "base": ["Dưa chuột"], "extra": [], "review": [], "ms": [449, 1902]}
+{"path": "Vegetable Images/validation/Bottle_Gourd/1358.jpg", "label": "Bầu", "base": [], "extra": [], "review": [], "ms": [264, 1310]}
+{"path": "Vegetable Images/validation/Bottle_Gourd/1252.jpg", "label": "Bầu", "base": [], "extra": [], "review": [], "ms": [263, 1274]}
+{"path": "Vegetable Images/validation/Bottle_Gourd/1258.jpg", "label": "Bầu", "base": ["Bầu"], "extra": ["Bầu"], "review": [], "ms": [352, 1854]}
+{"path": "Vegetable Images/validation/Bitter_Gourd/1073.jpg", "label": "Mướp đắng", "base": [], "extra": ["Mướp đắng"], "review": ["Mướp đắng"], "ms": [266, 817]}
+{"path": "Vegetable Images/validation/Bitter_Gourd/1112.jpg", "label": "Mướp đắng", "base": [], "extra": ["Mướp đắng"], "review": ["Mướp đắng"], "ms": [242, 806]}
+{"path": "Vegetable Images/validation/Bitter_Gourd/1187.jpg", "label": "Mướp đắng", "base": [], "extra": ["Mướp đắng"], "review": ["Mướp đắng"], "ms": [231, 1766]}
+{"path": "Vegetable Images/validation/Bitter_Gourd/1184.jpg", "label": "Mướp đắng", "base": [], "extra": ["Mướp đắng"], "review": ["Mướp đắng"], "ms": [450, 1100]}
+{"path": "Vegetable Images/validation/Broccoli/1289.jpg", "label": "Bông cải xanh", "base": [], "extra": [], "review": [], "ms": [456, 1107]}
+{"path": "Vegetable Images/validation/Broccoli/1214.jpg", "label": "Bông cải xanh", "base": [], "extra": [], "review": [], "ms": [223, 1714]}
+{"path": "Vegetable Images/validation/Broccoli/1277.jpg", "label": "Bông cải xanh", "base": [], "extra": ["Mướp đắng"], "review": ["Mướp đắng"], "ms": [541, 3280]}
+{"path": "Vegetable Images/validation/Broccoli/1310.jpg", "label": "Bông cải xanh", "base": [], "extra": ["Mướp đắng", "Súp lơ trắng"], "review": ["Mướp đắng"], "ms": [468, 3204]}
+{"path": "Vegetable Images/validation/Carrot/1373.jpg", "label": "Cà rốt", "base": ["Cà rốt"], "extra": ["Khoai tây"], "review": ["Khoai tây"], "ms": [426, 1382]}
+{"path": "Vegetable Images/validation/Carrot/1227.jpg", "label": "Cà rốt", "base": ["Cà rốt"], "extra": ["Cà chua"], "review": [], "ms": [563, 2401]}
+{"path": "Vegetable Images/validation/Carrot/1395.jpg", "label": "Cà rốt", "base": ["Cà rốt"], "extra": [], "review": [], "ms": [314, 2349]}
+{"path": "Vegetable Images/validation/Carrot/1309.jpg", "label": "Cà rốt", "base": ["Cà rốt"], "extra": ["Khoai tây"], "review": ["Khoai tây"], "ms": [367, 2589]}
+{"path": "Vegetable Images/validation/Cucumber/1270.jpg", "label": "Dưa chuột", "base": [], "extra": ["Dưa chuột"], "review": [], "ms": [669, 1899]}
+{"path": "Vegetable Images/validation/Cucumber/1369.jpg", "label": "Dưa chuột", "base": ["Dưa chuột"], "extra": [], "review": [], "ms": [308, 1569]}
+{"path": "Vegetable Images/validation/Cucumber/1318.jpg", "label": "Dưa chuột", "base": ["Dưa chuột"], "extra": [], "review": [], "ms": [316, 1975]}
+{"path": "Vegetable Images/validation/Cucumber/1339.jpg", "label": "Dưa chuột", "base": ["Dưa chuột"], "extra": [], "review": [], "ms": [332, 1461]}
+{"path": "Vegetable Images/validation/Cabbage/1261.jpg", "label": "Bắp cải", "base": ["Bắp cải"], "extra": ["Bắp cải"], "review": [], "ms": [293, 1948]}
+{"path": "Vegetable Images/validation/Cabbage/1364.jpg", "label": "Bắp cải", "base": ["Bắp cải"], "extra": ["Bắp cải"], "review": [], "ms": [240, 1446]}
+{"path": "Vegetable Images/validation/Cabbage/1368.jpg", "label": "Bắp cải", "base": ["Bắp cải", "Súp lơ trắng"], "extra": ["Bắp cải", "Súp lơ trắng"], "review": [], "ms": [231, 1503]}
+{"path": "Vegetable Images/validation/Cabbage/1276.jpg", "label": "Bắp cải", "base": ["Bắp cải"], "extra": ["Bắp cải"], "review": [], "ms": [230, 791]}
+{"path": "Vegetable Images/validation/Cauliflower/1292.jpg", "label": "Súp lơ trắng", "base": ["Súp lơ trắng"], "extra": ["Súp lơ trắng"], "review": [], "ms": [244, 1150]}
+{"path": "Vegetable Images/validation/Cauliflower/1324.jpg", "label": "Súp lơ trắng", "base": ["Súp lơ trắng"], "extra": ["Súp lơ trắng"], "review": [], "ms": [241, 1629]}
+{"path": "Vegetable Images/validation/Cauliflower/1285.jpg", "label": "Súp lơ trắng", "base": ["Cà chua", "Súp lơ trắng"], "extra": ["Súp lơ trắng"], "review": [], "ms": [258, 1636]}
+{"path": "Vegetable Images/validation/Cauliflower/1428.jpg", "label": "Súp lơ trắng", "base": ["Cà chua", "Khoai tây", "Súp lơ trắng"], "extra": ["Súp lơ trắng"], "review": [], "ms": [252, 1335]}
+{"path": "Vegetable Images/validation/Potato/1252.jpg", "label": "Khoai tây", "base": ["Khoai tây"], "extra": ["Khoai tây"], "review": [], "ms": [275, 1204]}
+{"path": "Vegetable Images/validation/Potato/1285.jpg", "label": "Khoai tây", "base": ["Khoai tây"], "extra": ["Khoai tây"], "review": [], "ms": [244, 1325]}
+{"path": "Vegetable Images/validation/Potato/1323.jpg", "label": "Khoai tây", "base": ["Khoai tây"], "extra": ["Khoai tây"], "review": [], "ms": [257, 1487]}
+{"path": "Vegetable Images/validation/Potato/1381.jpg", "label": "Khoai tây", "base": [], "extra": ["Khoai tây"], "review": ["Khoai tây"], "ms": [272, 1386]}
+{"path": "Vegetable Images/validation/Tomato/1325.jpg", "label": "Cà chua", "base": ["Cà chua"], "extra": [], "review": [], "ms": [406, 1312]}
+{"path": "Vegetable Images/validation/Tomato/1317.jpg", "label": "Cà chua", "base": [], "extra": ["Cà chua"], "review": [], "ms": [235, 1454]}
+{"path": "Vegetable Images/validation/Tomato/1360.jpg", "label": "Cà chua", "base": [], "extra": ["Cà chua"], "review": [], "ms": [251, 1195]}
+{"path": "Vegetable Images/validation/Tomato/1259.jpg", "label": "Cà chua", "base": ["Cà rốt"], "extra": [], "review": [], "ms": [224, 877]}
+{"path": "Vegetable Images/validation/Capsicum/1363.jpg", "label": "Ớt chuông", "base": ["Ớt chuông"], "extra": ["Ớt chuông"], "review": [], "ms": [654, 1593]}
+{"path": "Vegetable Images/validation/Capsicum/1245.jpg", "label": "Ớt chuông", "base": [], "extra": [], "review": [], "ms": [273, 2044]}
+{"path": "Vegetable Images/validation/Capsicum/1253.jpg", "label": "Ớt chuông", "base": ["Cà chua"], "extra": ["Ớt chuông"], "review": [], "ms": [492, 2350]}
+{"path": "Vegetable Images/validation/Capsicum/1399.jpg", "label": "Ớt chuông", "base": ["Ớt chuông"], "extra": ["Ớt chuông"], "review": [], "ms": [523, 2379]}
+{"path": "Vegetable Images/validation/Pumpkin/1340.jpg", "label": "Bí đỏ", "base": [], "extra": [], "review": [], "ms": [331, 1900]}
+{"path": "Vegetable Images/validation/Pumpkin/1299.jpg", "label": "Bí đỏ", "base": [], "extra": [], "review": [], "ms": [359, 1708]}
+{"path": "Vegetable Images/validation/Pumpkin/1261.jpg", "label": "Bí đỏ", "base": ["Dưa chuột"], "extra": [], "review": [], "ms": [424, 1547]}
+{"path": "Vegetable Images/validation/Pumpkin/1271.jpg", "label": "Bí đỏ", "base": [], "extra": [], "review": [], "ms": [264, 1605]}
