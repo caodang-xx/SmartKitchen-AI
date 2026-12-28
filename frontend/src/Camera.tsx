@@ -1,3 +1,4 @@
+import { additions } from './deepScan'
 import { splitScan } from './scanReview'
 import {classNames, type Hit, type Version} from './browserAI'
 import { localAI, detectLocal } from './browserAI'
@@ -178,7 +179,29 @@ export default function Camera({
           [entries.length - 1]?.scrollIntoView({ block: 'nearest' }),
       )
   }
+  async function deepScan() {
+    if (!blob || busy) return
+    setStatus('')
+    warn('')
+    setBusy('Đang mở bộ quét chuyên sâu…')
+    try {
+      const signal = AbortSignal.any([lifetime.current.signal, AbortSignal.timeout(180000)])
+      const result = await detectLocal('deep', blob, signal, setBusy)
+      signal.throwIfAborted()
+      const more = additions(result.suggestions, [...rows,...review].map(r=>r.name), canonical)
+      setReview(prev=>[...prev,...more.map(s=>({
+        ...entry(s.name,s.unit_hint,s.top_confidence), boxes:s.boxes.filter(b=>b.score>=.25)
+      }))])
+      setStatus(more.length ? 'Có thêm '+more.length+' gợi ý. Chọn nguyên liệu bạn thấy trong ảnh.' :
+        'Chưa tìm thấy gợi ý mới. Bạn có thể dùng quét thường hoặc nhập tay.')
+    } catch (e) {
+      warn(message(e))
+    } finally {
+      setBusy('')
+    }
+  }
   async function analyze() {
+    setStatus('')
     if (!blob) return
     if (!account && !localAI) {
       login()
@@ -376,6 +399,14 @@ export default function Camera({
                 </button>
               </>
             )}
+          </div>
+        )}
+        {localAI && import.meta.env.VITE_DEEP_SCAN === '1' && blob && !offline && (
+          <div>
+            <button type="button" className="soft full" onClick={deepScan} disabled={!!busy}>
+              <ScanLine /> Quét chuyên sâu
+            </button>
+            <small>Thử tìm thêm bầu, củ cải, mướp đắng và khoai tây. Tải khoảng 80 MB lần đầu. Ảnh ở lại trên máy.</small>
           </div>
         )}
         {!editing && !live && (

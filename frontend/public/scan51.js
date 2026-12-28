@@ -6,11 +6,16 @@ export async function infer(data, progress, signal, version) {
   let stage = 'download',
     session
   try {
+    const deep = version === 'deep'
     const expanded = version === 'v5a'
-    const res = await fetch(expanded ? '/ai/ingredient-v5a.onnx' : '/ai/ingredient-v3.onnx', { signal })
+    const res = await fetch(deep ? '/ai/deep.onnx' : expanded ? '/ai/ingredient-v5a.onnx' : '/ai/ingredient-v3.onnx', { signal })
     if (!res.ok) throw Error(String(res.status))
     const bytes = new Uint8Array(await res.arrayBuffer())
-    if (bytes.length !== (expanded ? 19250750 : 19243727)) throw Error('Incomplete model')
+    if (deep) {
+      const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))
+      if (Array.from(digest,b=>b.toString(16).padStart(2,'0')).join('') !== '6807ab13b77359bcf988022a4dcc4f81a163dd95ba48126341724f8ca7ae47d7')
+        throw Error('Invalid deep model')
+    } else if (bytes.length !== (expanded ? 19250750 : 19243727)) throw Error('Incomplete model')
     stage = 'engine'
     session = await InferenceSession.create(bytes, {
       executionProviders: ['wasm'],
@@ -55,8 +60,8 @@ export async function infer(data, progress, signal, version) {
     })
     const out = outputs[session.outputNames[0]]
     try {
-      return boxes(out.data,out.dims,expanded ? 39 : 30,w,h,.15)
-    } finally { out.dispose() }
+      return boxes(out.data,out.dims,deep ? 35 : expanded ? 39 : 30,w,h,.15)
+    } finally { Object.values(outputs).forEach(t=>t.dispose()) }
   } catch (e) {
     throw Error(stage, { cause: e })
   } finally {

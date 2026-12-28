@@ -1,7 +1,8 @@
+import {deepNames} from './deepScan'
 import expanded from '../../ai/v5-names.json'
-export type Version = 'v3' | 'v5a'
+export type Version = 'v3' | 'v5a' | 'deep'
 export type Hit = {id:number;score:number;x1:number;y1:number;x2:number;y2:number}
-export const classNames = (version:Version) => version==='v5a' ? expanded : names_by_id
+export const classNames = (version:Version) => version==='deep' ? Array.from({length:35},(_,i)=>deepNames[i] || '') : version==='v5a' ? expanded : names_by_id
 import { names_by_id } from '../../ai/v3-validation.json'
 export const localAI = import.meta.env.VITE_BROWSER_AI === '1'
 
@@ -48,8 +49,7 @@ export async function detectLocal(
       hits = await infer(blob, ready, signal, version)
     } catch (e) {
       const errors: Record<string, string> = {
-        download:
-          'Chưa tải đủ mô hình 19 MB. Kiểm tra kết nối rồi bấm Nhận diện lại.',
+        download: version==='deep' ? 'Không tải được bộ quét chuyên sâu. Bạn vẫn có thể dùng quét thường.' : 'Chưa tải đủ mô hình 19 MB. Kiểm tra kết nối rồi bấm Nhận diện lại.',
         engine:
           'Không mở được WebAssembly. Thử trình duyệt Chrome hoặc Edge mới nhất và đóng bớt thẻ.',
         image: 'Không đọc được ảnh. Hãy thử ảnh JPG khác.',
@@ -63,7 +63,7 @@ export async function detectLocal(
   }
   const names=classNames(version)
   return {
-    suggestions: [...new Set(hits.map(h=>h.id))].map(id=>{
+    suggestions: [...new Set(hits.filter(h=>names[h.id]).map(h=>h.id))].map(id=>{
       const boxes=hits.filter(h=>h.id===id)
       return {name:names[id],top_confidence:boxes[0].score,boxes,
         unit_hint:names[id]==='Trứng'?'quả':'g'}
