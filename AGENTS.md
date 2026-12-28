@@ -277,3 +277,5 @@ Tuần 4 · feat/auth-inventory dựa trên feat/foundation. Đã build frontend
 - feat/pretrained-produce · So sánh CPU trên 80 ảnh validation tại ai/PRETRAINED.md. V5A 46/80, YOLO11m 55/80 trước lọc khung. 6 kiểm thử đạt. Chưa đổi web.
 
 - feat/dual48 · ai/DUAL48.md thử CPU 48 ảnh. Tăng tên đúng và tên thừa. Giữ web hiện tại.
+
+- feat/deep-scan · ai/DEEP_SCAN.md. Build và 21 kiểm thử Node đạt. Chromium xác nhận trên ảnh thật và khi tệp lỗi. Chưa phát hành.

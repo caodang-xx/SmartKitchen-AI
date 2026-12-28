@@ -34,7 +34,7 @@ def labels(out, names):
     return {names[i] for i in top[scores.max(axis=0) >= .25] if names[i]}
 
 
-def model(path, kind, mapping=MAP):
+def model(path, kind, mapping=MAP, export_path=None):
     if checksum(path) != (WEB if kind == "web" else FRUIT):
         raise ValueError("Unexpected model digest")
     if kind == "web":
@@ -59,6 +59,9 @@ def model(path, kind, mapping=MAP):
     net = DetectionModel("yolo11m.yaml", nc=35, verbose=False)
     net.load_state_dict(imported.state_dict(), strict=True)
     net.eval().fuse(verbose=False)
+    if export_path is not None:
+        torch.onnx.export(net, torch.zeros(1,3,640,640), str(export_path), opset_version=17, dynamo=False, input_names=["images"])
+        return imported.names
 
     @torch.inference_mode()
     def infer(x):
