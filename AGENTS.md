@@ -273,3 +273,5 @@ Tuần 4 · feat/auth-inventory dựa trên feat/foundation. Đã build frontend
 - feat/scan-review · Thử lọc gợi ý theo hai mức trên nhánh riêng. Chạy node --test frontend/tests/scanReview.test.mjs với Node 24. Chưa đổi trọng số hoặc triển khai. Điểm V8.1 trên Colab không đại diện V3/V5A trên trình duyệt.
 
 - feat/produce96 · PR #33 tại d5626c7 đã build VITE_BROWSER_AI=1, 30 kiểm thử Node đạt. Chromium kiểm tra 4 tình huống mô phỏng và ảnh cà chua thật trên V3 và V5A. Bộ validation và kết quả CPU tại ai/PRODUCE96.md. Chưa thử camera vật lý.
+
+- feat/pretrained-produce · So sánh CPU trên 80 ảnh validation tại ai/PRETRAINED.md. V5A 46/80, YOLO11m 55/80 trước lọc khung. 6 kiểm thử đạt. Chưa đổi web.

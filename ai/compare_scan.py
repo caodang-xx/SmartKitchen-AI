@@ -34,7 +34,7 @@ def labels(out, names):
     return {names[i] for i in top[scores.max(axis=0) >= .25] if names[i]}
 
 
-def model(path, kind):
+def model(path, kind, mapping=MAP):
     if checksum(path) != (WEB if kind == "web" else FRUIT):
         raise ValueError("Unexpected model digest")
     if kind == "web":
@@ -53,8 +53,8 @@ def model(path, kind):
                 "MaxPool2d Identity Sequential Upsample Conv2d BatchNorm2d ModuleList SiLU".split()]
     with torch.serialization.safe_globals([DetectionModel, *allowed]):
         imported = torch.load(path, weights_only=True, map_location="cpu")["model"]
-    names = [MAP.get(imported.names[i]) for i in range(35)]
-    if set(names)-{None} != set(MAP.values()):
+    names = [mapping.get(imported.names[i]) for i in range(35)]
+    if set(names)-{None} != set(mapping.values()):
         raise ValueError("Unexpected labels")
     net = DetectionModel("yolo11m.yaml", nc=35, verbose=False)
     net.load_state_dict(imported.state_dict(), strict=True)
