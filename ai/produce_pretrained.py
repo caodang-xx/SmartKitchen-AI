@@ -14,7 +14,7 @@ TARGETS = {'Cà chua', 'Cà rốt', 'Khoai tây', 'Dưa chuột', 'Bầu',
            'Mướp đắng', 'Củ cải', 'Bắp cải', 'Ớt chuông', 'Súp lơ trắng'}
 
 
-def evaluate(archive, weights):
+def predictor(weights):
     labels = dict(MAP, Capsicum='Ớt chuông')
     if checksum(weights) == '52c74f3885b306368944c3073b5009da550ef2e5e09751c8ccdd55925915cdd8':
         import onnxruntime as ort
@@ -27,6 +27,11 @@ def evaluate(archive, weights):
     else:
         with redirect_stdout(sys.stderr):
             infer = model(weights, 'fruit', labels)
+    return infer
+
+
+def evaluate(archive, weights):
+    infer = predictor(weights)
     rows = json.loads((ROOT / 'produce96.json').read_text())
     results = {name: [0, 0] for name in sorted(TARGETS)}
     with zipfile.ZipFile(archive) as source:
