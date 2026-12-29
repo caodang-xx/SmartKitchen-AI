@@ -1,0 +1,37 @@
+{
+  "images": 207,
+  "boxes": 1674,
+  "approved": 0,
+  "existing_train_images": 96,
+  "additional_boxes": 634,
+  "patch_labels": {
+    "Thịt lợn": 1,
+    "Đậu phụ": 19,
+    "Thịt gà": 15,
+    "Rau muống": 0,
+    "Giá đỗ": 0,
+    "Dứa": 62
+  },
+  "patch_sha256": "2af495fa9dd65268c1f9d08377b59631fea4e31f5e40949e37b73579a4e821e2",
+  "sources": {
+    "food.zip": 2,
+    "fridge.zip": 8,
+    "4.zip": 91,
+    "2.zip": 106
+  },
+  "by_label": {
+    "Thịt lợn": 0,
+    "Đậu phụ": 0,
+    "Thịt gà": 53,
+    "Rau muống": 0,
+    "Giá đỗ": 0,
+    "Dứa": 154
+  },
+  "excluded": {
+    "stem": 626,
+    "existing": 88,
+    "similar": 1,
+    "invalid": 3
+  },
+  "manifest_sha256": "f3ce5b4715c01cbf580095474b90fadb47a56e4284a3bab0d5678d91232bd5df"
+}

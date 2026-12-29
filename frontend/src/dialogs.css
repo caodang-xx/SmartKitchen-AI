@@ -1,0 +1,102 @@
+.portions {
+  background: #f5f7ed;
+  padding: 12px 16px;
+  border-radius: 14px;
+  margin-top: 14px;
+}
+.portions li {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px;
+  font-size: 14px;
+}
+button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+dialog {
+  margin: auto;
+  width: min(500px, 94vw);
+  max-height: 90dvh;
+  color: #163f32;
+  background: #fffef8;
+  border-radius: 26px;
+  box-shadow: 0 24px 70px #08291e40;
+}
+dialog::backdrop {
+  background: #0a251ccb;
+  backdrop-filter: blur(5px);
+}
+.cook-inner {
+  padding: clamp(16px, 4vw, 32px);
+}
+.cook-inner h3 {
+  margin: 16px 0;
+}
+.cook-inner li::marker {
+  color: #ac4912;
+  font-weight: bold;
+}
+.action {
+  background: #185941;
+  color: white;
+  justify-content: center;
+  width: 100%;
+  min-height: 48px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  dialog[open] {
+    animation: serve 0.28s ease-out;
+  }
+}
+.fridge .cook-inner {
+  display: grid;
+  gap: 16px;
+  overflow-wrap: anywhere;
+}
+.fridge form {
+  background: #edf3e6;
+  border-radius: 18px;
+  padding: 18px;
+  display: grid;
+  gap: 13px;
+  min-width: 0;
+}
+.fridge label {
+  font-size: 14px;
+  font-weight: 600;
+  min-width: 0;
+}
+.fridge input,
+.fridge select {
+  display: block;
+  width: 100%;
+  background: white;
+  border-radius: 10px;
+  padding: 10px;
+  margin-top: 4px;
+  border: 1px solid #ccd9ce;
+  font-weight: 400;
+}
+.fridge .lot {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 0;
+  border-bottom: 1px solid #dde6d6;
+}
+.fridge .lot p {
+  font-size: 13px;
+}
+.fridge .soon,
+.fridge [role='alert'] {
+  color: #a23d13;
+}
+.fridge small {
+  margin: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fridge .lot {
+    animation: serve 0.25s ease-out;
+  }
+}

@@ -1,0 +1,74 @@
+.lab {
+  display: flex;
+  justify-content: center;
+  padding: 16px 0 36px;
+}
+.lab-open {
+  border: 1px solid #cddacd;
+  background: #eef5e8;
+  color: var(--pine);
+  padding: 14px 21px;
+  border-radius: 30px;
+  font-size: 14px;
+}
+.lab-open:hover {
+  background: #deecd7;
+}
+.editor p,
+.guide-gap {
+  font-size: 14px;
+  line-height: 1.55;
+  margin: 12px 0;
+}
+.editor textarea {
+  display: block;
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #ccd9ce;
+  border-radius: 14px;
+  background: white;
+  font-size: 16px;
+  line-height: 1.55;
+  resize: vertical;
+}
+.editor textarea:focus {
+  outline: 2px solid #277157;
+}
+.editor .row b {
+  font-size: 14px;
+}
+.editor ol {
+  display: grid;
+  gap: 8px;
+  max-height: 23dvh;
+  overflow: auto;
+  margin: 6px 0 16px;
+  font-size: 13px;
+}
+.editor li {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+}
+.editor li span {
+  background: #e6efdf;
+  min-width: 23px;
+  padding: 2px 4px;
+  text-align: center;
+  border-radius: 12px;
+  font-weight: 600;
+}
+.editor strong {
+  display: block;
+  font-weight: 500;
+  color: #ac451e;
+}
+.guide-gap {
+  background: #fff2db;
+  color: #873b1c;
+  margin: 0;
+  padding: 10px var(--inset);
+}
+body:has(.lab dialog[open]) {
+  overflow: hidden;
+}
