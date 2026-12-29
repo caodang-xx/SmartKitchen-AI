@@ -9,7 +9,8 @@ const paths={prev:'M15 5l-7 7 7 7',next:'M9 5l7 7-7 7',play:'M7 4l12 8-12 8Z',pa
 export function makeBanner(React){
  const {createElement:h,useState,useEffect,useRef}=React
  const icon=name=>h('svg',{width:20,height:20,viewBox:'0 0 24 24','aria-hidden':true,stroke:'currentColor',strokeWidth:2,strokeLinecap:'round',strokeLinejoin:'round',fill:'none'},h('path',{d:paths[name]}))
- return function Suggestions({dishes,picture,open,ranked,selected}){
+ return function Suggestions({dishes,picture:lookup,open,ranked,selected}){
+   const picture=dish=>lookup(dish.name)
    const deck=featured(dishes,ranked)
    const count=deck.length,signature=JSON.stringify(deck.map(x=>x.name))
    const [slot,setSlot]=useState({index:0,signature})
