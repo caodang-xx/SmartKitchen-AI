@@ -1,0 +1,134 @@
+{
+  "manifest_sha256": "9c0f634cb69c760a34db71470d4e129c5e082840dc80e9b23bc89b45c2687bc9",
+  "images": {
+    "val": 1095,
+    "train": 5871
+  },
+  "val_background": 148,
+  "per_class": {
+    "Trứng": {
+      "train": 219,
+      "val": 131,
+      "balanced": 219,
+      "groups": 96
+    },
+    "Cà chua": {
+      "train": 2639,
+      "val": 474,
+      "balanced": 438,
+      "groups": 83
+    },
+    "Cà rốt": {
+      "train": 1939,
+      "val": 242,
+      "balanced": 409,
+      "groups": 198
+    },
+    "Khoai tây": {
+      "train": 1020,
+      "val": 180,
+      "balanced": 314,
+      "groups": 116
+    },
+    "Dưa chuột": {
+      "train": 1303,
+      "val": 190,
+      "balanced": 315,
+      "groups": 103
+    },
+    "Bắp cải": {
+      "train": 480,
+      "val": 183,
+      "balanced": 221,
+      "groups": 12
+    },
+    "Chanh": {
+      "train": 1520,
+      "val": 298,
+      "balanced": 310,
+      "groups": 106
+    },
+    "Cà tím": {
+      "train": 1056,
+      "val": 328,
+      "balanced": 274,
+      "groups": 45
+    },
+    "Ớt chuông": {
+      "train": 641,
+      "val": 117,
+      "balanced": 234,
+      "groups": 201
+    },
+    "Ớt": {
+      "train": 747,
+      "val": 233,
+      "balanced": 226,
+      "groups": 92
+    },
+    "Đậu cô ve": {
+      "train": 903,
+      "val": 383,
+      "balanced": 438,
+      "groups": 79
+    },
+    "Súp lơ trắng": {
+      "train": 698,
+      "val": 137,
+      "balanced": 307,
+      "groups": 94
+    },
+    "Hành lá": {
+      "train": 302,
+      "val": 164,
+      "balanced": 219,
+      "groups": 5
+    },
+    "Rau mùi": {
+      "train": 675,
+      "val": 133,
+      "balanced": 221,
+      "groups": 7
+    },
+    "Bí đỏ": {
+      "train": 705,
+      "val": 241,
+      "balanced": 239,
+      "groups": 7
+    },
+    "Bầu": {
+      "train": 428,
+      "val": 173,
+      "balanced": 220,
+      "groups": 7
+    },
+    "Mướp đắng": {
+      "train": 473,
+      "val": 218,
+      "balanced": 219,
+      "groups": 5
+    },
+    "Đu đủ xanh": {
+      "train": 439,
+      "val": 185,
+      "balanced": 224,
+      "groups": 4
+    },
+    "Củ cải": {
+      "train": 248,
+      "val": 47,
+      "balanced": 219,
+      "groups": 4
+    },
+    "Củ dền": {
+      "train": 254,
+      "val": 24,
+      "balanced": 219,
+      "groups": 5
+    }
+  },
+  "balanced": {
+    "images": 1679,
+    "sha256": "0f8dfba968a39b452b355100f2bbd4151371739d3b688c0163a89388dc45d60e"
+  }
+}

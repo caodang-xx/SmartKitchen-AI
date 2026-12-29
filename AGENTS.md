@@ -283,3 +283,5 @@ Tuần 4 · feat/auth-inventory dựa trên feat/foundation. Đã build frontend
 - feat/release-scan · V5A mặc định. Chia mô hình sâu thành 6 phần. 32 kiểm thử đạt. Chromium kiểm tra luồng ảnh đến nấu ăn. Cập nhật báo cáo và trình chiếu.
 
 - feat/precision-core · ai/PRECISION.md. Đã lọc và kiểm tra tập 5 lớp, 675 ảnh cân bằng và 1.095 val. Đạt 5 kiểm thử. Chưa train, chưa đổi web.
+
+- feat/core20 · ai/CORE20.md. Đo V5A trên 1.095 ảnh val. Core20 và Core13 đã xuất riêng. 8 kiểm thử đạt. Chưa train V10, chưa thay web.

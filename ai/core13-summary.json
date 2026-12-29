@@ -1,0 +1,92 @@
+{
+  "manifest_sha256": "5659ef948709c4972a64b7a6dcbcd6b3866b23607b339e81a47a1f5ea7638ca7",
+  "images": {
+    "val": 1095,
+    "train": 5776
+  },
+  "val_background": 233,
+  "per_class": {
+    "Trứng": {
+      "train": 219,
+      "val": 131,
+      "balanced": 219,
+      "groups": 96
+    },
+    "Cà chua": {
+      "train": 2639,
+      "val": 474,
+      "balanced": 377,
+      "groups": 169
+    },
+    "Cà rốt": {
+      "train": 1939,
+      "val": 242,
+      "balanced": 353,
+      "groups": 175
+    },
+    "Khoai tây": {
+      "train": 1020,
+      "val": 180,
+      "balanced": 248,
+      "groups": 142
+    },
+    "Dưa chuột": {
+      "train": 1303,
+      "val": 190,
+      "balanced": 309,
+      "groups": 109
+    },
+    "Chanh": {
+      "train": 1520,
+      "val": 298,
+      "balanced": 300,
+      "groups": 103
+    },
+    "Cà tím": {
+      "train": 1056,
+      "val": 328,
+      "balanced": 269,
+      "groups": 58
+    },
+    "Ớt chuông": {
+      "train": 641,
+      "val": 117,
+      "balanced": 234,
+      "groups": 140
+    },
+    "Đậu cô ve": {
+      "train": 903,
+      "val": 383,
+      "balanced": 310,
+      "groups": 97
+    },
+    "Súp lơ trắng": {
+      "train": 698,
+      "val": 137,
+      "balanced": 244,
+      "groups": 106
+    },
+    "Bí đỏ": {
+      "train": 705,
+      "val": 241,
+      "balanced": 220,
+      "groups": 7
+    },
+    "Bầu": {
+      "train": 428,
+      "val": 173,
+      "balanced": 219,
+      "groups": 7
+    },
+    "Mướp đắng": {
+      "train": 473,
+      "val": 218,
+      "balanced": 219,
+      "groups": 5
+    }
+  },
+  "balanced": {
+    "images": 1345,
+    "sha256": "0b69801e5b060bfa35cfd050e9d2f53b66c24570c3400fc2214d5251075c7a1d"
+  }
+}
