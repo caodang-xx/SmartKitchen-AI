@@ -1,0 +1,493 @@
+{
+  "names": [
+    "Trứng",
+    "Cà chua",
+    "Cà rốt",
+    "Dưa chuột",
+    "Cà tím"
+  ],
+  "audit": [
+    {
+      "name": "Trứng",
+      "old_id": 0,
+      "new_id": 0,
+      "train": 219,
+      "tp_fp_fn": [
+        119,
+        11,
+        12
+      ],
+      "excluded_by": []
+    },
+    {
+      "name": "Cà chua",
+      "old_id": 1,
+      "new_id": 1,
+      "train": 2639,
+      "tp_fp_fn": [
+        94,
+        10,
+        5
+      ],
+      "excluded_by": []
+    },
+    {
+      "name": "Cà rốt",
+      "old_id": 2,
+      "new_id": 2,
+      "train": 1939,
+      "tp_fp_fn": [
+        73,
+        10,
+        24
+      ],
+      "excluded_by": []
+    },
+    {
+      "name": "Khoai tây",
+      "old_id": 3,
+      "new_id": null,
+      "train": 1020,
+      "tp_fp_fn": [
+        4,
+        9,
+        1
+      ],
+      "excluded_by": [
+        "val<30",
+        "predictions<30",
+        "precision<85%"
+      ]
+    },
+    {
+      "name": "Hành tây",
+      "old_id": 4,
+      "new_id": null,
+      "train": 648,
+      "tp_fp_fn": [
+        6,
+        17,
+        1
+      ],
+      "excluded_by": [
+        "val<30",
+        "predictions<30",
+        "precision<85%"
+      ]
+    },
+    {
+      "name": "Tỏi",
+      "old_id": 5,
+      "new_id": null,
+      "train": 115,
+      "tp_fp_fn": [
+        7,
+        5,
+        1
+      ],
+      "excluded_by": [
+        "train<200",
+        "val<30",
+        "predictions<30",
+        "precision<85%"
+      ]
+    },
+    {
+      "name": "Dưa chuột",
+      "old_id": 6,
+      "new_id": 3,
+      "train": 1303,
+      "tp_fp_fn": [
+        83,
+        9,
+        9
+      ],
+      "excluded_by": []
+    },
+    {
+      "name": "Bắp cải",
+      "old_id": 7,
+      "new_id": null,
+      "train": 480,
+      "tp_fp_fn": [
+        12,
+        2,
+        55
+      ],
+      "excluded_by": [
+        "predictions<30",
+        "recall<40%"
+      ]
+    },
+    {
+      "name": "Ngô",
+      "old_id": 8,
+      "new_id": null,
+      "train": 240,
+      "tp_fp_fn": null,
+      "excluded_by": [
+        "unmeasured"
+      ]
+    },
+    {
+      "name": "Chanh",
+      "old_id": 9,
+      "new_id": null,
+      "train": 1520,
+      "tp_fp_fn": [
+        5,
+        6,
+        2
+      ],
+      "excluded_by": [
+        "val<30",
+        "predictions<30",
+        "precision<85%"
+      ]
+    },
+    {
+      "name": "Thịt bò",
+      "old_id": 10,
+      "new_id": null,
+      "train": 122,
+      "tp_fp_fn": [
+        13,
+        6,
+        4
+      ],
+      "excluded_by": [
+        "train<200",
+        "val<30",
+        "predictions<30",
+        "precision<85%"
+      ]
+    },
+    {
+      "name": "Cá hồi",
+      "old_id": 11,
+      "new_id": null,
+      "train": 46,
+      "tp_fp_fn": null,
+      "excluded_by": [
+        "train<200",
+        "unmeasured"
+      ]
+    },
+    {
+      "name": "Cá ngừ",
+      "old_id": 12,
+      "new_id": null,
+      "train": 21,
+      "tp_fp_fn": null,
+      "excluded_by": [
+        "train<200",
+        "unmeasured"
+      ]
+    },
+    {
+      "name": "Tôm",
+      "old_id": 13,
+      "new_id": null,
+      "train": 101,
+      "tp_fp_fn": [
+        3,
+        0,
+        3
+      ],
+      "excluded_by": [
+        "train<200",
+        "val<30",
+        "predictions<30"
+      ]
+    },
+    {
+      "name": "Hàu",
+      "old_id": 14,
+      "new_id": null,
+      "train": 34,
+      "tp_fp_fn": null,
+      "excluded_by": [
+        "train<200",
+        "unmeasured"
+      ]
+    },
+    {
+      "name": "Cà tím",
+      "old_id": 15,
+      "new_id": 4,
+      "train": 1056,
+      "tp_fp_fn": [
+        45,
+        3,
+        48
+      ],
+      "excluded_by": []
+    },
+    {
+      "name": "Ớt chuông",
+      "old_id": 16,
+      "new_id": null,
+      "train": 641,
+      "tp_fp_fn": null,
+      "excluded_by": [
+        "unmeasured"
+      ]
+    },
+    {
+      "name": "Ớt",
+      "old_id": 17,
+      "new_id": null,
+      "train": 747,
+      "tp_fp_fn": null,
+      "excluded_by": [
+        "unmeasured"
+      ]
+    },
+    {
+      "name": "Đậu cô ve",
+      "old_id": 18,
+      "new_id": null,
+      "train": 903,
+      "tp_fp_fn": [
+        7,
+        1,
+        79
+      ],
+      "excluded_by": [
+        "predictions<30",
+        "recall<40%"
+      ]
+    },
+    {
+      "name": "Nấm",
+      "old_id": 19,
+      "new_id": null,
+      "train": 420,
+      "tp_fp_fn": [
+        2,
+        8,
+        1
+      ],
+      "excluded_by": [
+        "val<30",
+        "predictions<30",
+        "precision<85%"
+      ]
+    },
+    {
+      "name": "Bông cải xanh",
+      "old_id": 20,
+      "new_id": null,
+      "train": 1078,
+      "tp_fp_fn": [
+        2,
+        2,
+        1
+      ],
+      "excluded_by": [
+        "val<30",
+        "predictions<30",
+        "precision<85%"
+      ]
+    },
+    {
+      "name": "Súp lơ trắng",
+      "old_id": 21,
+      "new_id": null,
+      "train": 698,
+      "tp_fp_fn": [
+        2,
+        1,
+        0
+      ],
+      "excluded_by": [
+        "val<30",
+        "predictions<30",
+        "precision<85%"
+      ]
+    },
+    {
+      "name": "Gừng",
+      "old_id": 22,
+      "new_id": null,
+      "train": 16,
+      "tp_fp_fn": [
+        1,
+        0,
+        91
+      ],
+      "excluded_by": [
+        "train<200",
+        "predictions<30",
+        "recall<40%"
+      ]
+    },
+    {
+      "name": "Táo",
+      "old_id": 23,
+      "new_id": null,
+      "train": 1127,
+      "tp_fp_fn": null,
+      "excluded_by": [
+        "unmeasured"
+      ]
+    },
+    {
+      "name": "Sữa",
+      "old_id": 24,
+      "new_id": null,
+      "train": 141,
+      "tp_fp_fn": null,
+      "excluded_by": [
+        "train<200",
+        "unmeasured"
+      ]
+    },
+    {
+      "name": "Bánh mì",
+      "old_id": 25,
+      "new_id": null,
+      "train": 92,
+      "tp_fp_fn": null,
+      "excluded_by": [
+        "train<200",
+        "unmeasured"
+      ]
+    },
+    {
+      "name": "Phô mai",
+      "old_id": 26,
+      "new_id": null,
+      "train": 161,
+      "tp_fp_fn": null,
+      "excluded_by": [
+        "train<200",
+        "unmeasured"
+      ]
+    },
+    {
+      "name": "Mì sợi",
+      "old_id": 27,
+      "new_id": null,
+      "train": 27,
+      "tp_fp_fn": null,
+      "excluded_by": [
+        "train<200",
+        "unmeasured"
+      ]
+    },
+    {
+      "name": "Dâu tây",
+      "old_id": 28,
+      "new_id": null,
+      "train": 397,
+      "tp_fp_fn": null,
+      "excluded_by": [
+        "unmeasured"
+      ]
+    },
+    {
+      "name": "Sữa chua",
+      "old_id": 29,
+      "new_id": null,
+      "train": 19,
+      "tp_fp_fn": null,
+      "excluded_by": [
+        "train<200",
+        "unmeasured"
+      ]
+    },
+    {
+      "name": "Hành lá",
+      "old_id": 30,
+      "new_id": null,
+      "train": 302,
+      "tp_fp_fn": null,
+      "excluded_by": [
+        "unmeasured"
+      ]
+    },
+    {
+      "name": "Rau mùi",
+      "old_id": 31,
+      "new_id": null,
+      "train": 675,
+      "tp_fp_fn": null,
+      "excluded_by": [
+        "unmeasured"
+      ]
+    },
+    {
+      "name": "Bí đỏ",
+      "old_id": 32,
+      "new_id": null,
+      "train": 705,
+      "tp_fp_fn": null,
+      "excluded_by": [
+        "unmeasured"
+      ]
+    },
+    {
+      "name": "Bầu",
+      "old_id": 33,
+      "new_id": null,
+      "train": 428,
+      "tp_fp_fn": null,
+      "excluded_by": [
+        "unmeasured"
+      ]
+    },
+    {
+      "name": "Mướp đắng",
+      "old_id": 34,
+      "new_id": null,
+      "train": 473,
+      "tp_fp_fn": null,
+      "excluded_by": [
+        "unmeasured"
+      ]
+    },
+    {
+      "name": "Đu đủ xanh",
+      "old_id": 35,
+      "new_id": null,
+      "train": 439,
+      "tp_fp_fn": null,
+      "excluded_by": [
+        "unmeasured"
+      ]
+    },
+    {
+      "name": "Chuối xanh",
+      "old_id": 36,
+      "new_id": null,
+      "train": 74,
+      "tp_fp_fn": null,
+      "excluded_by": [
+        "train<200",
+        "unmeasured"
+      ]
+    },
+    {
+      "name": "Củ cải",
+      "old_id": 37,
+      "new_id": null,
+      "train": 248,
+      "tp_fp_fn": null,
+      "excluded_by": [
+        "unmeasured"
+      ]
+    },
+    {
+      "name": "Củ dền",
+      "old_id": 38,
+      "new_id": null,
+      "train": 254,
+      "tp_fp_fn": null,
+      "excluded_by": [
+        "unmeasured"
+      ]
+    }
+  ],
+  "source_sha256": "05a635e75e63fd5e01311677ac8aaece990816c1ed01c34a89c0739cde3336d7"
+}
