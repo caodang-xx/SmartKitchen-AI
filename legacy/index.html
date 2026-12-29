@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SmartKitchen • Hôm nay ăn gì?</title>
+<style>
+*{box-sizing:border-box}body{background:#faf7ef;color:#183f32;font:16px/1.55 system-ui;margin:0}main{max-width:900px;margin:auto;padding:32px 5%}header,article div,section{display:flex;justify-content:space-between;align-items:center;gap:12px}header{font-weight:800}small{font-size:13px;color:#567063}h1{font: bold clamp(36px,6vw,62px)/1.1 Georgia;margin:44px 0 12px;letter-spacing:-1px}p{margin:6px 0 18px}button,article{background:white;color:inherit;border:1px solid #d6dfd4;border-radius:18px;padding:18px}button{cursor:pointer;font:inherit;padding:10px 16px;border-radius:32px}button[aria-pressed=true]{background:#185942;color:white}button[aria-pressed=true]:before{content:'✓ '}#pantry{display:flex;flex-wrap:wrap;gap:9px;margin:24px 0}section{border-top:1px solid #d6dfd4;margin-top:32px}h2{font-size:20px}section button{padding:6px 12px;font-size:14px}#results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}article{display:grid;gap:9px}article div{font-size:14px}em{background:#fff0d9;color:#924811;padding:3px 10px;border-radius:14px;font-style:normal}.ready{background:#def3de;color:#145232}strong{font-size:19px}summary{cursor:pointer;font-weight:600}footer{margin:28px 0}
+</style>
+<main>
+<header>🌿 SmartKitchen <small>Bếp nhà · 01</small></header>
+<h1>Hôm nay ăn gì?</h1>
+<p>Chọn những gì bạn có trong bếp. Món đủ nguyên liệu sẽ hiện trước.</p>
+<div id="pantry" role="group" aria-label="Nguyên liệu có sẵn"></div>
+<small>Giả sử đã có dầu ăn, nước mắm, muối và đường. Bản thử chỉ xét loại nguyên liệu, chưa tính số lượng.</small>
+<section><h2 id="count" aria-live="polite"></h2><button id="reset">Bỏ chọn hết</button></section>
+<div id="results"></div>
+<footer><small>Thời gian nấu chỉ mang tính tham khảo.</small></footer>
+</main>
+<script>
+const dishes=[
+['Trứng xào cà chua',12,'Trứng,Cà chua','Xào cà chua cho mềm. Đổ trứng đã đánh vào, đảo đến khi chín hẳn rồi nêm vừa ăn.'],
+['Canh trứng cà chua',15,'Trứng,Cà chua,Hành lá','Xào cà chua, thêm nước và đun sôi. Rót trứng đã đánh, khuấy nhẹ, nấu chín rồi thêm hành.'],
+['Đậu sốt cà chua',20,'Đậu phụ,Cà chua,Hành lá','Rán đậu vàng nhẹ. Nấu mềm cà chua, thêm đậu và chút nước, om cho thấm rồi rắc hành.'],
+['Rau muống xào tỏi',10,'Rau muống,Tỏi','Phi thơm tỏi, cho rau vào xào lửa lớn đến chín rồi nêm muối.'],
+['Trứng chiên hành',8,'Trứng,Hành lá','Đánh trứng với hành thái nhỏ và chút nước mắm. Chiên chín đều hai mặt.'],
+['Thịt rang tỏi',25,'Thịt lợn,Tỏi','Thái thịt mỏng, rang chín kỹ. Thêm tỏi băm, nước mắm và chút đường, đảo đến khi thơm.'],
+['Bắp cải xào cà rốt',15,'Bắp cải,Cà rốt,Tỏi','Phi tỏi, xào cà rốt thái sợi trước rồi thêm bắp cải. Đảo chín và nêm muối.'],
+['Canh bí đỏ thịt băm',25,'Bí đỏ,Thịt lợn,Hành lá','Băm thịt và xào chín kỹ. Thêm nước và bí cắt nhỏ, nấu mềm rồi cho hành lá.'],
+['Đậu phụ chiên mắm tỏi',15,'Đậu phụ,Tỏi','Chiên vàng đậu. Phi tỏi, thêm nước mắm pha loãng với chút đường rồi đảo cùng đậu.'],
+['Bắp cải xào trứng',12,'Bắp cải,Trứng','Xào bắp cải thái sợi đến mềm. Cho trứng đã đánh vào và đảo đến khi trứng chín hẳn.']
+].map(([name,time,items,steps])=>({name,time,items:items.split(','),steps}));
+const el=id=>document.getElementById(id);
+const have=new Set();
+for(const item of new Set(dishes.flatMap(d=>d.items))){
+ const b=document.createElement('button');b.textContent=item;b.setAttribute('aria-pressed','false');
+ b.onclick=()=>{if(have.has(item))have.delete(item);else have.add(item);b.setAttribute('aria-pressed',String(have.has(item)));render()};
+ el('pantry').append(b)
+}
+el('reset').onclick=()=>{have.clear();for(const b of el('pantry').children)b.setAttribute('aria-pressed','false');render()};
+function render(){
+ const list=dishes.map(d=>({...d,missing:d.items.filter(i=>!have.has(i))}))
+ .filter(d=>d.missing.length<d.items.length)
+ .sort((a,b)=>a.missing.length-b.missing.length||a.time-b.time);
+ el('count').textContent=have.size?list.filter(d=>!d.missing.length).length+' món đủ nguyên liệu':'Bắt đầu với 2 nguyên liệu';
+ el('results').innerHTML=list.length?list.map(d=>`<article><div><em class="${d.missing.length?'':'ready'}">${d.missing.length?'Thiếu '+d.missing.length+' loại':'Có thể nấu'}</em>${d.time} phút</div><strong>${d.name}</strong><small>${d.missing.length?'Mua thêm: '+d.missing.join(', '):'Đã có: '+d.items.join(', ')}</small><details><summary>Cách nấu</summary>${d.steps}</details></article>`).join(''):'<p>Thử chọn Trứng và Cà chua ở trên.</p>';
+}
+render()
+</script>
+</html>

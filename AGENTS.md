@@ -2,7 +2,13 @@
 
 **Đích đến** — Một người dùng điện thoại có thể chọn nguyên liệu hoặc chụp ảnh, xác nhận số lượng, nhập số người ăn và ngân sách, rồi chọn món Việt phù hợp. Ứng dụng giải thích còn thiếu gì, cần mua bao nhiêu và cập nhật kho sau khi nấu.
 
-**Điểm xuất phát** — Bản v0.1 trong `index.html` có 10 món, 10 nguyên liệu, xếp theo số loại còn thiếu rồi thời gian nấu. Chưa tính khối lượng và chưa có mô hình AI. Giữ bản này làm mốc so sánh. Kế hoạch 12 tuần dưới đây là dự kiến cho một người, có thể đổi theo hạn nộp.
+## Bản đang chạy · 30/12/2026
+
+- Bản GitHub Pages dùng nhánh `web-smartkitchen-17` tại `/`. Xem [website](https://caodang-xx.github.io/SmartKitchen-AI/) và [README](README.md) để chạy, kiểm thử và phân biệt bản web với kế hoạch ban đầu.
+- Đã tích hợp 27 công thức, 20 nguyên liệu chính, quét ONNX cục bộ, thực đơn 1/3/7 ngày, tủ lạnh, danh sách đi chợ, hoạt hình, âm thanh và banner gợi ý. Bản công khai dùng dữ liệu cục bộ. Chưa kiểm chứng độ chính xác tổng thể trên ảnh bếp độc lập.
+- Các mốc và ô chọn bên dưới là kế hoạch gốc. Đối chiếu với mã hiện hành và README trước khi chọn công việc tiếp theo.
+
+**Điểm xuất phát** — Bản v0.1 trong `legacy/index.html` có 10 món, 10 nguyên liệu, xếp theo số loại còn thiếu rồi thời gian nấu. Chưa tính khối lượng và chưa có mô hình AI. Giữ bản này làm mốc so sánh. Kế hoạch 12 tuần dưới đây là dự kiến cho một người, có thể đổi theo hạn nộp.
 
 ## 1. Quy ước làm việc với Codex
 
@@ -19,13 +25,13 @@
 git clone https://github.com/caodang-xx/SmartKitchen-AI.git
 cd SmartKitchen-AI
 git status
-Start-Process .\index.html
+py -m http.server 8000 --bind 127.0.0.1
 ```
 
 **Nếu đã clone**, mở PowerShell trong thư mục dự án, chạy `git status`. Khi đang ở main và không có thay đổi dở dang, chạy `git pull --ff-only`. Nếu chỉ có bản ZIP, clone sang thư mục khác để dùng Git và giữ lại bản cũ.
 
 1. Mở thư mục SmartKitchen-AI trong ứng dụng desktop dưới dạng dự án cục bộ. Kiểm tra có README.md, AGENTS.md và index.html.
-2. Mở cùng thư mục bằng VS Code nếu muốn sửa tay. Đặt trình duyệt bên cạnh cửa sổ code. Bản HTML hiện tại chỉ cần lưu rồi tải lại trang.
+2. Mở cùng thư mục bằng VS Code nếu muốn sửa tay. Đặt trình duyệt bên cạnh cửa sổ code. Khi máy chủ đang chạy, mở http://127.0.0.1:8000/ và tải lại trang sau khi sửa.
 3. Chọn Trứng + Cà chua. Dự kiến có 1 món đủ nguyên liệu. Thêm Hành lá sẽ có 3 món. Ghi lại kết quả để đối chiếu sau khi chuyển sang React.
 4. Kiểm tra `git --version`, `node --version`, `npm --version`, `py --version`. Chuẩn bị Node.js LTS và Python 3.12 cho bước sau. Docker có thể để đến lúc đóng gói.
 5. Trong Codex, chọn model theo mục 1 rồi gửi yêu cầu đầu tiên dưới đây.
