@@ -1,0 +1,8 @@
+.scan-plan{display:grid;gap:14px;padding:clamp(16px,4vw,28px);line-height:1.5;color:#193f32;overflow:auto}
+.scan-plan p,.scan-plan h3{margin:0}
+.scan-plan article{border:1px solid #d9e4d5;background:#f6f9f1;border-radius:18px;padding:16px;display:grid;gap:5px}
+.scan-plan article small{font-weight:700;color:#935020}
+.scan-plan article p,.scan-plan>p{font-size:14px}
+.scan-plan article h3{font-size:20px;line-height:1.3}
+.scan-plan article p:last-child{color:#526354}
+.quality-note{color:#804016;background:#fff1dd;border-radius:12px;padding:12px;font-size:14px}
