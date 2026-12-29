@@ -1,0 +1,14 @@
+.demo15{display:flex;align-items:center;flex-wrap:wrap;gap:10px;background:#153f33;color:white;padding:12px max(18px,calc((100% - 1152px)/2));font-size:14px;line-height:1.45}
+.demo15 span{flex:1 1 300px}
+.demo15 a,.demo15 button{font:inherit;color:#fff6d0;text-decoration:underline;text-underline-offset:4px;padding:6px}
+.clock15{margin:0 var(--inset) 6px;padding:12px 14px;background:#f0f5ea;color:#164638;border-radius:16px}
+.clock15 summary{font-weight:700;font-size:14px;cursor:pointer;line-height:1.6}
+.clock15 time{font-variant-numeric:tabular-nums;float:right}
+.clock15 div{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.clock15 button{min-height:40px;border:1px solid #bad1c3;padding:8px 12px;background:white;color:inherit;border-radius:10px;font-size:14px;font-weight:600}
+.clock15 small{display:block;line-height:1.5}
+.clock15.done{background:#ffebcc;color:#853808}
+.guide .step-track i{transition:background-color .3s ease,transform .3s ease}
+@media(prefers-reduced-motion:no-preference){.guide .step-info p{animation:reveal15 .32s ease-out both}.workspace .scan-plan article{animation:reveal15 .35s ease-out both}.scan-plan article:nth-of-type(2){animation-delay:.08s}.scan-plan article:nth-of-type(3){animation-delay:.16s}
+@keyframes reveal15{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}}
+@media(max-width:540px){.guide-nav button,.local-fridge button,.scan-body button{min-height:44px}.guide .guide-nav{position:sticky;bottom:0;z-index:3;background:#fffef9;padding-bottom:max(14px,env(safe-area-inset-bottom))}.guide .guide-nav button{min-width:0;font-size:14px}.workspace input,.workspace select{font-size:16px}.workspace{overflow-x:hidden}.scan-plan button{white-space:normal}.demo15{gap:5px}}

@@ -1,0 +1,6 @@
+SmartKitchen AI · AGPL-3.0
+https://github.com/caodang-xx/SmartKitchen-AI/tree/feat/release-scan
+Deep scan derived from https://huggingface.co/Piyu12/fruit-veg-yolo11m-detector
+Converted to ONNX and split for static delivery. See ULTRALYTICS-LICENSE.txt and ORT-LICENSE.txt.
+
+Optional SmartKitchen YOLO26s specialists (Core20: green beans, Core13: bitter melon). ONNX opset 17, input 640, threshold 0.25. Integrity hashes in /core13.js.
