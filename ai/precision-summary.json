@@ -1,0 +1,41 @@
+{
+  "manifest_sha256": "29b202511bff8fda80ff8d91ec06a1347e48d39cfd26c485afe158f21065d50d",
+  "images": {
+    "val": 1095,
+    "train": 4813
+  },
+  "val_background": 350,
+  "per_class": {
+    "Trứng": {
+      "train": 219,
+      "val": 131
+    },
+    "Cà chua": {
+      "train": 2639,
+      "val": 474
+    },
+    "Cà rốt": {
+      "train": 1939,
+      "val": 242
+    },
+    "Dưa chuột": {
+      "train": 1303,
+      "val": 190
+    },
+    "Cà tím": {
+      "train": 1056,
+      "val": 328
+    }
+  },
+  "balanced": {
+    "images": 675,
+    "per_class": {
+      "Trứng": 219,
+      "Cà chua": 219,
+      "Cà rốt": 219,
+      "Dưa chuột": 219,
+      "Cà tím": 219
+    },
+    "sha256": "9b7673c5b5455fbe1fe1d5e1b8eee1965f07bf2a2fc3d7e95743005851f1a252"
+  }
+}
