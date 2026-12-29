@@ -1,0 +1,31 @@
+name: Prepare SmartKitchen 17 for Pages
+on:
+  push:
+    branches: [feat/smartkitchen-pages17]
+    paths: ['pages17/**', '.github/workflows/smartkitchen17.yml']
+permissions:
+  contents: write
+jobs:
+  build:
+    if: github.repository == 'caodang-xx/SmartKitchen-AI' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: pages17
+      - name: Verify public assets and build static distribution
+        run: |
+          python3 pages17/build.py
+          node --check pages-dist/assets/index-final17.js
+          test -s pages-dist/food/table17.webp
+          test -s pages-dist/audio/chop.mp3
+      - name: Create a new static branch without overwriting any existing branch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          export GIT_INDEX_FILE="$RUNNER_TEMP/site.index"
+          git add --sparse -f pages-dist
+          tree=$(git write-tree --prefix=pages-dist/)
+          commit=$(git commit-tree "$tree" -m 'SmartKitchen 17 static site')
+          git push origin "$commit:refs/heads/web-smartkitchen-17"
