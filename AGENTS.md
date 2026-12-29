@@ -8,6 +8,8 @@
 - Đã tích hợp 27 công thức, 20 nguyên liệu chính, quét ONNX cục bộ, thực đơn 1/3/7 ngày, tủ lạnh, danh sách đi chợ, hoạt hình, âm thanh và banner gợi ý. Bản công khai dùng dữ liệu cục bộ. Chưa kiểm chứng độ chính xác tổng thể trên ảnh bếp độc lập.
 - Các mốc và ô chọn bên dưới là kế hoạch gốc. Đối chiếu với mã hiện hành và README trước khi chọn công việc tiếp theo.
 
+- Đã khôi phục nguồn frontend và quy trình Kaggle V6 từ 4bd0ed2. Kiểm tra riêng mã nguồn và bản web theo README.
+
 **Điểm xuất phát** — Bản v0.1 trong `legacy/index.html` có 10 món, 10 nguyên liệu, xếp theo số loại còn thiếu rồi thời gian nấu. Chưa tính khối lượng và chưa có mô hình AI. Giữ bản này làm mốc so sánh. Kế hoạch 12 tuần dưới đây là dự kiến cho một người, có thể đổi theo hạn nộp.
 
 ## 1. Quy ước làm việc với Codex

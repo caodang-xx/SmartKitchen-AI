@@ -44,6 +44,14 @@ Giá mua thêm là **ước tính** theo bảng giá mẫu. Nếu bạn chỉ ch
 
 **Cách xếp món.** Sau khi bạn xác nhận nguyên liệu, ứng dụng tính nhu cầu theo khẩu phần, đối chiếu với lượng còn dùng được và áp dụng các bộ lọc. Khi đã chọn nguyên liệu, danh sách ưu tiên ít loại còn thiếu, chi phí mua thêm thấp rồi thời gian nấu ngắn. Khi lập lịch, lượng dùng cho từng ngày được tính vào những ngày sau. Nếu không ghép đủ món, hãy thử nới thời gian, ngân sách hoặc số lần lặp.
 
+## Mã nguồn và huấn luyện V6
+
+Khôi phục từ [4bd0ed2](https://github.com/caodang-xx/SmartKitchen-AI/tree/4bd0ed20ca461d0f928930bed64cf233e3d68391).
+
+- [React và TypeScript](frontend/src/main.tsx) dùng Vite. Trong `frontend/`, chạy `npm ci`, `node --test tests/*.mjs` và `npm run build`. Mã nguồn ở mốc này tạo gói JS khác bản đang chạy. Giữ riêng `frontend/dist/` để bảo toàn các cập nhật trên Pages.
+- [Notebook Kaggle V6](ai/SmartKitchen-Kaggle-V6.ipynb) dùng GPU, Internet và trọng số V5A dạng `.pt` trong Input riêng tư. Chạy từng ô trong notebook riêng tư. Notebook tải mã cố định tại commit `1e02a39`. Xem [nguồn ảnh](ai/V3.md).
+- Python gồm [chuẩn bị](ai/prepare_v6.py), [sàng lọc](ai/screen_v6.py), [train](ai/train_v6.py) và [đánh giá](ai/compare_v6.py). Để kiểm thử từ thư mục gốc trong môi trường Python riêng, chạy `python -m pip install Pillow PyYAML numpy` rồi `python -m unittest discover -s ai`.
+
 ## Chạy trên máy
 
 Cần Git và Python 3. Bản web đã được đóng gói sẵn. Không cần cài thư viện Python, khóa API hoặc GPU.
