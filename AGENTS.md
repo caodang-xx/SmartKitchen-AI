@@ -285,3 +285,5 @@ Tuần 4 · feat/auth-inventory dựa trên feat/foundation. Đã build frontend
 - feat/precision-core · ai/PRECISION.md. Đã lọc và kiểm tra tập 5 lớp, 675 ảnh cân bằng và 1.095 val. Đạt 5 kiểm thử. Chưa train, chưa đổi web.
 
 - feat/core20 · ai/CORE20.md. Đo V5A trên 1.095 ảnh val. Core20 và Core13 đã xuất riêng. 8 kiểm thử đạt. Chưa train V10, chưa thay web.
+
+- feat/v10-core20 · Notebook ai/SmartKitchen-v10.ipynb cho Core20 trên Colab Free. Đã kiểm tra cú pháp và ZIP. Chưa xác nhận huấn luyện.
