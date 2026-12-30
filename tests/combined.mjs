@@ -1,4 +1,4 @@
-import {combined} from '../combined-v2.mjs'
+import {combined} from '../js/combined.mjs'
 import assert from 'node:assert/strict'
 const a='Đậu cô ve',b='Mướp đắng'
 const item=(name,top_confidence=.65)=>({name,top_confidence})

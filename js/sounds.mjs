@@ -5,7 +5,7 @@ try{enabled=localStorage.getItem('sk-sounds')!=='off'}catch{}
 export function soundEnabled(){return enabled}
 async function load(key){
  if(!buffers.has(key)){
-   buffers.set(key,fetch('./audio/'+key+'.mp3').then(r=>{
+   buffers.set(key,fetch('./assets/audio/'+key+'.mp3').then(r=>{
      if(!r.ok)throw Error('Audio unavailable')
      return r.arrayBuffer()
    }).then(bytes=>ctx.decodeAudioData(bytes)).catch(e=>{buffers.delete(key);throw e}))
