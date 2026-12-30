@@ -10,7 +10,9 @@
 
 - Đã khôi phục nguồn frontend và quy trình Kaggle V6 từ 4bd0ed2. Kiểm tra riêng mã nguồn và bản web theo README.
 
-**Điểm xuất phát** — Bản v0.1 trong `legacy/index.html` có 10 món, 10 nguyên liệu, xếp theo số loại còn thiếu rồi thời gian nấu. Chưa tính khối lượng và chưa có mô hình AI. Giữ bản này làm mốc so sánh. Kế hoạch 12 tuần dưới đây là dự kiến cho một người, có thể đổi theo hạn nộp.
+- Trên `main`, các tệp triển khai nằm trong `js/`, `css/` và `assets/`. Nhánh Pages vẫn dùng bố cục cũ.
+
+**Điểm xuất phát** — Bản v0.1 trong [legacy/index.html](https://github.com/caodang-xx/SmartKitchen-AI/blob/archive/demo-10/legacy/index.html) có 10 món, 10 nguyên liệu, xếp theo số loại còn thiếu rồi thời gian nấu. Chưa tính khối lượng và chưa có mô hình AI. Giữ bản này làm mốc so sánh. Kế hoạch 12 tuần dưới đây là dự kiến cho một người, có thể đổi theo hạn nộp.
 
 ## 1. Quy ước làm việc với Codex
 

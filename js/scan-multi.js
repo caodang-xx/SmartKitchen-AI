@@ -1,9 +1,9 @@
 import {smallImage,windowsFor,mergeTiles} from './scan-policy.mjs'
 import {specs,assemble} from './core13.js'
 import { boxes } from './boxes-core.js'
-import { env, InferenceSession, Tensor } from './ai/ort.wasm.min.mjs'
+import { env, InferenceSession, Tensor } from '../ai/ort.wasm.min.mjs'
 env.wasm.numThreads = 1
-env.wasm.wasmPaths = new URL('./ai/', self.location.href).href
+env.wasm.wasmPaths = new URL('../ai/', import.meta.url).href
 export async function infer(data, progress, signal, version) {
   let stage = 'download',
     session
@@ -11,7 +11,7 @@ export async function infer(data, progress, signal, version) {
     const deep = version === 'deep'
     const expanded = version === 'v5a'||version==='multi'
     const read = async path => {
-      const response = await fetch(path,{signal})
+      const response = await fetch(new URL('../'+path,import.meta.url),{signal})
       if (!response.ok) throw Error(String(response.status))
       return new Uint8Array(await response.arrayBuffer())
     }

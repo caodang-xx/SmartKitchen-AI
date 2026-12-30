@@ -72,14 +72,14 @@ Dữ liệu được lưu theo trình duyệt và địa chỉ web. Đổi thi�
 
 | Tệp hoặc thư mục | Vai trò |
 | --- | --- |
-| [index.html](index.html) và [assets/](assets/) | Điểm vào, giao diện React đã đóng gói, công thức, xử lý thực đơn và phông chữ. |
-| [feature19b.mjs](feature19b.mjs) và [banner19.css](banner19.css) | Banner gợi ý, điều hướng, chuyển cảnh và chế độ giảm chuyển động. |
-| [kitchen16.mjs](kitchen16.mjs) và [expiry14.mjs](expiry14.mjs) | Tủ mẫu, lưu thực đơn, hẹn giờ và hạn dùng. |
-| [worker-multi.js](worker-multi.js), [scan-multi.js](scan-multi.js) và [boxes-core.js](boxes-core.js) | Xử lý ảnh, chạy suy luận và đọc khung phát hiện. |
-| [combined-v2.mjs](combined-v2.mjs) và [scan-policy.mjs](scan-policy.mjs) | Phối hợp mô hình, xử lý ảnh theo vùng và gợi ý nhanh. |
+| [index.html](index.html) và [js/](js/), [css/](css/) và [assets/](assets/) | Điểm vào, giao diện React đã đóng gói, công thức, xử lý thực đơn và phông chữ. |
+| [js/feature.mjs](js/feature.mjs) và [css/banner.css](css/banner.css) | Banner gợi ý, điều hướng, chuyển cảnh và chế độ giảm chuyển động. |
+| [js/kitchen.mjs](js/kitchen.mjs) và [js/expiry.mjs](js/expiry.mjs) | Tủ mẫu, lưu thực đơn, hẹn giờ và hạn dùng. |
+| [js/worker-multi.js](js/worker-multi.js), [js/scan-multi.js](js/scan-multi.js) và [js/boxes-core.js](js/boxes-core.js) | Xử lý ảnh, chạy suy luận và đọc khung phát hiện. |
+| [js/combined.mjs](js/combined.mjs) và [js/scan-policy.mjs](js/scan-policy.mjs) | Phối hợp mô hình, xử lý ảnh theo vùng và gợi ý nhanh. |
 | [ai/](ai/) | Mô hình, các phần dữ liệu nhị phân và ONNX Runtime Web. Giữ nguyên tên tệp khi triển khai. |
-| [food/](food/), [audio/](audio/) và [sounds17.mjs](sounds17.mjs) | Ảnh minh họa món ăn và hiệu ứng âm thanh. |
-| [tests/](tests/) và [legacy/](legacy/) | Kiểm thử bản hiện tại và bản thử 10 món để đối chiếu. |
+| [food/](food/), [assets/audio/](assets/audio/) và [js/sounds.mjs](js/sounds.mjs) | Ảnh minh họa món ăn và hiệu ứng âm thanh. |
+| [tests/](tests/) và [legacy](https://github.com/caodang-xx/SmartKitchen-AI/tree/archive/demo-10/legacy) | Kiểm thử bản hiện tại và bản thử 10 món để đối chiếu. |
 
 ## Kiểm thử
 
@@ -101,4 +101,4 @@ node tests/engine.mjs
 
 Website dùng GitHub Pages từ thư mục gốc của nhánh [web-smartkitchen-17](https://github.com/caodang-xx/SmartKitchen-AI/tree/web-smartkitchen-17). Nhánh `main` lưu bản tích hợp cùng tài liệu và kiểm thử. Khi sửa `main`, cần đồng bộ bản web đã kiểm tra sang nhánh Pages để thay đổi có hiệu lực trên website.
 
-Xem [nguồn mô hình](ai/SOURCES.txt), [giấy phép Ultralytics](ai/ULTRALYTICS-LICENSE.txt), [giấy phép ONNX Runtime](ai/ORT-LICENSE.txt) và [giấy phép phông chữ](fonts-license.txt).
+Xem [nguồn mô hình](ai/SOURCES.txt), [giấy phép Ultralytics](ai/ULTRALYTICS-LICENSE.txt), [giấy phép ONNX Runtime](ai/ORT-LICENSE.txt) và [giấy phép phông chữ](assets/fonts-license.txt).

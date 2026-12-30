@@ -24,7 +24,7 @@ global.window={addEventListener(){},AudioContext:class{
  createBufferSource(){return {connect(){},disconnect(){},start(t,offset){playing.add(this);log.push([this.buffer,now,offset])},stop(){playing.delete(this)}}}
 }}
 global.fetch=async f=>({ok:true,arrayBuffer:()=>{assert(fs.statSync('./'+f).size>5000);return f.split('/').pop()}})
-const s=await import('../sounds17.mjs')
+const s=await import('../js/sounds.mjs')
 s.unlockKitchen()
 for(const step of ['mince','chop','fry']){await s.playKitchen(step);await advance(3840)}
 assert.deepEqual(log.map(x=>x[0]),['mince18.mp3','slice18.mp3','fry.mp3','cat18.mp3'])

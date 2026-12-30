@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
-import {smallImage,windowsFor,mergeTiles,suggestMenu} from '../scan-policy.mjs'
-const s=fs.readFileSync('./assets/index-final19b.js','utf8')
+import {smallImage,windowsFor,mergeTiles,suggestMenu} from '../js/scan-policy.mjs'
+const s=fs.readFileSync('./js/app.js','utf8')
 const between=(a,b)=>s.slice(s.indexOf(a),s.indexOf(b,s.indexOf(a)))
 const {zy,jr,sr}=Function("classify",'const '+between('re=h=>h==="Trứng"','const k0=h=>')+between('function zy(','const Sr=')+';const '+between('jr=JSON.parse',',L=(h,m')+';return {zy,jr,sr}')(classify)
 const today='2026-12-29',lots=[{name:'Trứng',amount:3,unit:'quả'},{name:'Cà chua',amount:200,unit:'g'}]
@@ -28,7 +28,7 @@ const ui=view({confirmed:lots,dishes:jr,lots,stock:sr(lots,today),liked:[],today
 assert(JSON.stringify(ui).includes('Thay thực đơn hiện tại'))
 assert(JSON.stringify(ui).includes('Trứng xào cà chua'))
 console.log('Preview OK')
-import {classify,describe,alertText} from '../expiry14.mjs'
+import {classify,describe,alertText} from '../js/expiry.mjs'
 const t='2026-12-31'
 const inventory=[{...lots[0],id:1,expiry:'2026-12-30',amount:100},{...lots[0],id:2,expiry:t},{...lots[1],id:3,expiry:'2027-01-02'}, {id:4,name:'Tỏi',amount:200,unit:'g',expiry:null},{id:5,name:'Bầu',amount:50,unit:'g',expiry:'2027-01-03'}]
 const before=JSON.stringify(inventory)
@@ -52,7 +52,7 @@ assert.equal(JSON.stringify(inventory),before)
 const urgentUI=view({...props,urgent:true,hasPlan:true})
 assert(JSON.stringify(urgentUI).includes('Thực đơn dùng đồ sắp hết hạn'))
 console.log('Urgent menu OK')
-import {guestKey,readPlan,memoryStore,secondsLeft,nextTimer} from '../kitchen16.mjs'
+import {guestKey,readPlan,memoryStore,secondsLeft,nextTimer} from '../js/kitchen.mjs'
 const store=memoryStore(t)
 assert.equal(JSON.parse(store.getItem('sk-local-lots-v1'))[0].expiry,'2027-01-01')
 store.setItem(guestKey,JSON.stringify(p))
@@ -89,7 +89,7 @@ const img=JSON.parse('{'+s.split(',Tr={')[1].split('}')[0]+'}')
 assert.equal(new Set(jr.map(d=>img[d.name])).size,27)
 for(const d of jr) assert(fs.statSync('./food/'+img[d.name]+'.webp').size>5000)
 console.log('27 photos OK')
-import {featured,makeBanner} from '../feature19b.mjs'
+import {featured,makeBanner} from '../js/feature.mjs'
 assert.equal(featured(jr,false).length,27)
 assert.deepEqual(featured([],true),[])
 let states=[],ix=0,clicked
